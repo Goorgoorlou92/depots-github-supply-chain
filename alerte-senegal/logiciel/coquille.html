@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Alerte Sénégal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4d3a'/%3E%3Cpath d='M5 19h6l3-9 5 14 3-8h5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--fond:#f6f5f1;--color-fg:#1b1b19;--color-fg-muted:#65645e;--color-panel:#fff;--color-border-line:#dedcd4;--color-ok:#1f8a5b;--color-warn:#c77700;--color-bad:#c4302b;--font-anthropic-sans:"Segoe UI",system-ui,sans-serif;--font-anthropic-serif:Georgia,serif;--cds-font-size-title:26px;--cds-font-size-heading:17px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;--cds-gap-xl:24px;--cds-gap-lg:16px;--cds-pad-lg:18px;--cds-radius:8px;--cds-text-secondary:#65645e;--cds-chart-grid:#ecebe5;--cds-chart-axis:#a9a79e;--cds-chart-reference:#8d8b82;--cds-surface-popover:#fff;--cds-border:#cfcdc4;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){:root{--fond:#191918;--color-fg:#efeee9;--color-fg-muted:#a5a39a;--color-panel:#232321;--color-border-line:#3a3935;--color-ok:#4bbf8a;--color-warn:#e59a2f;--color-bad:#ef6a62;--cds-text-secondary:#a5a39a;--cds-chart-grid:#31302d;--cds-chart-axis:#6d6b64;--cds-chart-reference:#85837a;--cds-surface-popover:#2c2b29;--cds-border:#4a4944}}
+body{margin:0;background:var(--fond);color:var(--color-fg);font:14px/1.45 var(--font-anthropic-sans)}
+a{color:inherit}
+.lg-barre{position:sticky;top:0;z-index:5;background:var(--color-panel);border-bottom:1px solid var(--color-border-line)}
+.lg-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.lg-t{flex:1 1 220px;min-width:0}.lg-t b{font-weight:600}.lg-t span{display:block;color:var(--color-fg-muted);font-size:12px}
+.lg-b,.dash-select{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--cds-border);border-radius:6px;padding:6px 12px}
+.lg-b{cursor:pointer}.lg-b:hover{border-color:var(--color-fg-muted)}.lg-b:disabled{opacity:.55;cursor:default}
+.lg-b:focus-visible,input:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.lg-p{background:#1d4d3a;border-color:#1d4d3a;color:#fff}
+.lg-corps{padding:28px 20px 60px}
+#fiche{scroll-margin-top:80px}
+.lg-msg{max-width:1120px;margin:0 auto 20px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:12px 16px;display:flex;gap:16px;align-items:start}
+.lg-msg ul{margin:0;padding:0;list-style:none;flex:1;min-width:0;overflow-wrap:anywhere}.lg-msg li+li{margin-top:4px}
+[hidden]{display:none!important}
+dialog{border:1px solid var(--color-border-line);border-radius:10px;background:var(--color-panel);color:var(--color-fg);width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h2{font-size:17px;margin:0 0 8px}dialog p{margin:0 0 14px;color:var(--color-fg-muted)}
+dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--cds-border);border-radius:6px;background:var(--fond);color:inherit;margin:4px 0 12px}
+.lg-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media print{.lg-barre,.lg-msg{display:none}}
+</style>
+<script src="/d3.js"></script>
+<script>
+// Même contrat que la page en ligne, pour garder une seule page à entretenir.
+(() => {
+  const F = {}, apres = []; let D = {}, statut = 'loading';
+  const visible = (e) => !e.closest('[hidden]');
+  const lancer = (n) => document.querySelectorAll(`[data-draw="${CSS.escape(n)}"]`).forEach((e) => { if (F[n] && visible(e)) { e.classList.remove('dash-skeleton'); try { F[n](e); } catch (x) { console.error(n, x); } } });
+  const tout = () => { Object.keys(F).forEach(lancer); apres.forEach((f) => f()); };
+  window.dash = {colors: ['#2a78d6', '#d9622b', '#1b9a6c'], setLink() {}, onData: (f) => { apres.push(f); }, draw: (n, f) => { if (f) F[n] = f; lancer(n); },
+    data: (i) => D[i] ? {status: 'ok', data: D[i]} : {status: statut, data: []}};
+  window.charger = async () => { try { const r = await fetch('/donnees'); D = await r.json(); } catch { statut = 'error'; } tout(); };
+  let l = innerWidth, t; addEventListener('resize', () => { if (innerWidth !== l) { l = innerWidth; clearTimeout(t); t = setTimeout(tout, 150); } });
+  addEventListener('DOMContentLoaded', () => new MutationObserver((m) => { if (m.some((x) => x.target.classList.contains('as-pane'))) tout(); }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']}));
+})();
+</script></head>
+<body>
+<div class="lg-barre"><div class="lg-in">
+  <div class="lg-t"><b>Alerte Sénégal</b><span id="lg-etat" role="status">Chargement…</span></div>
+  <button class="lg-b lg-p" id="lg-maj" type="button">Mettre à jour</button>
+  <button class="lg-b" id="lg-imp" type="button">Importer</button>
+  <a class="lg-b" id="lg-note" href="/note" download style="text-decoration:none">Note de la semaine</a>
+  <button class="lg-b" id="lg-reg" type="button">Réglages</button>
+  <input type="file" id="lg-fic" accept=".json,.xlsx" hidden>
+</div></div>
+<div class="lg-corps">
+<div class="lg-msg" id="lg-msg" hidden><ul></ul><button class="lg-b" type="button" id="lg-ok">Fermer</button></div>
+@@PAGE@@
+</div>
+<dialog id="lg-dlg"><h2>Réglages</h2>
+  <p>Les cours mondiaux arrivent directement de la Banque mondiale et du marché. Les prix par ville, le commerce et les événements viennent d'une base publiée en ligne.</p>
+  <label for="lg-can">Adresse de la base publiée</label><input id="lg-can" type="url" placeholder="https://…/base.json" spellcheck="false">
+  <p id="lg-err" role="alert" hidden></p>
+  <p>Version @@VERSION@@. <span id="lg-pub"></span></p>
+  <div class="lg-act"><button class="lg-b" type="button" id="lg-ann">Annuler</button><button class="lg-b lg-p" type="button" id="lg-enr">Enregistrer</button></div></dialog>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('lg-' + i), jour = (s) => s ? s.slice(0, 10).split('-').reverse().join('/') : '—';
+  const post = async (u, corps) => { const r = await fetch(u, {method: 'POST', body: corps, headers: {'X-Jeton': '@@JETON@@'}}); return r.json(); };
+  let calcul = -1, attente = false, E = {}, minuteur;
+  const message = (L) => { $('msg').hidden = !L.length; $('msg').querySelector('ul').replaceChildren(...L.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; })); };
+  const tour = async () => {
+    clearTimeout(minuteur);
+    try {
+      E = await (await fetch('/etat')).json();
+      if (E.calcul !== calcul) { calcul = E.calcul; await charger(); }
+      $('etat').textContent = E.occupe ? 'Mise à jour : ' + E.message.toLowerCase() + '…' : 'Base publiée le ' + jour(E.publie) + (E.nouvelle ? '. La version ' + E.nouvelle + ' du logiciel est sortie.' : '');
+      $('maj').disabled = E.occupe;
+      if (attente && !E.occupe) { attente = false; message(E.resultats.map((r) => (r.ok ? '✓ ' : '✕ ') + r.nom + ' : ' + r.texte)); }
+    } catch { $('etat').textContent = 'Le logiciel est arrêté. Ferme cette fenêtre et relance-le.'; $('maj').disabled = true; }
+    minuteur = setTimeout(tour, E.occupe || attente ? 1000 : 10000);
+  };
+  $('maj').onclick = async () => { $('maj').disabled = true; message([]); await post('/maj'); setTimeout(() => { attente = true; tour(); }, 300); };
+  $('imp').onclick = () => $('fic').click();
+  $('fic').onchange = async () => {
+    const f = $('fic').files[0]; if (!f) return;
+    message(['Contrôle de ' + f.name + '…']);
+    try { const r = await post('/importer/f.' + (f.name.toLowerCase().endsWith('.xlsx') ? 'xlsx' : 'json'), f); message([(r.ok ? '✓ ' : '✕ ') + r.texte]); } catch { message(['✕ Le fichier n’a pas pu être lu.']); }
+    $('fic').value = ''; tour();
+  };
+  $('reg').onclick = () => { $('can').value = E.canal || ''; $('pub').textContent = 'Base publiée le ' + jour(E.publie) + '.'; $('err').hidden = true; $('dlg').showModal(); };
+  $('ann').onclick = () => $('dlg').close(); $('ok').onclick = () => message([]);
+  $('enr').onclick = async () => { const v = $('can').value.trim(), r = await post('/canal', v); if (!r.ok) { $('err').hidden = false; $('err').textContent = r.texte; return; } $('dlg').close(); message([r.texte]); if (v) setTimeout(() => { attente = true; tour(); }, 300); };
+  // les sources s'ouvrent dans le navigateur habituel
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href]'); if (!a || a.id === 'lg-note') return; e.preventDefault(); if (/^https?:$/.test(a.protocol)) post('/lien', a.href); });
+  tour();
+})();
+</script>
+</body></html>

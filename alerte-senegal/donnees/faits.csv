@@ -1,0 +1,102 @@
+cle,valeur,unite,statut,date,source,url
+elec_production_gwh,7486.33,GWh/an,publié,2025,Production totale (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_thermique_gwh,5832.76,GWh/an,publié,2025,Production des centrales à combustible (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_mw_installes,2289.52,MW,publié,2025,Puissance installée totale (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_mw_thermique,1711.14,MW,publié,2025,Puissance thermique installée (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_mw_hydro,127.2,MW,publié,2025,Puissance hydraulique (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_disponibilite,85.26,%,publié,2025,Taux de disponibilité du parc propre de Senelec (rapport annuel),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_dep_petrole,281.07,milliards FCFA,publié,2025,Achats de fioul lourd + gasoil + huile (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_dep_gnl,63.46,milliards FCFA,publié,2025,Achats de gaz liquéfié (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+elec_dep_charbon,31.93,milliards FCFA,publié,2025,Achats de charbon (rapport annuel Senelec),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+senelec_ca,784.12,milliards FCFA,publié,2025,Chiffre d'affaires de Senelec (rapport annuel),https://senelec.sn/media/rapports/pdf/Rapport_annuel_Senelec_2025_VF.pdf
+senelec_impayes,600,milliards FCFA,publié,2026-10,Dette de l'État envers Senelec selon le syndicat SUTELEC (Walf),https://walf-groupe.com/blog/2026/10/06/le-sutelec-menace-de-plonger-le-pays-dans-les-tenebres-et-exige-le-paiement-immediat-de-la-prab
+elec_pointe_aout,1400,MW,publié,2026-08,Pointe atteinte en août (Le Quotidien),https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve
+elec_pointe_automne,1450,MW,publié,2026-10,Pointe annoncée par Senelec pour octobre et novembre (Le Quotidien),https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve
+elec_cap_nominal,360,MW,publié,2026-10,Cap des Biches : puissance prévue au gaz (Le Quotidien),https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve
+elec_cap_gasoil,240,MW,publié,2026-10,Cap des Biches : puissance réelle au gasoil (Le Quotidien),https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve
+elec_barge_perte,200,MW,publié,2026-09,Centrale flottante : puissance perdue en septembre (Le Quotidien),https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve
+elec_croissance,10,%/an,publié,2026-10,Hausse de la demande : plus de 10 % par an (Le Quotidien),https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve
+elec_jours_coupures,18,jours,publié,2026-09,Délestages de septembre selon le ministre de l'Énergie (Le Quotidien),https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve
+elec_manque_publie,150,MW,publié,2026-09,Déficit au moment de la pointe selon le SUTELEC (Africa7),https://africa7media.com/delestages-senelec-gaz-cap-des-biches
+elec_gandon,250,MW,publié,2027,Centrale à gaz de Gandon attendue en 2027 (Africa7),https://africa7media.com/delestages-senelec-gaz-cap-des-biches
+petrole_conso_kt,3400,milliers de tonnes/an,publié,2023,Consommation de produits pétroliers (ministère de l'Énergie),https://energie-mines.gouv.sn/aval-petrolier
+petrole_cuves_m3,408000,m³,publié,2025,Capacité de stockage des produits liquides (ministère de l'Énergie),https://energie-mines.gouv.sn/aval-petrolier
+petrole_cuves_chantier_m3,321000,m³,publié,2026-03,Réservoirs en construction (MSGBC),https://fr.msgbcoilgasandpower.com/news/senegal-bolsters-energy-sovereignty-push-oil-surges-past-95
+petrole_stock_legal,35,jours,publié,1998,Stock de sécurité exigé des importateurs (décret de 1998 via MSGBC),https://fr.msgbcoilgasandpower.com/news/senegal-bolsters-energy-sovereignty-push-oil-surges-past-95
+petrole_stock_objectif,90,jours,publié,2026-03,Objectif de réserve du gouvernement (MSGBC),https://fr.msgbcoilgasandpower.com/news/senegal-bolsters-energy-sovereignty-push-oil-surges-past-95
+sar_part,45,%,publié,2025,Part des besoins couverte par la raffinerie SAR (ministère de l'Énergie),https://energie-mines.gouv.sn/aval-petrolier
+butane_conso_t,253508,tonnes/an,publié,2024,Consommation de butane des ménages (stratégie cuisson propre du ministère),https://energie-mines.gouv.sn/wp-content/uploads/2025/06/document-de-synthe%CC%80se-de-la-strate%CC%81gie-CD-_vrf.pdf
+butane_cuves_t,18436,tonnes,publié,2025,Capacité de stockage du butane (ministère de l'Énergie),https://energie-mines.gouv.sn/aval-petrolier
+budget_energie_vote,250,milliards FCFA,publié,2026,Subventions votées au départ (OpineSen),https://opinesen.com/subventions-energetiques-2026-senegal
+budget_energie_2026,790.3,milliards FCFA,publié,2026,Subventions prévues en fin d'année (FMI via SeneNews),https://senenews.com/actualites/economie/gasoil-et-super-voici-jusquou-les-prix-pourraient-grimper-avec-le-nouveau-systeme_610692.html
+budget_energie_2027,477,milliards FCFA,publié,2027,Subventions prévues pour 2027 (FMI via SeneNews),https://senenews.com/actualites/economie/gasoil-et-super-voici-jusquou-les-prix-pourraient-grimper-avec-le-nouveau-systeme_610692.html
+budget_baril_2026,64,USD/baril,publié,2026,Prix du baril retenu dans le budget 2026 (OpineSen),https://opinesen.com/subventions-energetiques-2026-senegal
+budget_gain_aout,9.7,milliards FCFA/mois,publié,2026-08,Économie due à la hausse des prix à la pompe du 15 août (SenePlus),https://seneplus.com/article/senegal-hausse-des-prix-du-supercarburant-et-du-gasoil-des-ce-samedi-15-aout
+riz_conso_kt,2300,milliers de tonnes/an,publié,2025/26,USDA GAIN SG2026-0003 (estimation),https://fas.usda.gov/data/gain-report/2026/04/Grain%20and%20Feed%20Annual_Dakar_Senegal_SG2026-0003.pdf
+riz_prod_kt,646,milliers de tonnes/an,publié,2025/26,USDA GAIN SG2026-0003 (estimation),https://fas.usda.gov/data/gain-report/2026/04/Grain%20and%20Feed%20Annual_Dakar_Senegal_SG2026-0003.pdf
+riz_import_net_kt,1630,milliers de tonnes/an,publié,2025/26,USDA GAIN SG2026-0003 (1 710 importées moins 80 réexportées),https://fas.usda.gov/data/gain-report/2026/04/Grain%20and%20Feed%20Annual_Dakar_Senegal_SG2026-0003.pdf
+riz_stock_jours_autorites,60,jours,publié,2026-12,Direction du Commerce intérieur : plus de deux mois (SeneNews),https://senenews.com/actualites/penurie-de-riz-la-grande-annonce-qui-divise-letat-et-les-importateurs_610271.html
+riz_stock_jours_importateurs,30,jours,publié,2026-12,Des importateurs : un mois seulement (SeneNews),https://senenews.com/actualites/penurie-de-riz-la-grande-annonce-qui-divise-letat-et-les-importateurs_610271.html
+riz_part_1er_fournisseur,42,%,publié,2025,Inde - ANSD via Agence Ecofin,https://agenceecofin.com/actualites/0408-140733-senegal-les-achats-de-riz-ont-coute-590-millions-en-2025-seconde-plus-importante-facture-depuis-2015
+riz_prix_plafond_dakar,300,FCFA/kg,publié,2026-01,Riz brisé ordinaire (The Point),https://thepoint.gm/africa/gambia/headlines/senegal-suspends-rice-imports-to-clear-37000-tons-of-local-stock
+riz_import_9mois_variation,-36.9,%,publié,2026-09,ANSD via Ndarinfo (788 400 t contre 1.25 Mt),https://www.ndarinfo.com/Importations-de-riz-une-baisse-de-369-sur-les-neuf-premiers-mois-de-2026_a47176.html
+riz_delai_livraison_mois,2,mois,publié,2026-12,Direction du Commerce intérieur (SeneNews),https://senenews.com/actualites/penurie-de-riz-la-grande-annonce-qui-divise-letat-et-les-importateurs_610271.html
+ble_conso_kt,1100,milliers de tonnes/an,publié,2026/27,USDA PSD (prévision) via wheats.ai,https://wheats.ai/markets/sen
+ble_stock_jours,55,jours,publié,2026/27,USDA PSD (prévision de fin de campagne) via wheats.ai,https://wheats.ai/markets/sen
+ble_dependance,100,%,publié,2026,Aucune production nationale de blé selon USDA,https://wheats.ai/markets/sen
+ble_part_1er_fournisseur,35,%,publié,2024,France 320 148 t (WITS) sur 904 947 t (ANSD),https://wits.worldbank.org/trade/comtrade/en/country/SEN/year/2024/tradeflow/Imports/partner/ALL/product/1001
+ble_part_russie,29,%,publié,2024,Russie 258 123 t (WITS) sur 904 947 t (ANSD),https://wits.worldbank.org/trade/comtrade/en/country/SEN/year/2024/tradeflow/Imports/partner/ALL/product/1001
+prix_baguette,150,FCFA,publié,2026-09,Prix réglementé (Seneweb),https://seneweb.com/fr/news/Economie/riz-en-baisse-gasoil-en-hausse-legumes-hors-de-prix-le-vrai-bilan-du-panier-de-la-menagere-en-2026_n_999007808.html
+gasoil_pompe,755,FCFA/litre,publié,2026-08,Primature,https://primature.sn/publications/communiques-officiels/ajustement-des-prix-des-carburants-compter-du-samedi-15-aout
+gasoil_reel,1044,FCFA/litre,publié,2026-08,Primature,https://primature.sn/publications/communiques-officiels/ajustement-des-prix-des-carburants-compter-du-samedi-15-aout
+medicaments_dependance,95,%,publié,2026-12,Plan pharmaceutique (Seneweb),https://seneweb.com/fr/news/Sante/souverainete-pharmaceutique-le-senegal-valide-son-plan-daction-et-vise-50-dautonomie-en-medicaments-en-2035_n_999006728.html
+pna_creances,28.4,milliards FCFA,publié,2026-08,Intersyndicale SEN-PNA (Emedia) ; le ministre dit 19 à 20 milliards en octobre,https://emedia.sn/sen-pna-lintersyndicale-sas-sames-alerte-sur-une-dette-de-plus-de-28-milliards-de-fcfa-et-appelle-letat-a-agir
+medicaments_urgence_variation,-7.8,%,publié,2025 contre 2024,Disponibilité dans les hôpitaux publics - commission du budget (Le Dakarois),https://ledakarois.sn/article/budget-2027-le-budget-de-la-sante-rejete-en-commission-malgre-une-hausse-a-246-6-milliards-de-fcfa
+carburant_dependance,100,%,hypothèse,2026,Produits et brut raffiné traités comme importés ; à préciser avec la SAR,
+butane_dependance,100,%,hypothèse,2026,À valider avec le ministère de l'Énergie,
+huile_dependance,80,%,hypothèse,2026,À valider avec l'ANSD et la Sonacos,
+engrais_dependance,70,%,hypothèse,2026,À valider avec les ICS (production locale de phosphates),
+sc_inde_perte,60,%,hypothèse,,Part des volumes indiens perdue pendant 4 mois,
+sc_mernoire_perte,100,%,hypothèse,,Part des volumes russes perdue pendant 4 mois,
+sc_remplacement,70,%,hypothèse,,Part des volumes perdus remplacée une fois le délai de livraison passé,
+sc_suspension_mois,1,mois,hypothèse,,Suspension des importations de riz (durée de celle de juillet 2026),
+sc_hausse_riz,20,%,hypothèse,,Calée sur la taxe indienne envisagée de 20 % (Reuters via SeneNews),
+sc_hausse_ble,30,%,hypothèse,,Hausse du blé mondial en crise mer Noire,
+sc_brent,125,USD/baril,hypothèse,,Retour au niveau d'octobre 2026,
+part_import_prix_riz,70,%,hypothèse,,Part du coût d'importation dans le prix du riz au détail,
+part_ble_baguette,35,%,hypothèse,,Part du blé dans le coût d'une baguette,
+part_gasoil_transport,35,%,hypothèse,,Part du gasoil dans le coût du transport,
+part_transport_aliment,10,%,hypothèse,,Part du transport dans le prix d'un aliment,
+sc_repercussion_pompe,50,%,hypothèse,,Part de l'écart de prix du gasoil reportée à la pompe,
+densite_carburant,0.84,t/m³,hypothèse,,Densité moyenne des carburants stockés (celle du gasoil),
+sc_delai_carburant_mois,1,mois,hypothèse,,Délai pour faire venir des cargaisons de remplacement de carburant,
+sc_arrivages_perte,100,%,hypothèse,,Part des arrivages de pétrole perdue pendant un blocage de 4 mois,
+imp_riz,337,milliards FCFA,publié,2025,Importations 2025 : Riz (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_ble,175,milliards FCFA,publié,2025,Importations 2025 : Blé (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_mais,81.5,milliards FCFA,publié,2025,Importations 2025 : Maïs (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_huile,114,milliards FCFA,publié,2025,Importations 2025 : Huiles végétales et animales (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_sucre,69.9,milliards FCFA,publié,2025,Importations 2025 : Sucre (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_lait,65.3,milliards FCFA,publié,2025,Importations 2025 : Lait et produits laitiers (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_engrais,59.4,milliards FCFA,publié,2025,Importations 2025 : Engrais (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_medicaments,217,milliards FCFA,publié,2025,Importations 2025 : Médicaments (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+imp_fer,281,milliards FCFA,publié,2025,Importations 2025 : Fer et acier (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+exp_total,5805.6,milliards FCFA,publié,2025,Exportations 2025 : Exportations totales (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_petrole,1528,milliards FCFA,publié,2025,Exportations 2025 : Pétrole brut (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_or,978,milliards FCFA,publié,2025,Exportations 2025 : Or (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_peche,348,milliards FCFA,publié,2025,Exportations 2025 : Produits de la pêche (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_acide,265,milliards FCFA,publié,2025,Exportations 2025 : Acide phosphorique (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_phosphates,47.1,milliards FCFA,publié,2025,Exportations 2025 : Phosphates (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_titane,154,milliards FCFA,publié,2025,Exportations 2025 : Titane et zircon (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_gnl,116,milliards FCFA,publié,2025,Exportations 2025 : Gaz naturel liquéfié (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_ciment,114,milliards FCFA,publié,2025,Exportations 2025 : Ciment (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_arachide,21.9,milliards FCFA,publié,2025,Exportations 2025 : Arachide et huile d’arachide (ANSD via Mboolo),https://mboolo.com/fr/export
+exp_coton,6.3,milliards FCFA,publié,2025,Exportations 2025 : Coton brut (ANSD via Mboolo),https://mboolo.com/fr/export
+mais_import_kt,533.395,milliers de tonnes/an,publié,2025,Maïs importé (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+mais_prod_kt,568.915,milliers de tonnes/an,publié,2025/26,Maïs récolté au Sénégal (PressAfrik),https://pressafrik.com/Securite-alimentaire-les-prix-du-mil-et-du-mais-reculent-a-Dakar-mais-flambent-a-l-interieur-du-pays_a315320.html
+mil_prod_kt,692.964,milliers de tonnes/an,publié,2025/26,Mil récolté au Sénégal (PressAfrik),https://pressafrik.com/Securite-alimentaire-les-prix-du-mil-et-du-mais-reculent-a-Dakar-mais-flambent-a-l-interieur-du-pays_a315320.html
+sucre_import_kt,273.319,milliers de tonnes/an,publié,2025,Sucre importé (ANSD via Mboolo),https://mboolo.com/fr/opportunities
+sucre_prod_kt,140.653,milliers de tonnes/an,publié,2025/26,Sucre produit par la CSS (Le Soleil via Mboolo),https://mboolo.com/fr/opportunities
+oignon_dependance,25,%,publié,2026-01,Oignon : le pays couvre 75 % de ses besoins (RTS),https://rts.sn/actualite/detail/a-la-une/production-locale-160-000-tonnes-de-stockage-deja-disponibles-cap-sur-250-000
+client_petrole,32,%,publié,2025,Pays-Bas : part des ventes de pétrole brut (Invest Time),https://invest-time.net/senegal-exportations-petrole-sangomar-or-ansd
+client_or,66,%,publié,2025,Suisse : 644.9 milliards sur 978 (Invest Time),https://invest-time.net/senegal-exportations-petrole-sangomar-or-ansd
+client_acide,100,%,publié,2025,Inde : seul client de l’acide phosphorique (Invest Time),https://invest-time.net/senegal-exportations-petrole-sangomar-or-ansd

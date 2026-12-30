@@ -1,0 +1,25 @@
+date,cle,nom,sens,valeur,source,url
+2026-09,petrole_export,Ventes de pétrole brut,export,123.3,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,petrole_export,Ventes de pétrole brut,export,69.0,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-09,or_export,Ventes d'or,export,127.5,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,or_export,Ventes d'or,export,116.5,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-09,arachide_export,Ventes d'huile brute d'arachide,export,4.9,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,arachide_export,Ventes d'huile brute d'arachide,export,8.0,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-09,gnl_export,Ventes de gaz liquéfié,export,17.3,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,gnl_export,Ventes de gaz liquéfié,export,18.9,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-09,acide_export,Ventes d'acide phosphorique,export,39.0,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,acide_export,Ventes d'acide phosphorique,export,41.0,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-09,raffines_import,Achats de produits pétroliers raffinés,import,138.3,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,raffines_import,Achats de produits pétroliers raffinés,import,179.3,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,pharma_import,Achats de produits pharmaceutiques,import,27.1,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-09,ble_import,Achats de blé,import,15.4,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-10,ble_import,Achats de blé,import,3.8,ANSD via Madar,https://fr.madar.mr/actualites/senegal/senegal-trade-deficit-october-2026-oil-exports-fall-ansd-20261214
+2026-09,huiles_import,Achats d'huiles et graisses,import,12.4,ANSD via MSN,https://msn.com/fr-xl/actualite/other/s%C3%A9n%C3%A9gal-le-d%C3%A9ficit-commercial-se-creuse-%C3%A0-2484-milliards-fcfa-en-octobre/ar-AA2jFU1F
+2026-10,huiles_import,Achats d'huiles et graisses,import,7.2,ANSD via MSN,https://msn.com/fr-xl/actualite/other/s%C3%A9n%C3%A9gal-le-d%C3%A9ficit-commercial-se-creuse-%C3%A0-2484-milliards-fcfa-en-octobre/ar-AA2jFU1F
+2026-08,ciment_export,Ventes de ciment,export,6.8,ANSD via Thiès Info,https://thiesinfo.com/Exportations-le-recul-de-septembre-masque-une-hausse-sur-un-an_a15320.html
+2026-09,ciment_export,Ventes de ciment,export,12.3,ANSD via Thiès Info,https://thiesinfo.com/Exportations-le-recul-de-septembre-masque-une-hausse-sur-un-an_a15320.html
+2026-08,phosphates_export,Ventes de phosphates,export,6.7,ANSD via Xalima,https://xalimasn.com/2026/11/07/les-exportations-chutent-de-204-en-septembre-malgre-une-progression-sur-lannee
+2026-09,phosphates_export,Ventes de phosphates,export,0.2,ANSD via Xalima,https://xalimasn.com/2026/11/07/les-exportations-chutent-de-204-en-septembre-malgre-une-progression-sur-lannee
+2026-09,poisson_export,Ventes de poisson frais de mer,export,19.4,ANSD via Business221,https://business221.com/2026/11/09/exportations-du-senegal-une-baisse-de-204-enregistree-en-septembre-2026
+2026-08,conserves_export,Ventes de conserves de poisson,export,1.9,ANSD via Business221,https://business221.com/2026/11/09/exportations-du-senegal-une-baisse-de-204-enregistree-en-septembre-2026
+2026-09,conserves_export,Ventes de conserves de poisson,export,11.0,ANSD via Business221,https://business221.com/2026/11/09/exportations-du-senegal-une-baisse-de-204-enregistree-en-septembre-2026

@@ -1,0 +1,116 @@
+"""python publier.py prepare            calcule tout, écrit l'archive du projet et la liste des fichiers à envoyer
+python publier.py paquet FICHIER.json données à envoyer au logiciel Windows
+python publier.py docs URLS.json      écrit page/docs/*.json ; URLS.json : {"alertes": "/_blob/…", …}
+
+La page en ligne lit un fichier par jeu de données. L'archive contient les données et le code : elle permet de
+reprendre le projet sur une machine neuve (python publier.py restaurer ARCHIVE.json DOSSIER).
+"""
+import datetime as dt, hashlib, json, os, sys
+import moteur
+
+ICI = moteur.ICI
+CODE = ["moteur.py", "maj.py", "test_moteur.py", "note_hebdo.py", "publier.py"]
+LOGICIEL = ["logiciel.py", "coquille.html", "main.go", "avertir_windows.go", "go.mod", "fabriquer.py", "essai_logiciel.py", "version.txt"]
+BM = moteur.PINK
+TITRES = {
+    "alertes": ("Filières et scores", "Une ligne par filière. Scores calculés à partir des cours de la Banque mondiale, de chiffres publiés et de quelques parts importées supposées.", BM),
+    "dossier": ("Dossier de chaque filière", "Ce que l'on sait de chaque filière, avec la période, le statut et le lien de la source.", None),
+    "prix_villes": ("Prix par ville", "Prix moyens relevés par l'ANSD dans six villes.", "https://www.ansd.sn/"),
+    "evenements": ("Événements par filière", "Décisions et alertes relevées dans la presse, avec leur lien.", None),
+    "journal": ("Journal des données reçues", "Chaque entrée proposée, acceptée ou non, et pourquoi.", None),
+    "etat": ("État de la page", "Comptes tirés du dernier calcul.", None),
+    "baril": ("Prix du baril par jour", "Brent relevé par l'EIA et change de la Réserve fédérale, publiés par DataHub.", "https://github.com/datasets/oil-prices"),
+    "energie": ("Scores de l'énergie", "Scores calculés à partir des cours de la Banque mondiale, du rapport 2025 de Senelec et de deux parts importées supposées.", BM),
+    "historique": ("Écarts de prix mensuels", "Cours de la Banque mondiale convertis en FCFA, comparés aux 12 mois précédents.", BM),
+    "archive": ("Archive du projet", "Code et données du projet, pour le reprendre sur une autre machine.", None),
+}
+RYTHME = {"alertes": "Chaque lundi et le 13 du mois", "baril": "Chaque lundi", "prix_villes": "Le 13 du mois", "historique": "Le 13 du mois"}
+JEUX = ["alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
+        "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz"]
+
+
+def fichiers():
+    d = sorted(os.listdir(os.path.join(ICI, "donnees")))
+    return CODE + ["LISEZMOI.md", "page/index.html"] + ["logiciel/" + n for n in LOGICIEL if os.path.exists(os.path.join(ICI, "logiciel", n))] + ["donnees/" + n for n in d]
+
+
+def empreinte():
+    h = hashlib.sha256()
+    for n in CODE:
+        with open(os.path.join(ICI, n), "rb") as f:
+            h.update(n.encode() + b"\0" + f.read() + b"\0")
+    return h.hexdigest()
+
+
+def prepare():
+    moteur.main()
+    L = []
+    for n in fichiers():
+        with open(os.path.join(ICI, n), encoding="utf-8", newline="") as f:
+            L.append({"fichier": n, "contenu": f.read()})
+    with open(os.path.join(ICI, "sorties", "tableau_de_bord", "archive.json"), "w", encoding="utf-8") as f:
+        json.dump({"rows": L, "meta": [{"label": "Empreinte du code", "value": empreinte()}]}, f, ensure_ascii=False)
+    print("Empreinte du code :", empreinte())
+    for n in JEUX + ["archive"]:
+        print(os.path.join(ICI, "sorties", "tableau_de_bord", n + ".json"))
+
+
+def paquet(sortie):
+    """Les données seules, pour le logiciel Windows. Jamais de code : le logiciel n'accepte que des tableaux."""
+    F = {}
+    for n in sorted(os.listdir(os.path.join(ICI, "donnees"))):
+        if n.endswith((".csv", ".json")):
+            with open(os.path.join(ICI, "donnees", n), encoding="utf-8", newline="") as f:
+                F[n] = f.read()
+    v = open(os.path.join(ICI, "logiciel", "version.txt"), encoding="utf-8").read().strip()
+    with open(sortie, "w", encoding="utf-8") as f:
+        json.dump({"format": 1, "publie": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "logiciel": v, "fichiers": F}, f, ensure_ascii=False)
+    print("Paquet de données :", sortie)
+
+
+def docs(chemin):
+    with open(chemin, encoding="utf-8") as f:
+        urls = json.load(f)
+    at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for n, u in urls.items():
+        p = os.path.join(ICI, "page", "docs", n + ".json")
+        d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        if n in TITRES:
+            t, desc, lien = TITRES[n]
+            d.update(title=t, description=desc, **({"link": lien} if lien else {}))
+        if n in RYTHME:
+            d.update(schedule=RYTHME[n], staleAfterHours=336 if "lundi" in RYTHME[n] else 1488)
+        d["source"] = {"kind": "file", "url": u, "name": n + ".json", "format": "json"}
+        d["updated"] = {"at": at, "by": "Claude"}
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False)
+    with open(os.path.join(ICI, "page", "index.html"), encoding="utf-8") as f, open(os.path.join(ICI, "page", "docs", "index.json"), "w", encoding="utf-8") as g:
+        json.dump({"text": f.read()}, g, ensure_ascii=False)
+    print(len(urls), "documents prêts dans page/docs")
+
+
+def restaurer(archive, dossier):
+    with open(archive, encoding="utf-8") as f:
+        for r in json.load(f)["rows"]:
+            p = os.path.realpath(os.path.join(dossier, r["fichier"]))
+            if not p.startswith(os.path.realpath(dossier) + os.sep):
+                sys.exit("Chemin refusé : " + r["fichier"])
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8", newline="") as g:
+                g.write(r["contenu"])
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a == ["prepare"]:
+        prepare()
+    elif a[:1] == ["paquet"] and len(a) == 2:
+        paquet(a[1])
+    elif a[:1] == ["docs"] and len(a) == 2:
+        docs(a[1])
+    elif a[:1] == ["restaurer"] and len(a) == 3:
+        restaurer(a[1], a[2])
+    elif a == ["empreinte"]:
+        print(empreinte())
+    else:
+        sys.exit(__doc__)

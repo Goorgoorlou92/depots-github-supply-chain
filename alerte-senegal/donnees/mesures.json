@@ -1,0 +1,32 @@
+[
+ {
+  "mesure": "Baguette 150 → 175 FCFA",
+  "mois": "2021-12",
+  "serie": "ble_hrw_usd_t",
+  "source": "https://rfi.fr/fr/afrique/20211215-s%C3%A9n%C3%A9gal-pol%C3%A9mique-autour-de-la-hausse-du-prix-de-la-baguette-de-pain"
+ },
+ {
+  "mesure": "Supercarburant 775 → 890 FCFA",
+  "mois": "2022-06",
+  "serie": "brent_usd_baril",
+  "source": "https://africa24tv.com/senegal-le-prix-du-supercarburant-a-la-pompe-passe-a-890-fcfa-le-litre"
+ },
+ {
+  "mesure": "Super 890 → 990, gasoil 655 → 755 FCFA",
+  "mois": "2023-01",
+  "serie": "brent_usd_baril",
+  "source": "https://afro-impact.com/au-senegal-la-hausse-du-prix-des-carburants-et-electricite-jugee-inacceptable"
+ },
+ {
+  "mesure": "Super 920 → 990, gasoil 680 → 755 FCFA",
+  "mois": "2026-08",
+  "serie": "brent_usd_baril",
+  "source": "https://primature.sn/publications/communiques-officiels/ajustement-des-prix-des-carburants-compter-du-samedi-15-aout"
+ },
+ {
+  "mesure": "18 jours de délestages",
+  "mois": "2026-09",
+  "serie": "cout_electricite",
+  "source": "https://lequotidien.sn/les-coupures-reviennent-ce-qui-manque-cest-une-reserve"
+ }
+]

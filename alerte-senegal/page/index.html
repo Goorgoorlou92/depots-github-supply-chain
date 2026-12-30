@@ -1,0 +1,417 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.as{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-xl);max-width:1120px;margin:0 auto}
+.as-h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 8px;line-height:1.2}
+.as-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.as-p{margin:0;line-height:1.5;max-width:72ch}
+.as-m{color:var(--color-fg-muted)}
+.as-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.as-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--cds-gap-lg)}
+.as-scroll{overflow-x:auto;margin-top:12px}
+.as-t{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.as-t th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);white-space:nowrap}
+.as-t th,.as-t td{padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.as-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.as-lv{white-space:nowrap;font-weight:var(--cds-font-weight-medium)}
+.as-lv::before{display:inline-block;width:1.3em;content:"○";color:var(--color-fg-muted)}
+.as-lv[data-n="Critique"]::before{content:"▲";color:var(--color-bad)}
+.as-lv[data-n="Alerte"]::before{content:"◆";color:var(--color-warn)}
+.as-lv[data-n="Vigilance"]::before{content:"■";color:var(--color-warn)}
+.as-lv[data-n="Normal"]::before{content:"●";color:var(--color-ok)}
+.as-chart{position:relative;min-height:290px;margin-top:12px;padding-top:1px}
+.as-chart svg{display:block;width:100%}
+.as-chart text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+.as-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;top:0;left:0}
+.as-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.as-leg{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:8px}
+.as-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.as-leg i.dot{width:9px;height:9px;border-radius:50%}
+.as-ul{margin:8px 0 0;padding-left:1.2em;line-height:1.5}
+.as-ul li+li{margin-top:6px}
+.as-big{font-family:var(--font-anthropic-serif);font-size:32px;line-height:1.1;display:block;margin:4px 0}
+.as-src{font-size:var(--cds-font-size-caption)}
+.as-t a,.as-p a{color:inherit}
+.as-dep{white-space:nowrap}
+.as-dep[data-n="Forte"]{font-weight:var(--cds-font-weight-medium)}
+.as-dep[data-n="Forte"]::before{content:"●●● ";font-size:9px;color:var(--color-bad)}
+.as-dep[data-n="Moyenne"]::before{content:"●● ";font-size:9px;color:var(--color-warn)}
+.as-dep[data-n="Faible"]::before{content:"● ";font-size:9px;color:var(--color-fg-muted)}
+.as-dep[data-n="Aucune"]{color:var(--color-fg-muted)}
+.as-large{min-width:17em}
+.as-lv[data-n="Franchi"]::before{content:"▲";color:var(--color-bad)}
+.as-lv[data-n="Sous le seuil"]::before{content:"●";color:var(--color-ok)}
+.as-tag{font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:99px;padding:2px 10px;color:var(--color-fg-muted);white-space:nowrap}
+.as-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--color-border-line)}
+.as-tab,.as-chip{font:inherit;color:var(--color-fg-muted);background:none;border:0;cursor:pointer;padding:10px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.as-tab[aria-selected="true"]{color:var(--color-fg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.as-chips{display:flex;gap:8px;flex-wrap:wrap}
+.as-chip{border:1px solid var(--color-border-line);border-radius:99px;padding:5px 14px;margin:0}
+.as-chip[aria-pressed="true"]{color:var(--color-fg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.as-tab:focus-visible,.as-chip:focus-visible,.as-f:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.as-pane{display:grid;gap:var(--cds-gap-xl);min-width:0}
+.as-pane[hidden],.as-groupe[hidden],.as [hidden]{display:none}
+.as-pane>*{min-width:0}
+.as-groupes{display:grid;gap:var(--cds-gap-lg)}
+.as-gt{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);margin:0 0 8px}
+.as-fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:10px;min-height:96px}
+.as-f{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px 14px;display:grid;gap:4px;align-content:start}
+.as-f:hover{border-color:var(--color-fg-muted)}
+.as-f[aria-pressed="true"]{border-color:var(--color-fg);box-shadow:inset 0 0 0 1px var(--color-fg)}
+.as-f b{font-weight:var(--cds-font-weight-medium);line-height:1.25}
+.as-f small{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.as-bar{display:block;height:4px;border-radius:2px;background:var(--color-border-line);overflow:hidden}
+.as-bar i{display:block;height:100%;border-radius:2px;background:var(--color-fg-muted)}
+.as-lv[data-n="À jour"]::before,.as-lv[data-n="Accepté"]::before{content:"●";color:var(--color-ok)}
+.as-lv[data-n="En retard"]::before,.as-lv[data-n="Refusé"]::before{content:"▲";color:var(--color-bad)}
+.as-lv[data-n="À confirmer"]::before{content:"◆";color:var(--color-warn)}
+.as-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:var(--cds-gap-xl)}
+.as-two>*{min-width:0}
+.as-fh{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
+.as-fh h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.as-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:20px 0 0}
+.as-ok{display:block;margin-top:8px}
+@media print{.as-tabs,.as-chips{display:none}.as-pane+.as-pane{break-before:page}}
+</style>
+<div class="as">
+<header>
+  <h1 class="as-h1" id="titre">Sénégal : toutes les filières vitales sur une page</h1>
+  <p class="as-p"><b data-draw="n-fil" data-source="etat" data-field="filieres" data-row="0">—</b> filières suivies. <b data-draw="n-crit" data-source="etat" data-field="critiques" data-row="0">—</b> au niveau critique, <b data-draw="n-al" data-source="etat" data-field="alertes" data-row="0">—</b> en alerte, <span data-draw="n-non" data-source="etat" data-field="non_notees" data-row="0">—</span> pas encore notées faute de données. La plus exposée : <b data-draw="premier" data-source="alertes" data-field="produit" data-row="0">—</b>.</p>
+  <p class="as-p as-m">Calcul du <span data-draw="calcul" data-source="etat">—</span>. Prototype pour aider à décider, ce n'est pas un système officiel.</p>
+</header>
+<div class="as-tabs" role="tablist" aria-label="Parties de la page">
+  <button class="as-tab" type="button" role="tab" data-t="filieres" aria-selected="true">Filières</button>
+  <button class="as-tab" type="button" role="tab" data-t="energie-detail" aria-selected="false">Énergie en détail</button>
+  <button class="as-tab" type="button" role="tab" data-t="crises-tests" aria-selected="false">Crises et tests</button>
+  <button class="as-tab" type="button" role="tab" data-t="mises-a-jour" aria-selected="false">Mises à jour et sources</button>
+</div>
+
+<section class="as-pane" id="filieres">
+  <div class="as-chips" role="group" aria-label="Filtrer les filières"><button class="as-chip" type="button" data-g="tout" aria-pressed="true">Toutes</button><button class="as-chip" type="button" data-g="energie" aria-pressed="false">Énergie</button><button class="as-chip" type="button" data-g="alimentation" aria-pressed="false">Alimentation</button><button class="as-chip" type="button" data-g="agrisante" aria-pressed="false">Agriculture et santé</button><button class="as-chip" type="button" data-g="construction" aria-pressed="false">Construction</button><button class="as-chip" type="button" data-g="export" aria-pressed="false">Exportations</button></div>
+  <div class="as-groupes">
+<div class="as-groupe" data-g="energie"><h3 class="as-gt">Énergie</h3><div class="as-fs" data-draw="g-energie" data-source="alertes"></div></div>
+<div class="as-groupe" data-g="alimentation"><h3 class="as-gt">Alimentation</h3><div class="as-fs" data-draw="g-alimentation" data-source="alertes"></div></div>
+<div class="as-groupe" data-g="agrisante"><h3 class="as-gt">Agriculture et santé</h3><div class="as-fs" data-draw="g-agrisante" data-source="alertes"></div></div>
+<div class="as-groupe" data-g="construction"><h3 class="as-gt">Construction</h3><div class="as-fs" data-draw="g-construction" data-source="alertes"></div></div>
+<div class="as-groupe" data-g="export"><h3 class="as-gt">Exportations : le danger est la baisse des recettes</h3><div class="as-fs" data-draw="g-export" data-source="alertes"></div></div>
+  </div>
+  <p class="as-p as-m as-src">Clique sur une filière pour ouvrir sa fiche. Le score va de 0 à 100 : moitié choc de prix, moitié fragilité. Une filière sans cours mondial récent n'est pas notée.</p>
+
+  <section class="as-card" id="fiche" data-embeddable>
+    <div class="as-row"><div class="as-fh"><h2 data-draw="f-nom" data-source="alertes">—</h2><span class="as-lv" data-draw="f-niveau" data-source="alertes">—</span><span class="as-m" data-draw="f-score" data-source="alertes">—</span></div>
+      <select class="dash-select" data-draw="choix" data-source="alertes" aria-label="Choisir une filière"></select></div>
+    <p class="as-p" style="margin-top:10px" data-draw="f-pourquoi" data-source="alertes">—</p>
+    <p class="as-p" style="margin-top:6px"><b>À faire :</b> <span data-draw="f-action" data-source="alertes">—</span></p>
+    <div class="as-two" style="margin-top:20px">
+      <div><h3 class="as-h3" style="margin:0">Ce que l'on sait</h3>
+        <div class="as-scroll"><table class="as-t" data-source="dossier" data-row-key="cle"><thead><tr><th data-field="element">Donnée</th><th data-field="valeur">Valeur</th><th data-field="date">Période</th><th data-field="statut">Statut</th></tr></thead><tbody data-draw="f-dossier"></tbody></table></div></div>
+      <div data-bloc="graphe"><h3 class="as-h3" style="margin:0">Cours mondial en FCFA, écart à sa moyenne de 12 mois</h3>
+        <div class="as-leg"><span><i class="dot" style="background:var(--color-bad)"></i>Mois en alerte</span></div>
+        <div class="as-chart dash-skeleton" data-draw="f-graphe" data-source="historique"></div></div>
+    </div>
+    <div data-bloc="prix"><h3 class="as-h3">Prix relevés par ville, en FCFA</h3>
+      <div class="as-scroll"><table class="as-t" data-source="prix_villes" data-row-key="cle"><thead><tr><th data-field="produit">Produit</th><th data-field="unite">Unité</th><th class="n" data-field="Dakar">Dakar</th><th class="n" data-field="Diourbel">Diourbel</th><th class="n" data-field="Kaolack">Kaolack</th><th class="n" data-field="Kolda">Kolda</th><th class="n" data-field="Saint Louis">Saint-Louis</th><th class="n" data-field="Thiès">Thiès</th><th class="n" data-field="variation">Sur un mois</th><th class="n" data-field="ecart_villes">Écart entre villes</th></tr></thead><tbody data-draw="f-prix"></tbody></table></div></div>
+    <div data-bloc="evenements"><h3 class="as-h3">Derniers événements</h3>
+      <div class="as-scroll"><table class="as-t" data-source="evenements" data-row-key="cle"><thead><tr><th data-field="date">Date</th><th data-field="titre">Événement</th></tr></thead><tbody data-draw="f-evenements"></tbody></table></div></div>
+    <p class="as-p as-m as-src" style="margin-top:16px">Mise à jour chaque <span data-draw="f-cadence" data-source="alertes">—</span>, la prochaine le <span data-draw="f-prochaine" data-source="alertes">—</span>. Sources suivies : <span data-draw="f-sources" data-source="alertes">—</span>. Confiance : <span data-draw="f-confiance" data-source="alertes">—</span>.</p>
+  </section>
+</section>
+
+<section class="as-pane" id="energie-detail" hidden>
+<section class="as-grid">
+  <div class="as-card" id="c-coupures"><h2 class="as-h2">Des coupures répétées</h2>
+    <span class="as-big"><span data-draw="coup" data-source="faits" data-field="valeur" data-where="cle=elec_jours_coupures">—</span> jours</span>
+    <p class="as-p as-m">Délestages de septembre 2026. Les coupures sont revenues en octobre, puis en novembre avec la panne de <a href="https://senenews.com/actualites/coupures-delectricite-la-nouvelle-annonce-importante-de-la-senelec_607722.html" target="_blank" rel="noopener">Sendou</a>.</p></div>
+  <div class="as-card" id="c-stock"><h2 class="as-h2">Un stock légal mince</h2>
+    <span class="as-big"><span data-draw="legal" data-source="faits" data-field="valeur" data-where="cle=petrole_stock_legal">—</span> jours</span>
+    <p class="as-p as-m">Réserve de carburant exigée des importateurs. L'État vise 90 jours. Le stock réel n'est pas publié.</p></div>
+  <div class="as-card" id="c-butane"><h2 class="as-h2">Du butane pour moins d'un mois</h2>
+    <span class="as-big"><span data-draw="e-cuves_butane" data-source="effets" data-field="cuves_butane" data-row="0">—</span> jours</span>
+    <p class="as-p as-m">Ce que tiendraient les cuves du pays, même pleines. Calcul à partir de la capacité et de la consommation des ménages.</p></div>
+  <div class="as-card" id="c-dette"><h2 class="as-h2">Senelec manque d'argent</h2>
+    <span class="as-big"><span data-draw="dette" data-source="faits" data-field="valeur" data-where="cle=senelec_impayes">—</span> milliards FCFA</span>
+    <p class="as-p as-m">Dette de l'État envers elle, selon son syndicat. Elle a vendu pour 784 milliards en 2025.</p></div>
+</section>
+
+<section class="as-card" id="baril" data-embeddable>
+  <h2 class="as-h2">Le baril de pétrole, jour après jour</h2>
+  <p class="as-p">Il valait <b data-draw="b-val" data-source="baril">—</b> $ le <span data-draw="b-date" data-source="baril">—</span>. Relevé chaque semaine.</p>
+  <div class="as-chart dash-skeleton" data-draw="baril" data-source="baril"></div>
+</section>
+
+<section class="as-card" id="energie" data-embeddable>
+  <h2 class="as-h2">Les trois énergies vitales</h2>
+  <p class="as-p as-m">Le score mêle à parts égales le choc de prix récent et la fragilité du pays.</p>
+  <div class="as-scroll"><table class="as-t" data-source="energie" data-row-key="produit">
+    <thead><tr><th data-field="produit">Énergie</th><th data-field="niveau">Niveau</th><th class="n" data-field="score">Score</th><th class="n" data-field="ecart_prix">Coût en FCFA, écart à 12 mois</th><th class="n" data-field="dependance">Part à combustible ou importée</th><th data-field="confiance">Confiance</th></tr></thead>
+    <tbody data-draw="table-energie"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Un astérisque signale une hypothèse. Pour l'électricité, c'est la part produite avec du fioul, du gaz ou du charbon. Sa fragilité compte aussi la marge du soir et les impayés. Avec une confiance faible, le niveau ne dépasse jamais Alerte.</p>
+</section>
+
+<section class="as-card" id="marge" data-embeddable>
+  <div class="as-row"><h2 class="as-h2">Le soir, le réseau n'a presque pas de réserve</h2><span class="as-tag">Estimation</span></div>
+  <p class="as-p as-m">Marge en mégawatts : ce que les centrales peuvent fournir le soir, moins la demande. Sous zéro, il faut couper.</p>
+  <div class="as-chart dash-skeleton" data-draw="marges" data-source="marges"></div>
+  <p class="as-p" style="margin-top:12px">Le pays a 2 290 MW installés, mais environ <b data-draw="e-offre_soir_mw" data-source="effets" data-field="offre_soir_mw" data-row="0">—</b> MW le soir : le soleil est couché, des machines sont en maintenance et le Cap des Biches tourne au ralenti faute de gaz. La future centrale de Gandon ne suffit pas à couvrir une panne.</p>
+  <p class="as-p as-m as-src" style="margin-top:8px">Repère : le syndicat de Senelec annonçait 150 MW manquants en septembre 2026. L'électricité achetée aux voisins n'est pas comptée, faute de chiffre publié.</p>
+</section>
+
+<section class="as-card" id="blocage" data-embeddable>
+  <div class="as-row"><h2 class="as-h2">Si les pétroliers n'arrivent plus</h2><span class="as-tag">Simulation</span></div>
+  <p class="as-p as-m">Jours de carburant restants pendant une crise de quatre mois. Des cargaisons de secours remplacent 70 % des pertes dès le deuxième mois.</p>
+  <div class="as-leg"><span><i data-c="0"></i>Raffinerie à l'arrêt, départ 35 jours</span><span><i data-c="1"></i>Arrivages bloqués, départ 35 jours</span><span><i data-c="2"></i>Arrivages bloqués, départ 90 jours</span></div>
+  <div class="as-chart dash-skeleton" data-draw="scenE" data-source="scenarios_energie"></div>
+  <p class="as-p" style="margin-top:12px">Avec 90 jours, le pays traverse la crise. Mais ses cuves n'en contiennent que <b data-draw="e-cuves_carburant" data-source="effets" data-field="cuves_carburant" data-row="0">—</b>, et <b data-draw="e-cuves_carburant_apres" data-source="effets" data-field="cuves_carburant_apres" data-row="0">—</b> une fois les réservoirs en chantier terminés.</p>
+</section>
+
+<section class="as-card" id="budget" data-embeddable>
+  <div class="as-row"><h2 class="as-h2">Le budget 2027 mise sur un pétrole moins cher</h2><span class="as-tag">Estimation</span></div>
+  <p class="as-p">L'État prévoit <span data-draw="b27" data-source="faits" data-field="valeur" data-where="cle=budget_energie_2027">—</span> milliards FCFA de subventions à l'énergie. À prix inchangés pour les habitants, cela suffit jusqu'à environ <b data-draw="e-baril_equilibre" data-source="effets" data-field="baril_equilibre" data-row="0">—</b> $ le baril. Il valait <span data-draw="e-brent_dernier" data-source="effets" data-field="brent_dernier" data-row="0">—</span> $ en <span data-draw="e-mois" data-source="effets" data-field="donnees_jusqua" data-row="0">—</span>.</p>
+  <div class="as-scroll"><table class="as-t" data-source="budget" data-row-key="baril_usd">
+    <thead><tr><th data-field="baril_usd">Prix du baril</th><th class="n" data-field="besoin">Subvention nécessaire</th><th class="n" data-field="ecart_budget">Écart au budget</th></tr></thead>
+    <tbody data-draw="table-budget"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">En milliards FCFA, ordre de grandeur tiré de l'année 2026. L'État prévoit d'ajuster les prix du super et du gasoil chaque mois : l'écart passerait alors en partie à la pompe.</p>
+</section>
+
+<section class="as-card" id="secteurs" data-embeddable>
+  <h2 class="as-h2">Qui est touché, et en combien de temps</h2>
+  <p class="as-p as-m">Du plus rapide au plus lent. Les niveaux et les délais sont mon jugement, à valider avec chaque secteur.</p>
+  <div class="as-scroll"><table class="as-t" data-source="secteurs" data-row-key="secteur">
+    <thead><tr><th data-field="secteur">Secteur</th><th data-field="delai">Touché en</th><th data-field="electricite">Électricité</th><th data-field="carburants">Carburants</th><th data-field="butane">Butane</th><th data-field="effet">Ce qui se passe</th><th data-field="statut">Preuve</th></tr></thead>
+    <tbody data-draw="table-secteurs"></tbody></table></div>
+</section>
+
+<section class="as-card" id="declencheurs" data-embeddable>
+  <h2 class="as-h2">Quatre seuils pour agir avant la crise</h2>
+  <div class="as-scroll"><table class="as-t" data-source="declencheurs" data-row-key="signal">
+    <thead><tr><th data-field="signal">Signal</th><th data-field="valeur">Aujourd'hui</th><th data-field="seuil">Seuil</th><th data-field="etat">État</th><th data-field="action">Que faire</th></tr></thead>
+    <tbody data-draw="table-decl"></tbody></table></div>
+</section>
+</section>
+
+<section class="as-pane" id="crises-tests" hidden>
+<section class="as-card" id="crises" data-embeddable>
+  <div class="as-row"><h2 class="as-h2">Crises simulées sur le riz et le blé</h2><span class="as-tag">Simulation</span></div>
+  <p class="as-p as-m">Jours de stock restants. Riz : un mois de suspension des importations, puis l'Inde réduit ses ventes. Blé : la Russie ne livre plus pendant quatre mois.</p>
+  <div class="as-leg"><span><i data-c="0"></i>Riz, départ 60 jours</span><span><i data-c="1"></i>Riz, départ 30 jours</span><span><i data-c="2"></i>Blé, départ 55 jours</span></div>
+  <div class="as-chart dash-skeleton" data-draw="scen" data-source="scenarios"></div>
+  <div class="as-grid" style="margin-top:20px">
+    <div><h3 class="as-h2">Riz</h3><p class="as-p">Un mois de suspension retire <b data-draw="e-jours_perdus_suspension" data-source="effets" data-field="jours_perdus_suspension" data-row="0">—</b> jours de stock. Si le prix mondial montait de 20 %, le kilo à 300 FCFA passerait à <b data-draw="e-riz_prix" data-source="effets" data-field="riz_prix" data-row="0">—</b> FCFA.</p>
+      <ul class="as-ul"><li>Publier chaque mois un seul chiffre de stock.</li><li>Ne suspendre les importations que si le stock dépasse deux mois.</li><li>Commander tôt au Pakistan, au Brésil et en Thaïlande.</li></ul></div>
+    <div><h3 class="as-h2">Blé</h3><p class="as-p">La baguette à 150 FCFA coûterait <b data-draw="e-baguette_prix" data-source="effets" data-field="baguette_prix" data-row="0">—</b> FCFA si le blé montait de 30 %.</p>
+      <ul class="as-ul"><li>Fixer un stock minimum chez les meuniers.</li><li>Prévoir un fournisseur de secours hors mer Noire.</li></ul></div>
+    <div><h3 class="as-h2">Du gasoil à l'assiette</h3><p class="as-p">Avec un baril à 125 $, il manquerait <b data-draw="e-gasoil_ecart" data-source="effets" data-field="gasoil_ecart" data-row="0">—</b> FCFA par litre de gasoil. En reporter la moitié à la pompe ajouterait <b data-draw="e-transport_pct" data-source="effets" data-field="transport_pct" data-row="0">—</b> % au transport et <b data-draw="e-aliment_pct" data-source="effets" data-field="aliment_pct" data-row="0">—</b> % aux aliments.</p>
+      <ul class="as-ul"><li>Cibler l'aide sur le transport de vivres et la pêche.</li></ul></div>
+  </div>
+</section>
+
+<section class="as-card" id="test" data-embeddable>
+  <h2 class="as-h2">Le système aurait-il vu venir les hausses passées ?</h2>
+  <p class="as-p as-m">Test sur le riz importé vendu sur les marchés sénégalais. Une alerte est juste si le prix local monte d'au moins 10 % dans les six mois.</p>
+  <div class="as-scroll"><table class="as-t" data-source="test_riz" data-row-key="periode">
+    <thead><tr><th data-field="periode">Période</th><th class="n" data-field="alertes">Mois en alerte</th><th class="n" data-field="precision">Alertes justes</th><th class="n" data-field="frequence_base">Au hasard</th><th class="n" data-field="rappel">Hausses repérées</th></tr></thead>
+    <tbody data-draw="table-test"></tbody></table></div>
+  <p class="as-p" style="margin-top:12px">L'alerte fait mieux que le hasard, mais elle se trompe souvent. Elle dit où regarder, pas quoi conclure.</p>
+  <div class="as-scroll"><table class="as-t" data-source="mesures" data-row-key="mesure">
+    <thead><tr><th data-field="mesure">Hausse de prix ou crise au Sénégal</th><th data-field="mois">Date</th><th data-field="premiere_alerte">En alerte depuis</th></tr></thead>
+    <tbody data-draw="table-mesures"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Cinq cas ne font pas une preuve. Pour l'énergie, le signal n'a pas encore été testé sur une longue période.</p>
+</section>
+</section>
+
+<section class="as-pane" id="mises-a-jour" hidden>
+<section class="as-card" id="regle" data-embeddable>
+  <h2 class="as-h2">Une donnée n'entre que si elle améliore la page</h2>
+  <ol class="as-ul"><li>Elle a une source vérifiable et une date.</li><li>Elle est plus récente, ou elle comble un manque.</li><li>Sa valeur est plausible. Si elle a doublé ou chuté de moitié, il faut une deuxième source.</li><li>Après son ajout, tous les contrôles passent et le test sur le passé ne se dégrade pas.</li></ol>
+  <p class="as-p" style="margin-top:12px">Dossiers remplis à <b data-draw="e-qualite" data-source="etat" data-field="qualite" data-row="0">—</b> %. Entrées acceptées : <b data-draw="e-ok" data-source="etat" data-field="donnees_acceptees" data-row="0">—</b>. Écartées ou à confirmer : <b data-draw="e-non" data-source="etat" data-field="donnees_ecartees" data-row="0">—</b>.</p>
+</section>
+<section class="as-card" id="calendrier" data-embeddable>
+  <h2 class="as-h2">Quand chaque filière est mise à jour</h2>
+  <p class="as-p as-m">Énergie, pétrole et riz chaque lundi. Les autres le 13 du mois, quand les chiffres officiels sont sortis.</p>
+  <div class="as-scroll"><table class="as-t" data-source="alertes" data-row-key="id"><thead><tr><th data-field="produit">Filière</th><th data-field="cadence">Rythme</th><th data-field="donnee">Donnée la plus récente</th><th data-field="prochaine">Prochaine mise à jour</th><th>État</th><th class="n" data-field="elements">Dossier rempli</th></tr></thead><tbody data-draw="table-cal"></tbody></table></div>
+</section>
+<section class="as-card" id="journal" data-embeddable>
+  <h2 class="as-h2">Journal des données reçues</h2>
+  <div class="as-scroll"><table class="as-t" data-source="journal" data-row-key="n"><thead><tr><th data-field="date">Date</th><th data-field="quoi">Donnée</th><th data-field="decision">Décision</th><th data-field="motif">Pourquoi</th><th data-field="effet">Effet</th></tr></thead><tbody data-draw="table-journal"></tbody></table></div>
+</section>
+<section class="as-card" id="preuves">
+  <h2 class="as-h2">D'où viennent les chiffres</h2>
+  <details><summary>Hypothèses à valider avec des experts</summary><div class="as-scroll"><table class="as-t" data-source="hypotheses" data-row-key="cle"><thead><tr><th data-field="source">Hypothèse</th><th class="n" data-field="valeur">Valeur</th><th data-field="unite">Unité</th></tr></thead><tbody data-draw="table-hyp"></tbody></table></div></details>
+  <details style="margin-top:10px"><summary>Chiffres publiés et leurs sources</summary><div class="as-scroll"><table class="as-t" data-source="faits" data-row-key="cle"><thead><tr><th data-field="source">Source</th><th class="n" data-field="valeur">Valeur</th><th data-field="unite">Unité</th><th data-field="date">Période</th></tr></thead><tbody data-draw="table-faits"></tbody></table></div></details>
+</section>
+</section>
+</div>
+<script>
+const nf = (d) => new Intl.NumberFormat('fr-FR', {maximumFractionDigits: d});
+const num = (v, d = 1) => v == null || v === '' ? '—' : nf(d).format(+v);
+const signe = (v) => v == null ? '—' : (v > 0 ? '+' : '') + num(v) + ' %';
+const mois = d3.utcParse('%Y-%m');
+const moisFr = (s) => s ? new Intl.DateTimeFormat('fr-FR', {month: 'long', year: 'numeric', timeZone: 'UTC'}).format(mois(s)) : 'pas d’alerte';
+const rows = (id) => { const g = dash.data(id); return g.status === 'ok' ? g.data : null; };
+const val = (name, id, find, fmt) => dash.draw(name, (el) => { const r = rows(id), x = r && find(r); el.textContent = x == null ? '—' : fmt(x); });
+val('premier', 'alertes', (r) => r[0].produit, String);
+const fait = (n, cle) => val(n, 'faits', (r) => r.find((x) => x.cle === cle)?.valeur, num);
+fait('coup', 'elec_jours_coupures'); fait('legal', 'petrole_stock_legal'); fait('dette', 'senelec_impayes'); fait('b27', 'budget_energie_2027'); fait('pna', 'pna_creances');
+for (const k of ['jours_perdus_suspension', 'riz_prix', 'baguette_prix', 'gasoil_ecart', 'transport_pct', 'aliment_pct', 'cuves_butane', 'cuves_carburant', 'cuves_carburant_apres', 'offre_soir_mw', 'baril_equilibre', 'brent_dernier']) val('e-' + k, 'effets', (r) => r[0][k], num);
+document.querySelectorAll('.as-leg i[data-c]').forEach((i) => { i.style.background = dash.colors[+i.dataset.c]; });
+
+val('e-mois', 'effets', (r) => r[0].donnees_jusqua, moisFr);
+const table = (name, id, key, cells, garde) => dash.draw(name, (tb) => {
+  const g = dash.data(id), L = g.status === 'ok' ? (garde ? g.data.filter(garde) : g.data) : [], cols = tb.closest('table').querySelectorAll('th').length;
+  if (g.status !== 'ok') { const td = document.createElement('td'); td.colSpan = cols; td.textContent = g.status === 'error' ? 'Ces données n’ont pas pu être chargées.' : '…'; const tr = document.createElement('tr'); tr.append(td); tb.replaceChildren(tr); return; }
+  tb.replaceChildren(...L.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r[key]);
+    for (const [v, cls, href] of cells(r)) {
+      const td = document.createElement('td'); let t = td;
+      if (cls === 'lv' || cls === 'dep') { t = document.createElement('span'); t.className = 'as-' + cls; t.dataset.n = v; td.append(t); } else if (cls) td.className = cls;
+      if (href && /^https?:\/\//.test(href)) { t = document.createElement('a'); t.href = href; t.target = '_blank'; t.rel = 'noopener'; td.append(t); }
+      t.textContent = v; tr.append(td);
+    }
+    return tr;
+  }));
+});
+table('table-energie', 'energie', 'produit', (r) => [[r.produit], [r.niveau, 'lv'], [num(r.score, 0), 'n'], [signe(r.ecart_prix), 'n'], [num(r.dependance, 0) + ' %' + (r.dependance_statut === 'hypothèse' ? ' *' : ''), 'n'], [r.confiance]]);
+table('table-budget', 'budget', 'baril_usd', (r) => [[num(r.baril_usd, 0) + ' $'], [num(r.besoin, 0), 'n'], [(r.ecart_budget > 0 ? '+' : '') + num(r.ecart_budget, 0), 'n']]);
+table('table-secteurs', 'secteurs', 'secteur', (r) => [[r.secteur], [r.delai], [r.electricite, 'dep'], [r.carburants, 'dep'], [r.butane, 'dep'], [r.effet, 'as-large'], [r.statut === 'constaté' ? 'Constaté' : 'À vérifier', '', r.statut === 'constaté' ? r.url : '']]);
+table('table-decl', 'declencheurs', 'signal', (r) => [[r.signal], [r.valeur], [r.seuil], [r.etat, 'lv'], [r.action, 'as-large']]);
+table('table-test', 'test_riz', 'periode', (r) => [[r.periode], [num(r.alertes, 0), 'n'], [num(r.precision, 0) + ' %', 'n'], [num(r.frequence_base, 0) + ' %', 'n'], [num(r.rappel, 0) + ' %', 'n']]);
+table('table-mesures', 'mesures', 'mesure', (r) => [[r.mesure, '', r.source], [moisFr(r.mois)], [moisFr(r.premiere_alerte)]]);
+table('table-hyp', 'hypotheses', 'cle', (r) => [[r.cle.endsWith('_dependance') ? 'Part importée, ' + ({carburant: 'carburants', butane: 'butane', huile: 'huile végétale', engrais: 'engrais'})[r.cle.split('_')[0]] + '. ' + r.source : r.source], [num(r.valeur), 'n'], [r.unite]]);
+table('table-faits', 'faits', 'cle', (r) => [[r.source, '', r.url], [num(r.valeur), 'n'], [r.unite], [r.date]]);
+
+function lignes(el, {id, H = 290, series, x, xTicks, xFmt, y, yFmt, label, tip, dots, zero}) {
+  const W = el.clientWidth, m = {t: 14, r: 26, b: 28, l: 52};
+  el.replaceChildren();
+  if (W < 80) return;
+  const X = x.copy().range([m.l, W - m.r]), Y = d3.scaleLinear().domain(y).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  for (const t of Y.ticks(5)) {
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', Y(t)).attr('y2', Y(t)).style('stroke', zero && t === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+    svg.append('text').attr('x', m.l - 8).attr('y', Y(t)).attr('dy', '.32em').attr('text-anchor', 'end').text(yFmt(t));
+  }
+  for (const t of xTicks) svg.append('text').attr('x', X(t)).attr('y', H - 8).attr('text-anchor', 'middle').text(xFmt(t));
+  const line = d3.line().x((d) => X(d.x)).y((d) => Y(d.y));
+  series.forEach((s, i) => svg.append('path').datum(s).attr('d', line).style('fill', 'none').style('stroke', dash.colors[i]).style('stroke-width', 2).style('stroke-linejoin', 'round'));
+  if (dots) svg.selectAll('.d').data(dots).join('circle').attr('cx', (d) => X(d.x)).attr('cy', (d) => Y(d.y)).attr('r', 4).style('fill', 'var(--color-bad)').style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+  const cur = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
+  const box = document.createElement('div'); box.className = 'as-tip'; box.hidden = true; el.append(box);
+  const bis = d3.bisector((d) => d.x).center;
+  svg.on('pointermove', (e) => {
+    const px = d3.pointer(e)[0], k = bis(series[0], X.invert(px)), d = series[0][k], cx = X(d.x);
+    cur.style('display', null).attr('x1', cx).attr('x2', cx);
+    box.replaceChildren(...tip(k).map((t) => { const p = document.createElement('div'); p.textContent = t; return p; }));
+    box.hidden = false;
+    box.style.left = Math.max(0, Math.min(W - box.offsetWidth, cx + (cx > W / 2 ? -box.offsetWidth - 12 : 12))) + 'px';
+  }).on('pointerleave', () => { box.hidden = true; cur.style('display', 'none'); });
+}
+const etat = (el, g) => { if (g.status !== 'loading') el.classList.remove('dash-skeleton'); if (g.status === 'ok') return true; el.textContent = g.status === 'error' ? 'Ce graphique n’a pas pu être chargé.' : ''; return false; };
+const jours = (nom, id, label) => dash.draw(nom, (el) => {
+  const g = dash.data(id); if (!etat(el, g)) return;
+  const by = [...d3.group(g.data, (r) => r.serie)], series = by.map(([, v]) => v.map((r) => ({x: +r.mois, y: +r.jours})));
+  const n = d3.max(series[0], (d) => d.x);
+  lignes(el, {series, x: d3.scaleLinear().domain([0, n]), xTicks: d3.range(0, n + 1), xFmt: (t) => t === 0 ? 'Début' : (el.clientWidth > 520 ? 'Mois ' : 'M') + t, y: [0, d3.max(series.flat(), (d) => d.y)], yFmt: (v) => num(v, 0) + ' j', zero: true,
+    label, tip: (k) => [k === 0 ? 'Début' : 'Mois ' + k, ...by.map(([nom], i) => nom + ' : ' + series[i][k].y + ' j')]});
+});
+jours('scen', 'scenarios', 'Simulation des jours de stock de riz et de blé, mois après mois');
+jours('scenE', 'scenarios_energie', 'Simulation des jours de carburant restants, mois après mois');
+dash.draw('marges', (el) => {
+  const g = dash.data('marges'); if (!etat(el, g)) return;
+  const W = el.clientWidth; el.replaceChildren(); if (W < 80) return;
+  const d = g.data, pas = 50, H = d.length * pas + 6, X = d3.scaleLinear().domain([Math.min(0, d3.min(d, (r) => +r.marge_mw)), Math.max(0, d3.max(d, (r) => +r.marge_mw))]).range([64, W - 64]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Marge électrique du soir en mégawatts, selon six situations');
+  svg.append('line').attr('x1', X(0)).attr('x2', X(0)).attr('y1', 0).attr('y2', H).style('stroke', 'var(--cds-chart-axis)');
+  d.forEach((r, i) => {
+    const v = +r.marge_mw, y = i * pas, t = (v > 0 ? '+' : '') + num(v, 0) + ' MW';
+    const b = svg.append('g'); b.append('title').text(r.situation + ' : ' + t);
+    b.append('rect').attr('x', 0).attr('y', y).attr('width', W).attr('height', pas).style('fill', 'transparent');
+    b.append('text').attr('x', 0).attr('y', y + 14).text(r.situation);
+    b.append('rect').attr('x', Math.min(X(0), X(v))).attr('y', y + 21).attr('width', Math.max(2, Math.abs(X(v) - X(0)))).attr('height', 16).attr('rx', 3).style('fill', v < 0 ? 'var(--color-bad)' : dash.colors[0]);
+    b.append('text').attr('x', X(v) + (v < 0 ? -6 : 6)).attr('y', y + 33).attr('text-anchor', v < 0 ? 'end' : 'start').style('fill', 'var(--color-fg)').text(t);
+  });
+});
+const jourFr = (s) => { const d = d3.utcParse('%Y-%m-%d')(s); return d ? new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(d) : (/^\d{4}-\d{2}$/.test(s) ? moisFr(s) : s || '—'); };
+val('n-fil', 'etat', (r) => r[0].filieres, num); val('n-crit', 'etat', (r) => r[0].critiques, num); val('n-al', 'etat', (r) => r[0].alertes, num); val('n-non', 'etat', (r) => r[0].non_notees, num);
+val('calcul', 'etat', (r) => r[0].calcul, jourFr); val('e-qualite', 'etat', (r) => r[0].qualite, num); val('e-ok', 'etat', (r) => r[0].donnees_acceptees, num); val('e-non', 'etat', (r) => r[0].donnees_ecartees, num);
+
+// filière choisie
+let choisie = null;
+const fil = () => { const r = rows('alertes'); return r && (r.find((x) => x.id === choisie) ?? r[0]); };
+const GROUPES = {energie: 'Énergie', alimentation: 'Alimentation', agrisante: 'Agriculture et santé', construction: 'Construction', export: 'Exportations'};
+const FICHE = ['f-nom', 'f-niveau', 'f-score', 'choix', 'f-pourquoi', 'f-action', 'f-dossier', 'f-graphe', 'f-prix', 'f-evenements', 'f-cadence', 'f-prochaine', 'f-sources', 'f-confiance'];
+const blocs = () => { const f = fil(); for (const [b, id] of [['prix', 'prix_villes'], ['evenements', 'evenements'], ['graphe', 'historique']]) { const r = rows(id); document.querySelectorAll(`[data-bloc="${b}"]`).forEach((e) => { e.hidden = !!(f && r) && !r.some((x) => x.filiere === f.id); }); } };
+dash.onData(blocs);
+const choisir = (id, aller) => {
+  choisie = id; blocs();
+  for (const n of [...FICHE, ...Object.keys(GROUPES).map((g) => 'g-' + g)]) dash.draw(n);
+  if (aller) document.querySelectorAll('#fiche').forEach((e) => e.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto'}));
+};
+const span = (t, cls, r, champ) => { const e = document.createElement('span'); e.textContent = t; if (cls) e.className = cls; if (champ) { e.dataset.source = 'alertes'; e.dataset.field = champ; e.dataset.where = 'id=' + r.id; } return e; };
+for (const [g, nom] of Object.entries(GROUPES)) dash.draw('g-' + g, (el) => {
+  const d = dash.data('alertes');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Les filières n’ont pas pu être chargées.' : '…'; return; }
+  const actif = document.activeElement?.dataset?.id;
+  el.replaceChildren(...d.data.filter((r) => r.secteur === nom).map((r) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'as-f'; b.dataset.id = r.id; b.setAttribute('aria-pressed', String(r.id === fil().id));
+    const t = document.createElement('b'); t.append(span(r.produit, '', r, 'produit'));
+    const n = span(r.niveau, 'as-lv', r, 'niveau'); n.dataset.n = r.niveau;
+    const l = document.createElement('small');
+    if (r.score == null) l.append('Dossier : ', span(num(r.elements), '', r, 'elements'), ' données sur ' + r.elements_attendus);
+    else l.append('Score ', span(num(r.score, 0), '', r, 'score'), ' · cours ', span(signe(r.ecart_prix), '', r, 'ecart_prix'));
+    const p = document.createElement('span'), i = document.createElement('i'); p.className = 'as-bar'; i.style.width = (r.score ?? 0) + '%';
+    if (r.niveau === 'Critique') i.style.background = 'var(--color-bad)'; else if (r.niveau === 'Alerte' || r.niveau === 'Vigilance') i.style.background = 'var(--color-warn)';
+    p.append(i); b.append(t, n, p, l); b.onclick = () => choisir(r.id, true);
+    return b;
+  }));
+  if (actif) el.querySelector(`[data-id="${CSS.escape(actif)}"]`)?.focus({preventScroll: true});
+});
+dash.draw('choix', (sel) => {
+  const r = rows('alertes') ?? [];
+  sel.replaceChildren(...Object.values(GROUPES).map((g) => { const o = document.createElement('optgroup'); o.label = g; o.append(...r.filter((x) => x.secteur === g).map((x) => new Option(x.produit, x.id))); return o; }));
+  if (r.length) sel.value = fil().id;
+  sel.onchange = () => choisir(sel.value, false);
+});
+const champ = (n, f) => dash.draw(n, (el) => { const r = fil(); el.textContent = r ? f(r) : '—'; });
+champ('f-nom', (r) => r.produit); champ('f-pourquoi', (r) => r.pourquoi); champ('f-action', (r) => r.action); champ('f-cadence', (r) => r.cadence);
+champ('f-prochaine', (r) => jourFr(r.prochaine)); champ('f-sources', (r) => r.source_maj); champ('f-confiance', (r) => r.confiance.toLowerCase());
+champ('f-score', (r) => r.score == null ? 'pas de cours mondial comparable' : `score ${num(r.score, 0)} sur 100 : choc ${num(r.choc, 0)}, fragilité ${num(r.fragilite, 0)}`);
+dash.draw('f-niveau', (el) => { const r = fil(); el.textContent = r ? r.niveau : '—'; if (r) el.dataset.n = r.niveau; });
+const deFil = (x) => x.filiere === fil()?.id;
+table('f-dossier', 'dossier', 'cle', (r) => [[r.element], [r.valeur], [jourFr(r.date)], [r.statut, '', r.url]], deFil);
+table('f-prix', 'prix_villes', 'cle', (r) => [[r.produit, 'as-large'], [r.unite], ...['Dakar', 'Diourbel', 'Kaolack', 'Kolda', 'Saint Louis', 'Thiès'].map((v) => [num(r[v], 0), 'n']), [signe(r.variation), 'n'], [num(r.ecart_villes, 0) + ' %', 'n']], deFil);
+table('f-evenements', 'evenements', 'cle', (r) => [[jourFr(r.date)], [r.titre, 'as-large', r.url]], deFil);
+const annees = (el, ex) => d3.utcYear.range(d3.utcYear.ceil(ex[0]), ex[1]).filter((_, i) => el.clientWidth > 560 || i % 2 === 0);
+dash.draw('f-graphe', (el) => {
+  const g = dash.data('historique'); if (!etat(el, g)) return;
+  const f = fil(); if (!f) return;
+  const s = g.data.filter((r) => r.filiere === f.id).map((r) => ({x: mois(r.date), y: +r.ecart, a: r.alerte === true, d: r.date}));
+  if (!s.length) { el.textContent = 'Aucun cours mondial comparable n’est suivi pour cette filière.'; return; }
+  const ex = d3.extent(s, (d) => d.x), a = s.filter((d) => d.a);
+  lignes(el, {H: 270, series: [s], x: d3.scaleUtc().domain(ex), xTicks: annees(el, ex), xFmt: d3.utcFormat('%Y'),
+    y: [Math.min(0, d3.min(s, (d) => d.y)), d3.max(s, (d) => d.y)], yFmt: (v) => num(v, 0) + ' %', zero: true, dots: a,
+    label: `${f.produit} : écart de prix mensuel, ${a.length} mois en alerte depuis 2019`, tip: (k) => [moisFr(s[k].d), 'Écart : ' + signe(s[k].y), s[k].a ? 'En alerte' : 'Pas d’alerte']});
+});
+const jourUtc = d3.utcParse('%Y-%m-%d');
+val('b-val', 'baril', (r) => r.at(-1)?.brent_usd, num); val('b-date', 'baril', (r) => r.at(-1)?.date, jourFr);
+dash.draw('baril', (el) => {
+  const g = dash.data('baril'); if (!etat(el, g)) return;
+  const s = g.data.map((r) => ({x: jourUtc(r.date), y: +r.brent_usd, d: r.date, f: +r.fcfa})); if (s.length < 2) { el.textContent = 'Pas encore assez de relevés.'; return; }
+  const ex = d3.extent(s, (d) => d.x);
+  lignes(el, {series: [s], x: d3.scaleUtc().domain(ex), xTicks: d3.utcMonth.range(d3.utcMonth.ceil(ex[0]), ex[1]).filter((_, i, t) => el.clientWidth > 520 || t.length < 5 || i % 2 === 0), xFmt: (d) => new Intl.DateTimeFormat('fr-FR', {month: 'short', timeZone: 'UTC'}).format(d),
+    y: d3.extent(s, (d) => d.y), yFmt: (v) => num(v, 0) + ' $', label: `Prix du baril de Brent, du ${jourFr(s[0].d)} au ${jourFr(s.at(-1).d)}`, tip: (k) => [jourFr(s[k].d), num(s[k].y) + ' $', num(s[k].f, 0) + ' FCFA']});
+});
+const aujourdhui = new Date().toISOString().slice(0, 10), plus = (s, n) => { const d = jourUtc(s); return d ? d3.utcDay.offset(d, n).toISOString().slice(0, 10) : ''; };
+table('table-cal', 'alertes', 'id', (r) => [[r.produit], ['Chaque ' + r.cadence], [jourFr(r.donnee)], [jourFr(r.prochaine)], [!r.donnee ? 'Sans donnée' : plus(r.prochaine, 3) >= aujourdhui ? 'À jour' : 'En retard', 'lv'], [r.elements + ' sur ' + r.elements_attendus, 'n']]);
+table('table-journal', 'journal', 'n', (r) => [[jourFr(r.date)], [r.quoi, 'as-large', r.url], [r.decision, 'lv'], [r.motif, 'as-large'], [r.effet || '—', 'as-large']]);
+
+// filtres et onglets
+document.querySelectorAll('.as-chip').forEach((c) => c.addEventListener('click', () => {
+  document.querySelectorAll('.as-chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+  document.querySelectorAll('.as-groupe').forEach((g) => { g.hidden = c.dataset.g !== 'tout' && g.dataset.g !== c.dataset.g; });
+}));
+const onglets = [...document.querySelectorAll('.as-tab')];
+const ouvrir = (id) => { onglets.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.t === id))); document.querySelectorAll('.as-pane').forEach((p) => { p.hidden = p.id !== id; }); };
+onglets.forEach((t) => t.addEventListener('click', () => { ouvrir(t.dataset.t); dash.setLink(t.dataset.t); }));
+if (onglets.some((t) => t.dataset.t === location.hash.slice(1))) ouvrir(location.hash.slice(1));
+addEventListener('beforeprint', () => document.querySelectorAll('.as-pane').forEach((p) => { p.hidden = false; }));
+addEventListener('afterprint', () => ouvrir(onglets.find((t) => t.getAttribute('aria-selected') === 'true')?.dataset.t ?? 'filieres'));
+</script>

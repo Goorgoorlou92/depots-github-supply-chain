@@ -1,0 +1,56 @@
+"""python test_moteur.py : contrôles du moteur."""
+import moteur as m
+
+def serie(v): return [("%d-%02d" % (2000 + i // 12, i % 12 + 1), x, x) for i, x in enumerate(v)]
+
+# 1. pas d'information du futur : changer la fin ne change pas les signaux d'avant
+base = [100 + (i * 7) % 13 for i in range(120)]
+assert m.signaux(serie(base))[:90] == m.signaux(serie(base[:102] + [999] * 18))[:90]
+# 2. un doublement du prix déclenche une alerte, une chute non
+assert m.signaux(serie(base + [250]))[-1]["alerte"] and not m.signaux(serie(base + [20]))[-1]["alerte"]
+# 3. stock : sans choc il reste stable ; un mois sans importation coûte un mois d'importations
+k = dict(conso_an=1200, import_an=600, prod_an=600, perte=0, remplacement=0, delai=2)
+assert set(m.simuler(60, duree=4, **k)) == {60}
+assert m.simuler(60, duree=4, suspension=1, **k)[1] == round(60 - 50 / 1200 * 365)
+# 4. note de stock et niveaux
+assert (m.note_stock(30), m.note_stock(120), m.niveau(75), m.niveau(44)) == (100, 0, "Critique", "Normal")
+# 5. calcul complet : comptes cohérents, scores entre 0 et 100
+s = m.main(); b = s["test_riz"][0]
+assert b["alertes_justes"] + b["fausses_alertes"] == b["alertes"] and b["alertes_justes"] + b["hausses_ratees"] == b["hausses"]
+assert all(r["score"] is None or 0 <= r["score"] <= 100 for r in s["alertes"])
+# 6. électricité : perdre le Cap des Biches coûte exactement sa puissance ; plus de demande réduit la marge
+F = {r["cle"]: r for r in m.lire("faits.csv")}
+g = [x["marge_mw"] for x in m.marges(F)[1]]
+assert abs(g[0] - g[1] - 240) <= 1 and g[3] < g[0]
+# 7. budget : au baril d'équilibre, le besoin tombe sur le budget prévu ; un baril plus cher coûte plus
+b = s["budget"]
+assert all(x["besoin"] < y["besoin"] for x, y in zip(b, b[1:]))
+eq = s["effets"][0]["baril_equilibre"]
+assert all((x["ecart_budget"] > 0) == (x["baril_usd"] > eq) for x in b)
+# 8. pétrole : un mois sans arrivage coûte 30 jours
+c = [r["jours"] for r in s["scenarios_energie"] if r["serie"].endswith("90 jours")]
+assert c[0] - c[1] == 30
+# 9. indice des combustibles : moyenne 2025 = 100
+i = [v for d, v, _ in m.series_fcfa()[0]["cout_electricite"] if d[:4] == "2025"]
+assert abs(sum(i) / len(i) - 100) < 1e-6
+# 10. exportations : c'est la baisse du cours qui alerte, pas la hausse
+haut, bas = m.signaux(serie(base + [250])), m.signaux(serie(base + [20]))
+assert not m.sens_risque(haut, "export")[-1]["alerte"] and m.sens_risque(bas, "export")[-1]["alerte"]
+# 11. catalogue : identifiants uniques, chaque clé citée existe, aucun niveau critique avec une confiance faible
+C = m.lire("filieres.csv"); ids = [f["id"] for f in C]
+assert len(set(ids)) == len(ids) == len(s["alertes"])
+assert all(k in F for f in C for k in [f["dep_cle"], f["stock_cle"], f["conc_cle"], *f["valeur_cles"].split("+")] if k)
+assert not any(r["niveau"] == "Critique" and r["confiance"] == "Faible" for r in s["alertes"])
+# 12. calendrier : la prochaine mise à jour est toujours après aujourd'hui
+import datetime as dt
+for j in range(400):
+    x = dt.date(2026, 1, 1) + dt.timedelta(days=j)
+    assert x < m.prochaine("semaine", x) <= x + dt.timedelta(days=7) and x < m.prochaine("mois", x) <= x + dt.timedelta(days=31)
+# 13. entrée des données : on accepte le neuf et on écarte le douteux
+import maj
+K = {"fait": [dict(cle="a", valeur="10", unite="%", statut="publié", date="2026-01", source="s", url="https://x.sn")], "prix_ville": [], "commerce": [], "evenement": []}
+c = lambda **k: maj.controler({**dict(type="fait", cle="a", valeur=11, unite="%", date="2026-02", source="s", url="https://x.sn/1"), **k}, K, {"riz"})[0]
+assert c() == "Accepté" and c(valeur=60) == "À confirmer" and c(valeur=60, url2="https://y.sn") == "Accepté"
+assert c(valeur=60, url2="https://x.sn/2") == "À confirmer"
+assert {c(url=""), c(date="2025-12"), c(date="2099-01"), c(unite="MW"), c(cle="b"), c(valeur="abc"), c(valeur="nan"), c(valeur=10, date="2026-01")} == {"Refusé"}
+print("13 contrôles réussis")
