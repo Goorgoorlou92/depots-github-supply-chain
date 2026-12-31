@@ -6,10 +6,10 @@ La page en ligne lit un fichier par jeu de données. L'archive contient les donn
 reprendre le projet sur une machine neuve (python publier.py restaurer ARCHIVE.json DOSSIER).
 """
 import csv, datetime as dt, hashlib, json, os, sys
-import moteur
+import moteur, prevision
 
 ICI = moteur.ICI
-CODE = ["moteur.py", "analyse.py", "collecte.py", "maj.py", "test_moteur.py", "note_hebdo.py", "fiche.py", "publier.py"]
+CODE = ["moteur.py", "analyse.py", "prevision.py", "collecte.py", "maj.py", "test_moteur.py", "note_hebdo.py", "fiche.py", "publier.py"]
 LOGICIEL = ["logiciel.py", "coquille.html", "main.go", "avertir_windows.go", "go.mod", "fabriquer.py", "essai_logiciel.py", "version.txt"]
 BM = moteur.PINK
 TITRES = {
@@ -35,14 +35,23 @@ TITRES = {
     "voisins": ("Le Sénégal et onze pays d'Afrique", "Perspectives de l'économie mondiale du FMI.", "https://data.imf.org/"),
     "bibliotheque": ("Bibliothèque de séries", "Toutes les séries longues sur le Sénégal, une ligne par série, avec leur source.", None),
     "inventaire": ("Grandes bases utilisées", "Organisme, contenu, volume, période et date de lecture.", None),
+    "previsions": ("Prévisions de l'année", "Estimations calculées sur les cours de la Banque mondiale et de l'EIA. Fourchettes tirées des erreurs passées. Ce ne sont pas des certitudes.", BM),
+    "previsions_mois": ("Prévisions mois par mois", "Prix réels des deux dernières années, puis estimation et fourchette pour chaque mois.", BM),
+    "previsions_risque": ("Risque d'alerte prix", "Chance estimée qu'une alerte prix se déclenche au moins un mois dans l'année.", BM),
+    "previsions_tests": ("Test du risque annoncé", "Chances annoncées sur les années passées, comparées aux alertes vraiment arrivées.", BM),
+    "previsions_budget": ("Subvention de l'énergie", "Estimation selon le prix du baril, avec les prix à la pompe d'aujourd'hui.", None),
+    "previsions_pays": ("Prévisions des organismes", "Chiffres publiés par le FMI, le ministère des Finances et la BCEAO, avec leur lien.", None),
+    "previsions_bilan": ("Fiabilité des prévisions", "Tests de la méthode sur les années passées.", None),
+    "previsions_suivi": ("Prévisions comparées à la réalité", "Chaque prévision est figée à sa date puis comparée au prix réel.", None),
     "archive": ("Archive du projet", "Code et données du projet, pour le reprendre sur une autre machine.", None),
 }
 RYTHME = {"alertes": "Lundi, jeudi et le 13 du mois", "baril": "Lundi et jeudi", "tendances": "Lundi, jeudi et le 13 du mois", "evolution": "Le 13 du mois", "evolution_filieres": "Le 13 du mois", "prix_villes": "Le 13 du mois", "historique": "Le 13 du mois",
           "port_rythme": "Lundi et jeudi", "port_etat": "Lundi et jeudi", "bibliotheque": "Lundi, jeudi et le 13 du mois", "inventaire": "Lundi, jeudi et le 13 du mois", "stocks": "Lundi et jeudi",
-          "fournisseurs": "Le 13 du mois", "fournisseurs_pays": "Le 13 du mois", "fournisseurs_ans": "Le 13 du mois", "transmission": "Le 13 du mois", "voisins": "Lundi et jeudi"}
+          "fournisseurs": "Le 13 du mois", "fournisseurs_pays": "Le 13 du mois", "fournisseurs_ans": "Le 13 du mois", "transmission": "Le 13 du mois", **{"previsions" + x: "Le 13 du mois" for x in ("", "_mois", "_risque", "_tests", "_suivi")}, "previsions_bilan": "Le 13 du mois", "previsions_budget": "Lundi, jeudi et le 13 du mois", "previsions_pays": "Le 13 du mois", "voisins": "Lundi et jeudi"}
 JEUX = ["evolution", "evolution_filieres", "tendances", "alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
         "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz",
-        "fournisseurs", "fournisseurs_pays", "fournisseurs_ans", "port_rythme", "port_etat", "transmission", "stocks", "voisins", "bibliotheque", "inventaire"]
+        "fournisseurs", "fournisseurs_pays", "fournisseurs_ans", "port_rythme", "port_etat", "transmission", "stocks", "voisins", "bibliotheque", "inventaire",
+        "previsions", "previsions_mois", "previsions_risque", "previsions_tests", "previsions_budget", "previsions_pays", "previsions_bilan", "previsions_suivi"]
 
 
 def fichiers():
@@ -71,7 +80,11 @@ def relever(alertes, jour):
 
 
 def prepare():
-    relever(moteur.main()["alertes"], dt.date.today().isoformat())
+    s = moteur.main()
+    relever(s["alertes"], dt.date.today().isoformat())
+    n = prevision.figer(s)
+    if n:
+        print("Prévision figée :", s["previsions_bilan"][0]["edition"], n, "valeurs")
     L = []
     for n in fichiers():
         with open(os.path.join(ICI, n), encoding="utf-8", newline="") as f:

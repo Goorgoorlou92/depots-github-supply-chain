@@ -64,7 +64,7 @@ def main(travail):
     paquet = os.path.join(travail, "paquet.json")
     subprocess.run([sys.executable, "publier.py", "paquet", paquet], cwd=PROJET, check=True)
     with zipfile.ZipFile(os.path.join(d, "construit", "projet.zip"), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as s:
-        for n in ("moteur.py", "analyse.py", "collecte.py", "maj.py", "test_moteur.py", "note_hebdo.py", "LISEZMOI.md", "page/index.html"):
+        for n in ("moteur.py", "analyse.py", "prevision.py", "collecte.py", "maj.py", "test_moteur.py", "note_hebdo.py", "LISEZMOI.md", "page/index.html"):
             s.write(os.path.join(PROJET, n), n)
         for n in ("logiciel.py", "coquille.html", "version.txt"):
             s.write(os.path.join(LOG, n), "app/" + n)

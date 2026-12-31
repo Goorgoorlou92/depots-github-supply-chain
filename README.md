@@ -2,7 +2,7 @@
 
 Outils de gestion des risques d'approvisionnement, appliqués au Sénégal.
 
-- **[alerte-senegal](alerte-senegal/LISEZMOI.md)** : prototype d'alerte précoce. 25 filières vitales, un score et une fiche par filière, l'énergie en détail, des analyses tirées de sept bases internationales (douane, port, stocks, prix, finances publiques), un contrôle de chaque donnée avant son entrée, et un logiciel Windows. Ce n'est pas un système officiel.
+- **[alerte-senegal](alerte-senegal/LISEZMOI.md)** : prototype d'alerte précoce. 25 filières vitales, un score et une fiche par filière, l'énergie en détail, des analyses tirées de sept bases internationales (douane, port, stocks, prix, finances publiques), des prévisions pour 2027 avec leur marge d'erreur, un contrôle de chaque donnée avant son entrée, et un logiciel Windows. Ce n'est pas un système officiel.
 - **supply-chain-lab/installer.py** : installe et configure trois projets open source d'autres auteurs (simulation Monte-Carlo, prédiction des retards, agent IA). Leur code n'est pas copié ici.
 
 ## Logiciel Windows

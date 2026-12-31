@@ -7,6 +7,7 @@ Python 3.9 ou plus, rien à installer.
 
     python test_moteur.py    # contrôles
     python moteur.py         # calcule scores et fiches
+    python prevision.py      # affiche les prévisions de l'année et leurs tests
     python note_hebdo.py     # écrit la note d'une page
     python fiche.py          # écrit ../documents/Senegal_chiffres_cles.pdf (après publier.py prepare ; Node et Playwright requis)
 
@@ -55,6 +56,15 @@ Ces poids et ces seuils sont mes choix, pas une norme. Ils n'ont pas été ajust
 - **Pression des prix** : la même mesure que le choc du score, mois par mois. La courbe du pays est la moyenne des filières notées. Les stocks et la dépendance n'y sont pas, faute de passé publié.
 - **Relevés** : `publier.py prepare` garde les scores du jour dans `donnees/scores.csv`, pour montrer ce qui change d'une mise à jour à l'autre.
 
+## Prévisions de l'année
+`prevision.py` estime le prix moyen de l'année à venir, en FCFA, pour chaque cours suivi.
+- Trois règles sont rejouées sur le passé : prix inchangé, retour lent vers la moyenne de cinq ans, poursuite freinée de la tendance. Une règle ne remplace « prix inchangé » que si elle fait mieux sur deux périodes séparées. C'est rarement le cas.
+- **Fourchette** : 10 % à 90 % des erreurs passées. Au test, elle contient le vrai prix moins souvent que les 80 % visés. Le taux de chaque cours est affiché.
+- **Risque d'alerte** : part des erreurs passées qui mèneraient à une alerte prix au moins un mois dans l'année. Affiché seulement s'il fait mieux que la fréquence habituelle. Les cas testés se chevauchent : ils ne sont pas indépendants.
+- **Organismes** : `donnees/previsions_institutions.csv`, une ligne par chiffre avec son lien. Leurs prévisions passées n'ont pas été testées ici.
+- **Archive** : `publier.py prepare` fige une fois par mois les prévisions dans `donnees/previsions_archive.csv`. Elles ne sont jamais réécrites, puis elles sont comparées aux prix réels.
+- Les règles ne connaissent ni les guerres, ni les récoltes, ni les décisions à venir. Rien n'est prévu sur les personnes ou les mouvements sociaux.
+
 ## Exportations
 Le danger est la baisse du cours : l'alerte s'allume quand l'écart est parmi les 10 % les plus bas. Fragilité = poids dans les exportations (100 dès 25 % du total, seuil choisi par moi) et part du premier client.
 
@@ -76,7 +86,7 @@ Une filière sans cours mondial, ou dont le cours a plus de quatre mois, n'est p
 ## Limites
 - Les déclarations douanières mensuelles manquent de mai 2022 à décembre 2023. Le pays déclaré peut être celui du négociant.
 - La pluie estimée par la NASA a été écartée : elle donnait 1 057 mm à Matam pour juin 2025, ce qui n'est pas possible.
-- Le FMI ne publie pas de prévision pour le Sénégal dans l'édition lue.
+- Les Perspectives de l'économie mondiale lues ne donnent pas de prévision pour le Sénégal. Celles de l'onglet Prévisions viennent du communiqué du FMI du 21 décembre 2026.
 - Le signal énergie n'est pas testé sur une longue période, contrairement au riz.
 - L'État et le syndicat peuvent donner des chiffres différents sur la dette envers Senelec. Celui du syndicat est utilisé.
 - Pas de stock public trouvé pour les carburants, le butane, l'huile et les médicaments.

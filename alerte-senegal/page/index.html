@@ -27,6 +27,7 @@
 .as-leg{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:8px}
 .as-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .as-leg i.dot{width:9px;height:9px;border-radius:50%}
+.as-leg i.as-zone{height:10px}
 .as-ul{margin:8px 0 0;padding-left:1.2em;line-height:1.5}
 .as-ul li+li{margin-top:6px}
 .as-big{font-family:var(--font-anthropic-serif);font-size:32px;line-height:1.1;display:block;margin:4px 0}
@@ -100,6 +101,7 @@
 <div class="as-tabs" role="tablist" aria-label="Parties de la page">
   <button class="as-tab" type="button" role="tab" data-t="filieres" aria-selected="true">Filières</button>
   <button class="as-tab" type="button" role="tab" data-t="evolution" aria-selected="false">Évolution</button>
+  <button class="as-tab" type="button" role="tab" data-t="previsions" aria-selected="false">Prévisions <span data-draw="q-anx" data-source="previsions_bilan">2027</span></button>
   <button class="as-tab" type="button" role="tab" data-t="leviers" aria-selected="false">Leviers d'analyse</button>
   <button class="as-tab" type="button" role="tab" data-t="donnees" aria-selected="false">Données</button>
   <button class="as-tab" type="button" role="tab" data-t="energie-detail" aria-selected="false">Énergie en détail</button>
@@ -165,6 +167,58 @@
 </section>
 </section>
 
+<section class="as-pane" id="previsions" hidden>
+<section class="as-card" id="p-bref" data-embeddable>
+  <div class="as-row"><h2 class="as-h2">L'année <span data-draw="q-an0" data-source="previsions_bilan">2027</span> en bref</h2><span class="as-tag">Estimations</span></div>
+  <p class="as-p" data-draw="q-phrase" data-source="previsions">—</p>
+  <div class="as-res" style="margin-top:14px" data-draw="q-res" data-source="previsions_pays"></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Ce sont des estimations, pas des certitudes. Elles portent sur des prix et des budgets, jamais sur des personnes. Une guerre, une interdiction d'exporter ou une mauvaise récolte peut tout changer.</p>
+</section>
+<section class="as-card" id="p-courbe" data-embeddable>
+  <h2 class="as-h2">Le prix de chaque produit, mois par mois</h2>
+  <div class="as-champs"><label>Produit<select class="dash-select" data-draw="q-choix" data-source="previsions"></select></label></div>
+  <p class="as-p" data-draw="q-detail" data-source="previsions">—</p>
+  <div class="as-leg" style="margin-top:12px"><span><i data-c="0"></i>Prix réel</span><span><i class="as-tirets"></i>Estimation</span><span><i class="as-zone"></i>Fourchette</span></div>
+  <div class="as-chart dash-skeleton" data-draw="q-graphe" data-source="previsions_mois"></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Cours mondiaux convertis en FCFA, hors transport, taxes et marges. La fourchette vise huit cas sur dix, d'après les erreurs du passé.</p>
+</section>
+<section class="as-card" id="p-tous" data-embeddable>
+  <h2 class="as-h2">Prix moyen de <span data-draw="q-an1" data-source="previsions_bilan">2027</span> comparé à l'année d'avant</h2>
+  <div class="as-scroll"><table class="as-t" data-source="previsions" data-row-key="serie"><thead><tr><th data-field="nom">Cours suivi</th><th class="n" data-field="variation">Notre estimation</th><th class="n" data-field="variation_bas">Fourchette</th><th class="n" data-field="chance_hausse10">Chance de +10 % ou plus</th><th class="n" data-field="chance_baisse10">Chance de −10 % ou plus</th><th class="n" data-field="inst_variation">Banque mondiale, EIA</th><th data-field="accord">Comparaison</th></tr></thead><tbody data-draw="q-table"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Prévisions publiées : <span data-draw="q-src" data-source="previsions_bilan">—</span>. Elles sont converties au change du dernier mois. Quand il y en a deux, c'est leur moyenne. Pour le riz brisé, la comparaison se fait avec le riz thaï 5 %. Nous n'avons pas testé les prévisions passées de ces organismes.</p>
+</section>
+<section class="as-card" id="p-risque" data-embeddable>
+  <h2 class="as-h2">Où une alerte prix est la plus probable en <span data-draw="q-an2" data-source="previsions_bilan">2027</span></h2>
+  <p class="as-p as-m">Chance que l'alerte s'allume au moins un mois dans l'année. Pour un produit acheté, le danger est la hausse. Pour un produit vendu à l'étranger, c'est la baisse.</p>
+  <div class="as-scroll"><table class="as-t" data-source="previsions_risque" data-row-key="filiere"><thead><tr><th data-field="produit">Filière</th><th data-field="danger">Danger</th><th class="n" data-field="chance">Chance en <span data-draw="q-an3" data-source="previsions_bilan">2027</span></th><th class="n" data-field="habituel">D’habitude</th><th data-field="serie_nom">Cours suivi</th></tr></thead><tbody data-draw="q-risque"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px" data-draw="q-fiab" data-source="previsions_bilan">—</p>
+</section>
+<section class="as-card" id="p-budget" data-embeddable>
+  <h2 class="as-h2">Énergie : le budget suffira-t-il ?</h2>
+  <p class="as-p" data-draw="q-budget" data-source="previsions_budget">—</p>
+  <div class="as-scroll"><table class="as-t" data-source="previsions_budget" data-row-key="cas"><thead><tr><th data-field="cas">Prévision du baril</th><th class="n" data-field="baril_usd">Baril</th><th class="n" data-field="besoin">Subvention nécessaire, milliards FCFA</th><th class="n" data-field="ecart_budget">Écart avec le budget</th></tr></thead><tbody data-draw="q-tbudget"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Ordre de grandeur tiré de l'année 2026, avec les prix à la pompe et les tarifs d'aujourd'hui. Une hausse à la pompe réduirait la subvention.</p>
+</section>
+<section class="as-card" id="p-pays" data-embeddable>
+  <h2 class="as-h2">Le pays en <span data-draw="q-an4" data-source="previsions_bilan">2027</span>, selon chaque organisme</h2>
+  <div class="as-scroll"><table class="as-t" data-source="previsions_pays" data-row-key="cle"><thead><tr><th data-field="indicateur">Indicateur</th><th class="n" data-field="valeur">Prévision</th><th class="n" data-field="avant">Année d’avant</th><th data-field="organisme">Organisme</th><th data-field="publie">Publié ou calculé sur</th></tr></thead><tbody data-draw="q-pays"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Quand deux organismes ne sont pas d'accord, les deux chiffres sont montrés.</p>
+</section>
+<section class="as-card" id="p-fiable" data-embeddable>
+  <h2 class="as-h2">Peut-on s'y fier ?</h2>
+  <p class="as-p" data-draw="q-test" data-source="previsions_bilan">—</p>
+  <div class="as-two">
+  <div><h3 class="as-h3">Chances annoncées et alertes vues</h3>
+  <div class="as-scroll"><table class="as-t" data-source="previsions_tests" data-row-key="annonce"><thead><tr><th data-field="annonce">Chance annoncée</th><th class="n" data-field="cas">Cas testés</th><th class="n" data-field="chance_moyenne">Annoncé en moyenne</th><th class="n" data-field="vu">Vu en réalité</th></tr></thead><tbody data-draw="q-tranches"></tbody></table></div>
+  </div><div><h3 class="as-h3">Méthode et erreur par cours</h3>
+  <div class="as-scroll"><table class="as-t" data-source="previsions" data-row-key="serie"><thead><tr><th data-field="nom">Cours suivi</th><th data-field="methode">Méthode gardée</th><th class="n" data-field="erreur">Erreur moyenne</th><th class="n" data-field="couverture">Prix réel dans la fourchette</th></tr></thead><tbody data-draw="q-methode"></tbody></table></div>
+  </div></div>
+  <h3 class="as-h3">Nos prévisions face aux prix réels</h3>
+  <p class="as-p as-m" data-draw="q-suivi" data-source="previsions_suivi">—</p>
+  <div class="as-scroll"><table class="as-t" data-source="previsions_suivi" data-row-key="cle"><thead><tr><th data-field="edition">Prévision faite avec les données de</th><th data-field="serie">Cours suivi</th><th class="n" data-field="mois">Mois vérifiés</th><th class="n" data-field="erreur">Notre erreur</th><th class="n" data-field="erreur_simple">Erreur si rien ne change</th><th class="n" data-field="dans">Dans la fourchette</th></tr></thead><tbody data-draw="q-tsuivi"></tbody></table></div>
+</section>
+</section>
+
 <section class="as-pane" id="leviers" hidden>
 <section class="as-card" id="arret" data-embeddable>
   <div class="as-row"><h2 class="as-h2">Et si un fournisseur s'arrête ?</h2><span class="as-tag">Simulation</span></div>
@@ -209,7 +263,7 @@
   <h2 class="as-h2">Le Sénégal face à onze pays d'Afrique</h2>
   <p class="as-p" data-draw="v-phrase" data-source="voisins">—</p>
   <div class="as-scroll"><table class="as-t" data-source="voisins" data-row-key="cle"><thead><tr><th data-field="indicateur">Indicateur</th><th data-field="unite">Unité</th><th class="n" data-field="senegal">Sénégal</th><th class="n" data-field="cinq_ans_avant">Cinq ans avant</th><th class="n" data-field="mediane">Milieu des onze autres</th><th class="n" data-field="place">Rang, 1 = le plus fragile</th></tr></thead><tbody data-draw="table-voisins"></tbody></table></div>
-  <p class="as-p as-m as-src" style="margin-top:10px">Source : FMI, Perspectives de l'économie mondiale, année <span data-draw="v-annee" data-source="voisins">—</span>. Pays comparés : Bénin, Burkina Faso, Cameroun, Côte d'Ivoire, Ghana, Guinée, Mali, Maroc, Niger, Nigéria, Togo. Le FMI ne publie pas de prévision pour le Sénégal dans cette édition.</p>
+  <p class="as-p as-m as-src" style="margin-top:10px">Source : FMI, Perspectives de l'économie mondiale, année <span data-draw="v-annee" data-source="voisins">—</span>. Pays comparés : Bénin, Burkina Faso, Cameroun, Côte d'Ivoire, Ghana, Guinée, Mali, Maroc, Niger, Nigéria, Togo. Cette édition ne donne pas de prévision pour le Sénégal ; celles de décembre 2026 sont dans l'onglet Prévisions.</p>
 </section>
 </section>
 
@@ -395,7 +449,7 @@ table('table-mesures', 'mesures', 'mesure', (r) => [[r.mesure, '', r.source], [m
 table('table-hyp', 'hypotheses', 'cle', (r) => [[r.cle.endsWith('_dependance') ? 'Part importée, ' + ({carburant: 'carburants', butane: 'butane', huile: 'huile végétale', engrais: 'engrais'})[r.cle.split('_')[0]] + '. ' + r.source : r.source], [num(r.valeur), 'n'], [r.unite]]);
 table('table-faits', 'faits', 'cle', (r) => [[r.source, '', r.url], [num(r.valeur), 'n'], [r.unite], [r.date]]);
 
-function lignes(el, {id, H = 290, series, x, xTicks, xFmt, y, yFmt, label, tip, dots, zero}) {
+function lignes(el, {id, H = 290, series, x, xTicks, xFmt, y, yFmt, label, tip, dots, zero, bande, suite}) {
   const W = el.clientWidth, m = {t: 14, r: 26, b: 28, l: 52};
   el.replaceChildren();
   if (W < 80) return;
@@ -406,8 +460,9 @@ function lignes(el, {id, H = 290, series, x, xTicks, xFmt, y, yFmt, label, tip, 
     svg.append('text').attr('x', m.l - 8).attr('y', Y(t)).attr('dy', '.32em').attr('text-anchor', 'end').text(yFmt(t));
   }
   for (const t of xTicks) svg.append('text').attr('x', X(t)).attr('y', H - 8).attr('text-anchor', 'middle').text(xFmt(t));
-  const line = d3.line().x((d) => X(d.x)).y((d) => Y(d.y));
-  series.forEach((s, i) => svg.append('path').datum(s).attr('d', line).style('fill', 'none').style('stroke', dash.colors[i]).style('stroke-width', 2).style('stroke-linejoin', 'round'));
+  if (bande) svg.append('path').datum(bande).attr('d', d3.area().x((d) => X(d.x)).y0((d) => Y(d.bas)).y1((d) => Y(d.haut))).style('fill', dash.colors[0]).style('opacity', .18);
+  const line = d3.line().defined((d) => d.y != null).x((d) => X(d.x)).y((d) => Y(d.y));
+  series.forEach((s, i) => svg.append('path').datum(s).attr('d', line).style('fill', 'none').style('stroke', dash.colors[suite ? 0 : i]).style('stroke-dasharray', suite && i ? '6 4' : null).style('stroke-width', 2).style('stroke-linejoin', 'round'));
   if (dots) svg.selectAll('.d').data(dots).join('circle').attr('cx', (d) => X(d.x)).attr('cy', (d) => Y(d.y)).attr('r', 4).style('fill', 'var(--color-bad)').style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
   const cur = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
   const box = document.createElement('div'); box.className = 'as-tip'; box.hidden = true; el.append(box);
@@ -666,6 +721,53 @@ document.getElementById('x-copier').onclick = async () => {
   try { await navigator.clipboard.writeText(T); zone.hidden = true; dit.textContent = `${num(D.length, 0)} lignes copiées. Colle-les dans Excel.`; }
   catch { zone.hidden = false; zone.value = T; zone.select(); dit.textContent = 'Copie bloquée ici : le texte est sélectionné, fais Ctrl+C.'; }
 };
+
+// prévisions
+document.querySelectorAll('[data-draw^="q-an"]').forEach((e) => val(e.dataset.draw, 'previsions_bilan', (r) => r[0].annee, String));
+document.querySelectorAll('.as-tirets').forEach((i) => { i.style.background = `repeating-linear-gradient(90deg, ${dash.colors[0]} 0 5px, transparent 5px 8px)`; });
+document.querySelectorAll('.as-zone').forEach((i) => { i.style.background = dash.colors[0]; i.style.opacity = .22; });
+let cours = null;
+const prevu = () => { const L = rows('previsions') ?? []; return L.find((r) => r.serie === cours) ?? L.find((r) => r.serie.startsWith('riz')) ?? L[0]; };
+const bornes = (r) => signe(r.variation_bas) + ' à ' + signe(r.variation_haut);
+const ent = (v) => (v > 0 ? '+' : '') + num(v, 0);
+dash.draw('q-phrase', (el) => {
+  const L = rows('previsions') ?? [], R = (rows('previsions_risque') ?? []).filter((r) => r.chance != null); if (!L.length) { el.textContent = '—'; return; }
+  const h = L.filter((r) => r.chance_hausse10 >= 50).sort((a, b) => b.chance_hausse10 - a.chance_hausse10);
+  el.textContent = (h.length ? `Cours qui ont au moins une chance sur deux de coûter 10 % de plus que l’année d’avant : ${h.map((r) => r.nom + ' (' + num(r.chance_hausse10, 0) + ' %)').join(', ')}. ` : 'Aucun cours n’a plus d’une chance sur deux de monter de 10 %. ')
+    + (R.length ? `Alerte prix la plus probable : ${R.slice(0, 2).map((r) => r.produit + ', à la ' + r.danger + ' (' + num(r.chance, 0) + ' %)').join(', puis ')}.` : '');
+});
+const tuiles = (el, T) => el.replaceChildren(...T.filter(Boolean).map(([a, b]) => { const d = document.createElement('div'), g = document.createElement('span'), p = document.createElement('small'); g.className = 'as-big'; g.textContent = a; p.textContent = b; d.append(g, p); return d; }));
+dash.draw('q-res', (el) => {
+  const P = rows('previsions_pays') ?? [], B = rows('previsions_budget') ?? [], b = rows('previsions')?.find((r) => r.serie === 'riz_brise_a1_usd_t'), p = (i, o) => P.find((r) => r.indicateur === i && r.organisme === o), n = B.find((r) => r.cas === 'Notre prévision');
+  const c = p('Croissance', 'FMI'), m = p('Croissance', 'Ministère des Finances'), f = p('Inflation moyenne', 'FMI');
+  tuiles(el, [b && [signe(b.variation), 'prix moyen du riz brisé, notre estimation (' + bornes(b) + ')'], c && [pct(c.valeur, 1), 'de croissance selon le FMI' + (m ? ', ' + pct(m.valeur, 1) + ' selon le ministère' : '')], f && [pct(f.valeur, 1), 'd’inflation moyenne selon le FMI'],
+    n && [num(n.besoin, 0) + ' milliards', 'de subvention à l’énergie avec un baril à ' + num(n.baril_usd, 0) + ' $, pour ' + num(n.prevu, 0) + ' prévus']]);
+});
+dash.draw('q-choix', (sel) => { const L = rows('previsions') ?? []; sel.replaceChildren(...L.map((r) => new Option(r.nom, r.serie))); if (L.length) sel.value = prevu().serie; sel.onchange = () => { cours = sel.value; dash.draw('q-detail'); dash.draw('q-graphe'); }; });
+dash.draw('q-detail', (el) => { const r = prevu(); el.textContent = r ? `Prix moyen estimé en ${r.annee} : ${num(r.centre, r.centre < 1000 ? 1 : 0)} ${r.unite}, soit ${signe(r.variation)} par rapport à l’année d’avant. Fourchette : ${num(r.bas, r.bas < 1000 ? 1 : 0)} à ${num(r.haut, r.haut < 1000 ? 1 : 0)}. Méthode : ${r.methode.toLowerCase()}.` + (r.institutions ? ` Prévisions publiées : ${r.institutions}.` : '') : '—'; });
+dash.draw('q-graphe', (el) => {
+  const g = dash.data('previsions_mois'); if (!etat(el, g)) return;
+  const r = prevu(); if (!r) return;
+  const L = g.data.filter((x) => x.serie === r.serie).map((x) => ({...x, x: mois(x.mois)})), n = L.filter((x) => x.reel != null).length, ex = d3.extent(L, (d) => d.x);
+  const a = L.map((d) => ({x: d.x, y: d.reel})), b = L.map((d, i) => ({x: d.x, y: i === n - 1 ? d.reel : d.centre})), z = L.slice(n - 1).map((d, i) => ({x: d.x, bas: i ? d.bas : d.reel, haut: i ? d.haut : d.reel}));
+  const v = L.flatMap((d) => [d.reel, d.bas, d.haut]).filter((x) => x != null), k = d3.max(v) >= 100000 ? 1000 : 1, f = (y) => num(y, y < 1000 ? 1 : 0);
+  lignes(el, {series: [a, b], suite: true, bande: z, x: d3.scaleUtc().domain(ex), xTicks: d3.utcMonth.range(d3.utcMonth.ceil(ex[0]), ex[1], el.clientWidth > 620 ? 3 : 6), xFmt: (d) => new Intl.DateTimeFormat('fr-FR', {month: 'short', year: '2-digit', timeZone: 'UTC'}).format(d),
+    y: d3.extent(v), yFmt: (y) => k > 1 ? num(y / k, 0) + ' k' : num(y, 0), label: `${r.nom} : prix réel puis estimation jusqu’à la fin de ${r.annee}, en ${r.unite}`,
+    tip: (i) => L[i].reel != null ? [moisFr(L[i].mois), 'Prix réel : ' + f(L[i].reel), r.unite] : [moisFr(L[i].mois), 'Estimation : ' + f(L[i].centre), 'Fourchette : ' + f(L[i].bas) + ' à ' + f(L[i].haut), r.unite]});
+});
+table('q-table', 'previsions', 'serie', (r) => [[r.nom], [signe(r.variation), 'n'], [bornes(r), 'n'], [pct(r.chance_hausse10), 'n'], [pct(r.chance_baisse10), 'n'], [signe(r.inst_variation), 'n'], [r.accord ?? 'Pas de prévision publiée']]);
+dash.draw('q-src', (el) => { const s = rows('previsions_bilan')?.[0]?.sources; if (!s) { el.textContent = '—'; return; } el.replaceChildren(...s.split(' ; ').flatMap((x, i) => { const [n, d, u] = x.split('|'), a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; return [i ? ' et ' : '', a, ` (${d.length === 7 ? moisFr(d) : jourFr(d)})`]; })); });
+table('q-risque', 'previsions_risque', 'filiere', (r) => [[r.produit], [r.danger === 'baisse' ? 'Baisse du prix' : 'Hausse du prix'], [pct(r.chance), 'n'], [pct(r.habituel), 'n'], [r.serie_nom + (r.proche ? ' (cours voisin)' : '')]]);
+val('q-fiab', 'previsions_bilan', (r) => r[0], (r) => r.risque_fiable ? `Ce calcul a été rejoué sur ${num(r.risque_cas, 0)} situations passées. Son erreur est de ${num(r.risque_erreur, 3)}, contre ${num(r.risque_simple, 3)} si l’on répète la fréquence habituelle (0 serait parfait). Beaucoup de ces situations se ressemblent.` : 'Au dernier test, ce calcul ne fait pas mieux que la fréquence habituelle. Les chances ne sont donc pas affichées.');
+dash.draw('q-budget', (el) => { const B = rows('previsions_budget') ?? [], e = rows('effets')?.[0], m = B.filter((r) => r.ecart_budget > 0); el.textContent = B.length ? `Le budget prévoit ${num(B[0].prevu, 0)} milliards de FCFA. ` + (e ? `Il tient tant que le baril reste sous ${num(e.baril_equilibre, 0)} $ en moyenne. ` : '') + `Il est dépassé dans ${m.length} des ${B.length} cas ci-dessous.` : 'Pas de budget publié pour cette année.'; });
+table('q-tbudget', 'previsions_budget', 'cas', (r) => [[r.cas], [num(r.baril_usd, 0) + ' $', 'n'], [num(r.besoin, 0), 'n'], [ent(r.ecart_budget), 'n']]);
+table('q-pays', 'previsions_pays', 'cle', (r) => [[r.indicateur + (r.note ? '. ' + r.note : ''), r.note ? 'as-large' : ''], [num(r.valeur) + ' ' + r.unite, 'n'], [r.avant == null ? '—' : num(r.avant) + ' ' + r.unite, 'n'], [r.organisme, '', r.url], [r.publie.length === 7 ? moisFr(r.publie) : jourFr(r.publie)]]);
+const faibles = () => { const L = (rows('previsions') ?? []).filter((r) => r.couverture < 60).map((r) => r.nom); return L.length ? `Les moins sûres : ${L.join(' et ')}. ` : ''; };
+val('q-test', 'previsions_bilan', (r) => r[0], (r) => `Chaque méthode a été rejouée sur ${num(r.essais, 0)} cas passés, sans lui montrer la suite. En moyenne, elle se trompe de ${num(r.erreur, 0)} % sur le prix de l’année. Le vrai prix était dans la fourchette ${num(r.couverture, 0)} % du temps, pour 80 % visés${r.couverture < 78 ? ' : les fourchettes sont donc un peu trop étroites' : ''}. ${faibles()}Pour ${r.series - r.battent} cours sur ${r.series}, rien ne bat la règle la plus simple, « le prix ne bouge plus ». C’est elle qui est gardée.`);
+table('q-tranches', 'previsions_tests', 'annonce', (r) => [[r.annonce], [num(r.cas, 0), 'n'], [pct(r.chance_moyenne), 'n'], [pct(r.vu), 'n']]);
+table('q-methode', 'previsions', 'serie', (r) => [[r.nom], [r.methode], [pct(r.erreur), 'n'], [pct(r.couverture), 'n']]);
+dash.draw('q-suivi', (el) => { const L = rows('previsions_suivi') ?? []; const T = el.nextElementSibling; if (T.hidden === !!L.length) T.hidden = !L.length; const b = rows('previsions_bilan')?.[0]; el.textContent = L.length ? 'Chaque prévision est enregistrée à sa date et n’est jamais réécrite.' : b ? `La première prévision est enregistrée avec les données de ${moisFr(b.edition)}. Elle ne sera jamais réécrite. La comparaison commencera dès la publication des prix suivants.` : '—'; });
+table('q-tsuivi', 'previsions_suivi', 'cle', (r) => [[moisFr(r.edition)], [rows('previsions')?.find((x) => x.serie === r.serie)?.nom ?? r.serie], [num(r.mois, 0), 'n'], [pct(r.erreur, 1), 'n'], [pct(r.erreur_simple, 1), 'n'], [num(r.dans, 0) + ' sur ' + num(r.mois, 0), 'n']]);
 
 const onglets = [...document.querySelectorAll('.as-tab')];
 const ouvrir = (id) => { onglets.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.t === id))); document.querySelectorAll('.as-pane').forEach((p) => { p.hidden = p.id !== id; }); };

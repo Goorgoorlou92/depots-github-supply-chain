@@ -474,6 +474,8 @@ def main():
                "faits": [r for r in F.values() if r["statut"] == "publié"],
                "hypotheses": [r for r in F.values() if r["statut"] == "hypothèse"]}
     sorties.update(analyse.main({k: {d: x for d, x, _ in s} for k, s in series.items()}, fx))
+    import prevision  # il se sert de ce fichier : on ne l'appelle qu'ici
+    sorties.update(prevision.main())
     os.makedirs(os.path.join(ICI, "sorties"), exist_ok=True)
     for nom, lignes in sorties.items():
         with open(os.path.join(ICI, "sorties", nom + ".json"), "w", encoding="utf-8") as f:

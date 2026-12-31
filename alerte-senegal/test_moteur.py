@@ -93,4 +93,29 @@ with tempfile.TemporaryDirectory() as collecte.DON:
             pass
     assert len(collecte.lire("x.csv")) == 10
 collecte.DON = garde
-print("16 contrôles réussis")
+# 17. prévisions : rien du futur, une méthode inutile est écartée, une tendance vraie est retrouvée, l'archive ne bouge pas
+import prevision
+L = [math.log(v) for v in marche(300)]
+E1, E2 = prevision.essais(L[:260], 13, 0), prevision.essais(L, 13, 0)
+assert E1 == E2[:len(E1)] and all(len(e["rien"]) == 14 for e in E1)
+assert prevision.chemin(L, "rien", 3) == [L[-1]] * 3 and prevision.cible("2026-11") == 2027 and prevision.cible("2027-10") == 2027
+def rappel():
+    x, T = 0, []
+    for _ in range(300):
+        x = .9 * x + g.gauss(0, .06); T.append(5 + x)
+    return T
+assert sum(prevision.choisir(prevision.essais(rappel(), 13, 0), 13)["methode"] == "retour" for _ in range(10)) >= 8
+assert sum(prevision.choisir(prevision.essais([math.log(v) for v in marche(300)], 13, 0), 13)["gain"] > 15 for _ in range(12)) <= 2
+P = {r["serie"]: r for r in s["previsions"]}
+assert P and all(r["bas"] <= r["centre"] <= r["haut"] and 0 <= r["couverture"] <= 100 and r["chance_hausse10"] + r["chance_baisse10"] <= 101 for r in P.values())
+for r in s["previsions_mois"]:
+    assert (r["reel"] is None) == (r["centre"] is not None) and (r["reel"] is not None or r["bas"] <= r["centre"] <= r["haut"])
+assert all(r["chance"] is None or 0 <= r["chance"] <= 100 for r in s["previsions_risque"])
+assert {r["serie"] for r in s["previsions_risque"]} <= set(P)
+faux = [dict(edition="2026-01", serie="x", mois=m, depart=100, centre=110, bas=90, haut=120) for m in ("2026-01", "2026-02", "2026-03")]
+assert prevision.suivi({"x": {"2026-01": 1, "2026-02": 110}}, faux) == [{"cle": "2026-01|x", "edition": "2026-01", "serie": "x", "mois": 1, "erreur": 0, "erreur_simple": 9.1, "dans": 1}]
+for r in m.lire("previsions_institutions.csv"):
+    assert r["url"].startswith("https://") and r["publie"] <= m.dt.date.today().isoformat() and math.isfinite(float(r["valeur"])), r
+vues = [(r["edition"], r["serie"], r["mois"]) for r in m.lire("previsions_archive.csv")]
+assert len(vues) == len(set(vues)) and all(mo > e for e, _, mo in vues)
+print("17 contrôles réussis")

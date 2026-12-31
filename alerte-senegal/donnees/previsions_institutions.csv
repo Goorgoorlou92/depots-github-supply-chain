@@ -1,0 +1,26 @@
+annee,organisme,cle,nom,valeur,unite,avant,publie,url
+2027,Banque mondiale,brent_usd_baril,Pétrole (Brent),79,$/baril,91,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,gaz_europe_usd_mmbtu,Gaz en Europe,17.5,$/MMBtu,19,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,riz_thai5_usd_t,Riz thaï 5 %,500,$/t,448,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,ble_hrw_usd_t,Blé HRW,353,$/t,311,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,mais_usd_t,Maïs,235,$/t,223,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,huile_palme_usd_t,Huile de palme,1256,$/t,1146,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,huile_arachide_usd_t,Huile d’arachide,1971,$/t,1818,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,sucre_usd_kg,Sucre,0.38,$/kg,0.37,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,uree_usd_t,Urée,429,$/t,510,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,dap_usd_t,Engrais DAP,602,$/t,735,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,coton_usd_kg,Coton,2,$/kg,1.95,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,or_usd_once,Or,4250,$/once,4600,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,Banque mondiale,minerai_fer_usd,Minerai de fer,95,$/t,98,2026-10,https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf
+2027,EIA (États-Unis),brent_usd_baril,Pétrole (Brent),85,$/baril,96,2026-12-08,https://www.eia.gov/outlooks/steo/report/
+2027,FMI,pays.croissance,Croissance,2.7,%,3.5,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf
+2027,FMI,pays.croissance_hh,Croissance hors pétrole et gaz,3.7,%,3.5,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf
+2027,FMI,pays.hydro,Production de pétrole et de gaz,-11.1,%,3.6,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf
+2027,Ministère des Finances,pays.croissance,Croissance,1.5,%,2.7,2026-11-07,https://apimfb.finances.gouv.sn/files/minfin/7-10-2026/allocution-du-mefp-cfcb-07-11-2026-vf_joyxxij1sgfwoogwsfuu4.pdf
+2027,FMI,pays.inflation,Inflation moyenne,2.3,%,1.3,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf
+2027,"BCEAO, huit pays de l’UEMOA",pays.inflation,Inflation moyenne,2.7,%,1.1,2026-12-17,https://bifinances.com/en/actualites/waemu-inflation-forecast-27-percent-2027-bceao
+2027,FMI,pays.deficit,Déficit public,4.9,% du PIB,6.6,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf
+2027,Ministère des Finances,pays.deficit,Déficit public,4.7,% du PIB,7.6,2026-11-07,https://apimfb.finances.gouv.sn/files/minfin/7-10-2026/allocution-du-mefp-cfcb-07-11-2026-vf_joyxxij1sgfwoogwsfuu4.pdf
+2027,FMI,pays.dette,Dette publique,111.8,% du PIB,111.6,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf
+2027,FMI,pays.exportations,"Ventes à l’étranger, en FCFA",-6.5,%,21.6,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf
+2027,FMI,pays.importations,"Achats à l’étranger, en FCFA",3.7,%,14.9,2026-12-21,https://vie-publique.sn/docs/04edafb8-1b7e-49fc-bda1-70b4b2de2cb1/fmi-approbation-accord-facilite-elargie-credit-senegal-2026.pdf

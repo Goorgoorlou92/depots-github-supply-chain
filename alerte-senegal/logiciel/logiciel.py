@@ -14,7 +14,8 @@ CANAL = "https://raw.githubusercontent.com/Goorgoorlou92/depots-github-supply-ch
 JETON = secrets.token_urlsafe(24)
 JEUX = ["evolution", "evolution_filieres", "tendances", "alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
         "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz",
-        "fournisseurs", "fournisseurs_pays", "fournisseurs_ans", "port_rythme", "port_etat", "transmission", "stocks", "voisins", "bibliotheque", "inventaire"]
+        "fournisseurs", "fournisseurs_pays", "fournisseurs_ans", "port_rythme", "port_etat", "transmission", "stocks", "voisins", "bibliotheque", "inventaire",
+        "previsions", "previsions_mois", "previsions_risque", "previsions_tests", "previsions_budget", "previsions_pays", "previsions_bilan", "previsions_suivi"]
 SUIVIS = {"cours_jour.csv", "cours_mondiaux.csv", "change_eur_usd.csv", "journal.csv"}  # le logiciel les prolonge lui-même
 verrou = threading.Lock()
 etat = {"occupe": False, "message": "", "resultats": [], "calcul": 0}
