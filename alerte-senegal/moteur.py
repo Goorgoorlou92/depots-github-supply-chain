@@ -13,6 +13,7 @@ CFA_PAR_EURO = 655.957
 MIN_HISTO = 60       # mois d'historique exigés avant d'émettre un signal
 PINK = "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
 SEUIL_ALERTE = 90    # alerte si l'écart dépasse 90 % des écarts déjà observés
+SEUIL_TENDANCE = 10  # points de pression sur 3 mois
 
 RETARD_MAX = 4       # une filière n'est plus notée si son dernier cours a plus de 4 mois
 ELEMENTS = {"import": ["cours", "prix", "part", "stock", "partenaire", "commerce"], "export": ["cours", "part", "partenaire", "commerce"],
@@ -147,9 +148,9 @@ def sens_risque(points, sens):
 
 
 def prochaine(cadence, jour):
-    """Prochaine mise à jour prévue : le lundi suivant, ou le 13 du mois."""
+    """Prochaine mise à jour prévue : le lundi ou le jeudi suivant, ou le 13 du mois."""
     if cadence == "semaine":
-        return jour + dt.timedelta(days=7 - jour.weekday())
+        return jour + dt.timedelta(days=3 - jour.weekday() if jour.weekday() < 3 else 7 - jour.weekday())
     if jour.day < 13:
         return jour.replace(day=13)
     return dt.date(jour.year + jour.month // 12, jour.month % 12 + 1, 13)
@@ -269,6 +270,43 @@ def tableau(sig, F, jour):
             "source_maj": f["source_maj"], "pourquoi": f["pourquoi"], "action": f["action"]})
     lignes.sort(key=lambda r: -(r["score"] if r["score"] is not None else -1))
     return lignes, dossier, prix_lignes
+
+
+def evolution(sig, tab):
+    """Pression des prix, mois par mois : rang moyen des 3 derniers mois (100 = le pire écart déjà vu pour ce cours).
+
+    Même mesure que le choc du score. Elle ne compte ni les stocks ni la dépendance, dont le passé n'est pas publié.
+    """
+    F, grille = {f["id"]: f for f in lire("filieres.csv")}, []
+    for t in tab:
+        f = F[t["id"]]
+        pts = sens_risque(sig[f["serie"]], f["sens"]) if f["serie"] in sig else []
+        if t["choc"] is None:  # cours trop ancien : la filière n'est pas notée
+            continue
+        for i in range(2, len(pts)):
+            r3 = [p["rang"] for p in pts[i - 2:i + 1]]
+            if pts[i]["date"] >= "2019-01" and None not in r3:
+                grille.append({"cle": t["id"] + "|" + pts[i]["date"], "filiere": t["id"], "produit": t["produit"], "date": pts[i]["date"],
+                               "pression": round(mean(r3)), "alerte": pts[i]["alerte"]})
+    n, pays = len({g["filiere"] for g in grille}), []
+    for d in sorted({g["date"] for g in grille}):
+        L = [g for g in grille if g["date"] == d]
+        if len(L) == n:  # toujours les mêmes filières, sinon la moyenne bougerait sans raison
+            pays.append({"date": d, "pression": round(mean(g["pression"] for g in L), 1), "en_alerte": sum(g["alerte"] for g in L), "filieres": n})
+    releves = lire("scores.csv")
+    avant = max((r["date"] for r in releves if r["date"] < dt.date.today().isoformat()), default="")
+    ancien = {r["filiere"]: r["score"] for r in releves if r["date"] == avant}
+    tendances = []
+    for t in tab:
+        L = [g["pression"] for g in grille if g["filiere"] == t["id"]]
+        if not L:
+            continue
+        e = L[-1] - L[-4]
+        tendances.append({"id": t["id"], "produit": t["produit"], "tendance": "Monte" if e >= SEUIL_TENDANCE else "Baisse" if e <= -SEUIL_TENDANCE else "Stable",
+                          "pression": L[-1], "il_y_a_3_mois": L[-4], "il_y_a_12_mois": L[-13], "ecart_3_mois": e,
+                          "score": t["score"], "score_avant": int(ancien[t["id"]]) if ancien.get(t["id"]) else None, "releve_avant": avant})
+    tendances.sort(key=lambda r: -r["ecart_3_mois"])
+    return pays, grille, tendances
 
 
 def test_passe(sig_riz, horizon=6, hausse=10):
@@ -415,7 +453,8 @@ def main():
              "qualite": round(100 * sum(r["elements"] for r in tab) / sum(r["elements_attendus"] for r in tab)),
              "donnees_acceptees": sum(r["decision"] == "Accepté" for r in lire("journal.csv")), "donnees_ecartees": sum(r["decision"] != "Accepté" for r in lire("journal.csv"))}]
     journal = [{"n": i, **r} for i, r in enumerate(lire("journal.csv"), 1)][::-1][:200]
-    sorties = {"energie": [r for r in tab if r["secteur"] == "Énergie"], "alertes": tab, "dossier": dossier, "prix_villes": prix, "etat": etat, "journal": journal,
+    pays, grille, tendances = evolution(sig, tab)
+    sorties = {"evolution": pays, "evolution_filieres": grille, "tendances": tendances, "energie": [r for r in tab if r["secteur"] == "Énergie"], "alertes": tab, "dossier": dossier, "prix_villes": prix, "etat": etat, "journal": journal,
                "evenements": [{"cle": r["filiere"] + "|" + r["url"], **r} for r in sorted(lire("evenements.csv"), key=lambda r: r["date"], reverse=True)],
                "baril": [{"date": r["date"], "brent_usd": float(r["brent_usd"]), "fcfa": round(float(r["brent_usd"]) * float(r["usd_en_eur"]) * CFA_PAR_EURO)} for r in baril],
                "marges": marge, "budget": besoin, "secteurs": lire("secteurs.csv"), "declencheurs": declencheurs,

@@ -71,6 +71,11 @@
 .as-fh h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
 .as-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:20px 0 0}
 .as-ok{display:block;margin-top:8px}
+.as-lv[data-n="Monte"]::before{content:"↗";color:var(--color-bad)}
+.as-lv[data-n="Baisse"]::before{content:"↘";color:var(--color-ok)}
+.as-lv[data-n="Stable"]::before{content:"→"}
+.as-ech{display:inline-flex;gap:2px;vertical-align:middle;margin:0 6px}
+.as-ech i{width:18px;height:10px;border-radius:2px;margin:0}
 @media print{.as-tabs,.as-chips{display:none}.as-pane+.as-pane{break-before:page}}
 </style>
 <div class="as">
@@ -81,6 +86,7 @@
 </header>
 <div class="as-tabs" role="tablist" aria-label="Parties de la page">
   <button class="as-tab" type="button" role="tab" data-t="filieres" aria-selected="true">Filières</button>
+  <button class="as-tab" type="button" role="tab" data-t="evolution" aria-selected="false">Évolution</button>
   <button class="as-tab" type="button" role="tab" data-t="energie-detail" aria-selected="false">Énergie en détail</button>
   <button class="as-tab" type="button" role="tab" data-t="crises-tests" aria-selected="false">Crises et tests</button>
   <button class="as-tab" type="button" role="tab" data-t="mises-a-jour" aria-selected="false">Mises à jour et sources</button>
@@ -115,6 +121,33 @@
       <div class="as-scroll"><table class="as-t" data-source="evenements" data-row-key="cle"><thead><tr><th data-field="date">Date</th><th data-field="titre">Événement</th></tr></thead><tbody data-draw="f-evenements"></tbody></table></div></div>
     <p class="as-p as-m as-src" style="margin-top:16px">Mise à jour chaque <span data-draw="f-cadence" data-source="alertes">—</span>, la prochaine le <span data-draw="f-prochaine" data-source="alertes">—</span>. Sources suivies : <span data-draw="f-sources" data-source="alertes">—</span>. Confiance : <span data-draw="f-confiance" data-source="alertes">—</span>.</p>
   </section>
+</section>
+
+<section class="as-pane" id="evolution" hidden>
+<section class="as-card" id="pression" data-embeddable>
+  <h2 class="as-h2">La pression des prix sur le pays</h2>
+  <p class="as-p">En <span data-draw="p-mois" data-source="evolution">—</span>, elle est à <b data-draw="p-val" data-source="evolution">—</b> sur 100, contre <b data-draw="p-3" data-source="evolution">—</b> trois mois plus tôt et <b data-draw="p-12" data-source="evolution">—</b> un an plus tôt. <b data-draw="p-al" data-source="evolution">—</b> filières sur <span data-draw="p-n" data-source="evolution">—</span> avaient un prix anormal ce mois-là.</p>
+  <div class="as-chart dash-skeleton" data-draw="pression" data-source="evolution"></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Moyenne des filières notées. 100 voudrait dire que chaque prix est à son pire écart jamais vu. Plusieurs filières suivent le pétrole et bougent donc ensemble. Les stocks et la dépendance ne sont pas comptés ici, car leur passé n'est pas publié.</p>
+</section>
+<section class="as-card" id="grille" data-embeddable>
+  <h2 class="as-h2">Quelle filière chauffe, et depuis quand</h2>
+  <p class="as-p as-m">Une ligne par filière, une case par mois, sur deux ans. Pour les exportations, une case foncée veut dire que le prix de vente baisse.</p>
+  <div class="as-leg"><span>Pression faible<span class="as-ech" data-ech></span>forte</span></div>
+  <div class="as-chart dash-skeleton" data-draw="grille" data-source="evolution_filieres"></div>
+</section>
+<section class="as-card" id="tendances" data-embeddable>
+  <h2 class="as-h2">Ce qui monte, ce qui se calme</h2>
+  <p class="as-p" data-draw="t-phrase" data-source="tendances">—</p>
+  <div class="as-scroll"><table class="as-t" data-source="tendances" data-row-key="id"><thead><tr><th data-field="produit">Filière</th><th data-field="tendance">Sur 3 mois</th><th class="n" data-field="pression">Pression</th><th class="n" data-field="il_y_a_3_mois">Il y a 3 mois</th><th class="n" data-field="il_y_a_12_mois">Il y a un an</th><th class="n" data-field="score">Score</th><th class="n" data-field="score_avant">Score au relevé précédent</th></tr></thead><tbody data-draw="table-tendances"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">« Monte » ou « baisse » : au moins 10 points d'écart. Pour une exportation, « monte » veut dire que son prix de vente baisse. Les filières sans cours mondial récent n'apparaissent pas.</p>
+</section>
+<section class="as-card" id="fil" data-embeddable>
+  <h2 class="as-h2">Ce qui s'est passé</h2>
+  <p class="as-p as-m">Décisions et alertes relevées dans la presse, de la plus récente à la plus ancienne.</p>
+  <div class="as-scroll"><table class="as-t" data-source="evenements" data-row-key="cle"><thead><tr><th data-field="date">Date</th><th data-field="filiere">Filière</th><th data-field="titre">Événement</th></tr></thead><tbody data-draw="table-fil"></tbody></table></div>
+  <p class="as-p as-m as-src" id="note-direct" style="margin-top:10px">Cette page est mise à jour le lundi, le jeudi et le 13 du mois. L'actualité et la météo en direct sont dans le logiciel Windows.</p>
+</section>
 </section>
 
 <section class="as-pane" id="energie-detail" hidden>
@@ -402,6 +435,47 @@ dash.draw('baril', (el) => {
 const aujourdhui = new Date().toISOString().slice(0, 10), plus = (s, n) => { const d = jourUtc(s); return d ? d3.utcDay.offset(d, n).toISOString().slice(0, 10) : ''; };
 table('table-cal', 'alertes', 'id', (r) => [[r.produit], ['Chaque ' + r.cadence], [jourFr(r.donnee)], [jourFr(r.prochaine)], [!r.donnee ? 'Sans donnée' : plus(r.prochaine, 3) >= aujourdhui ? 'À jour' : 'En retard', 'lv'], [r.elements + ' sur ' + r.elements_attendus, 'n']]);
 table('table-journal', 'journal', 'n', (r) => [[jourFr(r.date)], [r.quoi, 'as-large', r.url], [r.decision, 'lv'], [r.motif, 'as-large'], [r.effet || '—', 'as-large']]);
+
+// évolution
+const pays = (n, f) => val(n, 'evolution', (r) => r.length > 12 ? f(r) : null, (x) => typeof x === 'string' ? x : num(x, 0));
+pays('p-mois', (r) => moisFr(r.at(-1).date)); pays('p-val', (r) => r.at(-1).pression); pays('p-3', (r) => r.at(-4).pression); pays('p-12', (r) => r.at(-13).pression); pays('p-al', (r) => r.at(-1).en_alerte); pays('p-n', (r) => r.at(-1).filieres);
+dash.draw('pression', (el) => {
+  const g = dash.data('evolution'); if (!etat(el, g)) return;
+  const s = g.data.map((r) => ({x: mois(r.date), y: +r.pression, d: r.date, a: r.en_alerte, n: r.filieres})); if (s.length < 2) return;
+  const ex = d3.extent(s, (d) => d.x);
+  lignes(el, {series: [s], x: d3.scaleUtc().domain(ex), xTicks: annees(el, ex), xFmt: d3.utcFormat('%Y'), y: [0, 100], yFmt: (v) => num(v, 0),
+    label: `Pression des prix sur 100, de ${moisFr(s[0].d)} à ${moisFr(s.at(-1).d)}`, tip: (k) => [moisFr(s[k].d), 'Pression : ' + num(s[k].y, 0) + ' sur 100', s[k].a + ' filières en alerte sur ' + s[k].n]});
+});
+const PALIERS = [.08, .26, .46, .7, 1], palier = (v) => PALIERS[Math.min(4, Math.floor(v / 20))];
+document.querySelectorAll('[data-ech]').forEach((e) => e.append(...PALIERS.map((o) => { const i = document.createElement('i'); i.style.background = dash.colors[0]; i.style.opacity = o; return i; })));
+dash.draw('grille', (el) => {
+  const g = dash.data('evolution_filieres'); if (!etat(el, g)) return;
+  const W = el.clientWidth; el.replaceChildren(); if (W < 80) return;
+  const M = [...new Set(g.data.map((r) => r.date))].sort().slice(-24), P = [...d3.group(g.data.filter((r) => r.date >= M[0]), (r) => r.filiere).values()].sort((a, b) => b.at(-1).pression - a.at(-1).pression);
+  const large = W > 560, gauche = large ? 230 : 104, h = 26, H = P.length * h + 24, X = d3.scaleBand().domain(M).range([gauche, W]).paddingInner(large ? .1 : .14);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Pression des prix par filière et par mois, de ${moisFr(M[0])} à ${moisFr(M.at(-1))}. La plus forte : ${P[0].at(-1).produit}. Les valeurs récentes sont dans le tableau suivant.`);
+  const box = document.createElement('div'); box.className = 'as-tip'; box.hidden = true; el.append(box);
+  P.forEach((L, i) => {
+    const nom = L[0].produit, court = !large && nom.length > 15 ? nom.slice(0, 14) + '…' : nom;
+    svg.append('text').attr('x', 0).attr('y', i * h + h / 2).attr('dy', '.32em').text(court).append('title').text(nom);
+    for (const r of L) svg.append('rect').attr('x', X(r.date)).attr('y', i * h + 1).attr('width', X.bandwidth()).attr('height', h - 3).attr('rx', 2).style('fill', dash.colors[0]).style('fill-opacity', palier(r.pression))
+      .on('pointerenter', () => {
+        box.replaceChildren(...[nom, moisFr(r.date), 'Pression : ' + r.pression + ' sur 100'].map((t) => { const p = document.createElement('div'); p.textContent = t; return p; })); box.hidden = false;
+        const x = X(r.date); box.style.left = Math.max(0, Math.min(W - box.offsetWidth, x + (x > W / 2 ? -box.offsetWidth - 8 : X.bandwidth() + 8))) + 'px'; box.style.top = Math.min(H - box.offsetHeight, i * h) + 'px';
+      });
+  });
+  svg.on('pointerleave', () => { box.hidden = true; });
+  M.forEach((d, i) => { if (i % (large ? 3 : 8) === 0) svg.append('text').attr('x', X(d)).attr('y', H - 6).text(new Intl.DateTimeFormat('fr-FR', {month: 'short', year: '2-digit', timeZone: 'UTC'}).format(mois(d))); });
+});
+dash.draw('t-phrase', (el) => {
+  const r = rows('tendances'); if (!r || !r.length) { el.textContent = '—'; return; }
+  const c = r.filter((x) => x.score_avant != null && x.score_avant !== x.score), a = r[0].releve_avant;
+  el.textContent = !a ? 'Premier relevé des scores : les changements apparaîtront à la prochaine mise à jour.' : !c.length ? `Aucun score n’a changé depuis le relevé du ${jourFr(a)}.` : `Depuis le relevé du ${jourFr(a)} : ` + c.map((x) => `${x.produit} ${x.score_avant} → ${x.score}`).join(', ') + '.';
+});
+table('table-tendances', 'tendances', 'id', (r) => [[r.produit], [r.tendance, 'lv'], [num(r.pression, 0), 'n'], [num(r.il_y_a_3_mois, 0), 'n'], [num(r.il_y_a_12_mois, 0), 'n'], [num(r.score, 0), 'n'], [num(r.score_avant, 0), 'n']]);
+const nomFil = (id) => rows('alertes')?.find((x) => x.id === id)?.produit ?? '';
+table('table-fil', 'evenements', 'cle', (r) => [[jourFr(r.date)], [nomFil(r.filiere)], [r.titre, 'as-large', r.url]]);
+dash.onData(() => dash.draw('table-fil'));
 
 // filtres et onglets
 document.querySelectorAll('.as-chip').forEach((c) => c.addEventListener('click', () => {

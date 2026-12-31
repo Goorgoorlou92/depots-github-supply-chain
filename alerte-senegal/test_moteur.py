@@ -53,4 +53,11 @@ c = lambda **k: maj.controler({**dict(type="fait", cle="a", valeur=11, unite="%"
 assert c() == "Accepté" and c(valeur=60) == "À confirmer" and c(valeur=60, url2="https://y.sn") == "Accepté"
 assert c(valeur=60, url2="https://x.sn/2") == "À confirmer"
 assert {c(url=""), c(date="2025-12"), c(date="2099-01"), c(unite="MW"), c(cle="b"), c(valeur="abc"), c(valeur="nan"), c(valeur=10, date="2026-01")} == {"Refusé"}
-print("13 contrôles réussis")
+# 14. évolution : le dernier mois est bien le choc du score, et rien ne dépend du futur
+ev, der = {r["filiere"]: r["pression"] for r in s["evolution_filieres"]}, {r["id"]: r["choc"] for r in s["alertes"] if r["choc"] is not None}
+assert ev == der and {r["id"] for r in s["tendances"]} == set(der) and all(0 <= r["pression"] <= 100 for r in s["evolution"])
+import moteur
+coupe = {k: v[:-6] for k, v in {k: m.signaux(x) for k, x in m.series_fcfa()[0].items()}.items()}
+vieux = moteur.evolution(coupe, s["alertes"])[0]
+assert vieux and vieux == s["evolution"][:len(vieux)]
+print("14 contrôles réussis")

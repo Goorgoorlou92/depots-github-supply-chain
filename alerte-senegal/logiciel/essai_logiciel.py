@@ -28,7 +28,7 @@ try:
     J = re.search(r"'X-Jeton': '([^']+)'", page)[1]
     assert "@@" not in page and 'id="fiche"' in page
     D = appel("donnees")[1]
-    assert len(D) == 20 and len(D["alertes"]) == 25 and appel("etat")[1]["publie"] == P["publie"]
+    assert len(D) == 23 and len(D["alertes"]) == 25 and appel("etat")[1]["publie"] == P["publie"]
     # un site malveillant ne peut ni lire ni commander
     assert appel("donnees", Host="mechant.example")[0] == 403 and appel("maj", b"")[0] == 403 and appel("maj", b"", X_Jeton="faux")[0] == 403
     assert appel("../reglages.json")[0] == 404
@@ -57,6 +57,18 @@ try:
     assert e["nouvelle"] == "9.0.0" and e["publie"] == demain
     assert next(r["stock_jours"] for r in appel("donnees")[1]["alertes"] if r["id"] == "riz") == 37.5
     assert "déjà à jour" in envoi(P)["texte"]
+    # le direct : titres triés, liens d'ailleurs et entités refusés
+    sys.path.insert(0, os.path.join(B, "projet", "app"))
+    import logiciel as g
+    flux = lambda t, l="https://aps.sn/a/", d="Thu, 31 Dec 2026 10:00:00 +0000": ("<rss><channel><item><title>%s</title><link>%s</link><pubDate>%s</pubDate></item></channel></rss>" % (t, l, d)).encode()
+    assert g.lire_flux(flux("Hausse du prix du riz à Kaolack"))[0]["themes"] == ["Riz et céréales", "Prix et budget"]
+    assert g.lire_flux(flux("Finale de lutte à Thiès"))[0]["themes"] == [] and g.themes("Un gazon neuf, une militante, un parisien") == []
+    assert not g.lire_flux(flux("x", "https://autre.sn/a")) and not g.lire_flux(flux("x", "javascript:alert(1)")) and not g.lire_flux(flux("x", d="hier"))
+    try:
+        g.lire_flux(b"<!DOCTYPE x [<!ENTITY a 'b'>]><rss/>"); raise SystemExit("entité acceptée")
+    except ValueError:
+        pass
+    assert appel("direct")[1]["actus"] == [] and appel("direct", Host="mechant.example")[0] == 403
     # réglages
     assert e["canal"].startswith("https://raw.githubusercontent.com/Goorgoorlou92/")
     assert appel("canal", b"", X_Jeton=J)[1]["ok"] and appel("etat")[1]["canal"] == ""

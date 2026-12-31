@@ -24,7 +24,17 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog h2{font-size:17px;margin:0 0 8px}dialog p{margin:0 0 14px;color:var(--color-fg-muted)}
 dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--cds-border);border-radius:6px;background:var(--fond);color:inherit;margin:4px 0 12px}
 .lg-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-@media print{.lg-barre,.lg-msg{display:none}}
+.lg-dir{max-width:1120px;margin:0 auto 24px;box-sizing:border-box;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:16px 18px}
+.lg-dir h2{font-size:17px;font-weight:600;margin:0}.lg-dir h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.lg-dt{display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}
+.lg-m{color:var(--color-fg-muted);font-size:12px}
+.lg-2{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px}
+@media (max-width:760px){.lg-2{grid-template-columns:minmax(0,1fr)}}
+.lg-ac{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}.lg-ac li{padding:8px 0;border-top:1px solid var(--color-border-line)}.lg-ac li:first-child{border-top:0;padding-top:0}
+.lg-ac a{text-decoration:none}.lg-ac a:hover{text-decoration:underline}.lg-ac span{display:block}
+.lg-dir table{border-collapse:collapse;width:100%}.lg-dir td,.lg-dir th{padding:6px 0;border-top:1px solid var(--color-border-line);text-align:right;font-variant-numeric:tabular-nums}.lg-dir th{border:0;font-weight:600;font-size:12px;color:var(--color-fg-muted)}.lg-dir td:first-child,.lg-dir th:first-child{text-align:left}
+.lg-dir label{font-size:12px;color:var(--color-fg-muted);display:inline-flex;gap:6px;align-items:center}
+@media print{.lg-barre,.lg-msg,.lg-dir{display:none}}
 </style>
 <script src="/d3.js"></script>
 <script>
@@ -53,6 +63,15 @@ dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;bord
 </div></div>
 <div class="lg-corps">
 <div class="lg-msg" id="lg-msg" hidden><ul></ul><button class="lg-b" type="button" id="lg-ok">Fermer</button></div>
+<section class="lg-dir" aria-label="En direct du Sénégal">
+  <div class="lg-dt"><h2>En direct du Sénégal</h2><span class="lg-m" id="lg-dh" role="status">Lecture…</span></div>
+  <div class="lg-2">
+    <div><div class="lg-dt" style="margin-bottom:8px"><h3 style="margin:0">Actualité</h3><label><input type="checkbox" id="lg-tout"> Toute l'actualité, pas seulement les filières</label></div>
+      <p class="lg-m" id="lg-th" style="margin:0 0 10px"></p><ul class="lg-ac" id="lg-ac"></ul></div>
+    <div><h3>Météo</h3><table><thead><tr><th>Ville</th><th>Maintenant</th><th>Max. 3 jours</th><th>Pluie 3 jours</th></tr></thead><tbody id="lg-me"></tbody></table><p class="lg-m" id="lg-mv" style="margin:10px 0 0"></p></div>
+  </div>
+  <p class="lg-m" style="margin:14px 0 0">Relu toutes les 15 minutes. Titres triés par mots-clés, sans effet sur les scores. Sources : <a href="https://aps.sn/">Agence de presse sénégalaise</a> et <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</p>
+</section>
 @@PAGE@@
 </div>
 <dialog id="lg-dlg"><h2>Réglages</h2>
@@ -90,6 +109,26 @@ dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;bord
   $('reg').onclick = () => { $('can').value = E.canal || ''; $('pub').textContent = 'Base publiée le ' + jour(E.publie) + '.'; $('err').hidden = true; $('dlg').showModal(); };
   $('ann').onclick = () => $('dlg').close(); $('ok').onclick = () => message([]);
   $('enr').onclick = async () => { const v = $('can').value.trim(), r = await post('/canal', v); if (!r.ok) { $('err').hidden = false; $('err').textContent = r.texte; return; } $('dlg').close(); message([r.texte]); if (v) setTimeout(() => { attente = true; tour(); }, 300); };
+  // le direct
+  const heure = (s) => new Intl.DateTimeFormat('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dakar'}).format(new Date(s));
+  const el = (n, t) => { const e = document.createElement(n); if (t != null) e.textContent = t; return e; };
+  let V = null, md;
+  const peindre = () => {
+    if (!V) return;
+    const L = V.actus.filter((a) => $('tout').checked || a.themes.length), C = {};
+    V.actus.forEach((a) => a.themes.forEach((t) => { C[t] = (C[t] || 0) + 1; }));
+    const T = Object.entries(C).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    $('th').textContent = T.length ? 'Les plus cités depuis 7 jours, d’après les titres déjà lus : ' + T.map(([t, n]) => t + ' (' + n + ')').join(', ') + '.' : '';
+    $('ac').replaceChildren(...(L.length ? L.slice(0, 60).map((a) => { const li = el('li'), l = el('a', a.titre); l.href = a.lien; const s = el('span', [heure(a.date), ...a.themes].join(' · ')); s.className = 'lg-m'; li.append(l, s); return li; })
+      : [el('li', V.actus.length ? 'Aucun titre récent sur les filières suivies.' : V.lecture || !V.lu ? 'Lecture…' : 'Actualité indisponible. Vérifie ta connexion.')]));
+    $('me').replaceChildren(...V.meteo.map((m) => { const tr = el('tr'); tr.append(el('td', m.ville), el('td', m.maintenant + ' °C'), el('td', m.max_3_jours + ' °C'), el('td', m.pluie_3_jours + ' mm')); return tr; }));
+    const chaud = V.meteo.filter((m) => m.max_3_jours >= 40).map((m) => m.ville), pluie = V.meteo.filter((m) => m.pluie_3_jours >= 50).map((m) => m.ville);
+    $('mv').textContent = !V.meteo.length ? (V.lecture || !V.lu ? 'Lecture…' : 'Météo indisponible.') : [chaud.length ? 'Forte chaleur à ' + chaud.join(', ') + ' : la demande d’électricité peut monter.' : '', pluie.length ? 'Fortes pluies à ' + pluie.join(', ') + ' : routes et récoltes à surveiller.' : ''].filter(Boolean).join(' ') || 'Pas de forte chaleur (40 °C) ni de forte pluie (50 mm) prévue.';
+    $('dh').textContent = V.actus_ok || V.meteo_ok ? ['Actualité lue : ' + (V.actus_ok ? heure(V.actus_ok) : 'pas encore'), 'météo : ' + (V.meteo_ok ? heure(V.meteo_ok) : 'pas encore')].join(', ') + ' (heure de Dakar)' : V.lecture || !V.lu ? 'Lecture…' : 'Hors ligne';
+  };
+  const direct = async () => { clearTimeout(md); try { V = await (await fetch('/direct')).json(); peindre(); } catch { /* la barre du haut signale déjà l'arrêt */ } md = setTimeout(direct, !V || !V.lu || V.lecture ? 1500 : 60000); };
+  $('tout').onchange = peindre; direct();
+  const nd = document.getElementById('note-direct'); if (nd) nd.hidden = true;
   // les sources s'ouvrent dans le navigateur habituel
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href]'); if (!a || a.id === 'lg-note') return; e.preventDefault(); if (/^https?:$/.test(a.protocol)) post('/lien', a.href); });
   tour();

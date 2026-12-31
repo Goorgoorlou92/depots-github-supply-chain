@@ -1,9 +1,9 @@
 """Le logiciel : un petit serveur local, une fenêtre, et les mises à jour. Lancé par AlerteSenegal.exe.
 
-Rien n'est envoyé sur Internet. Le serveur ne répond qu'à cet ordinateur.
+Rien de personnel n'est envoyé sur Internet : le logiciel ne fait que lire des pages publiques. Le serveur ne répond qu'à cet ordinateur.
 Une mise à jour ne contient que des tableaux de données, contrôlés avant d'être acceptés. Jamais de programme.
 """
-import csv, datetime as dt, http.server, io, json, os, re, secrets, shutil, subprocess, sys, tempfile, threading, time, urllib.request, webbrowser
+import csv, datetime as dt, email.utils, html, http.server, io, json, os, re, secrets, shutil, subprocess, sys, tempfile, threading, time, unicodedata, urllib.request, webbrowser, xml.etree.ElementTree as ET
 
 APP = os.path.dirname(os.path.abspath(__file__))
 PROJET = os.path.dirname(APP)
@@ -12,7 +12,7 @@ DON, SORTIES = os.path.join(PROJET, "donnees"), os.path.join(PROJET, "sorties")
 MAX = 25_000_000
 CANAL = "https://raw.githubusercontent.com/Goorgoorlou92/depots-github-supply-chain/main/alerte-senegal/base.json"
 JETON = secrets.token_urlsafe(24)
-JEUX = ["alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
+JEUX = ["evolution", "evolution_filieres", "tendances", "alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
         "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz"]
 SUIVIS = {"cours_jour.csv", "cours_mondiaux.csv", "change_eur_usd.csv", "journal.csv"}  # le logiciel les prolonge lui-même
 verrou = threading.Lock()
@@ -178,6 +178,84 @@ def mettre_a_jour(force):
         verrou.release()
 
 
+# --- le direct : titres de l'Agence de presse sénégalaise et météo de six villes. Affiché, jamais compté dans les scores.
+FLUX = "https://aps.sn/feed/"
+VILLES = [("Dakar", 14.69, -17.45), ("Saint-Louis", 16.02, -16.49), ("Thiès", 14.79, -16.93), ("Kaolack", 14.15, -16.07), ("Kolda", 12.89, -14.94), ("Tambacounda", 13.77, -13.67)]
+METEO = ("https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&current=temperature_2m&daily=temperature_2m_max,precipitation_sum&forecast_days=3&timezone=Africa%%2FDakar"
+         % (",".join(str(v[1]) for v in VILLES), ",".join(str(v[2]) for v in VILLES)))
+FRAICHEUR = 900  # secondes entre deux lectures
+THEMES = [("Électricité", r"electricite|electrique|senelec|delestages?|coupures? de courant|centrales?|energie|energetique"), ("Carburants et gaz", r"carburants?|gasoil|gas-oil|essence|hydrocarbures?|petrole|petrolier|petroliere|petroliers|butane|gaz|gta|sangomar|raffinerie"),
+          ("Riz et céréales", r"riz|rizicole|rizicoles|riziculture|cereales?|cerealiers?|ble|farine|pain|baguette|mil|mais|boulangers?|meuniers?"), ("Autres vivres", r"oignons?|sucre|huile|lait|viande|betail|moutons?|pommes? de terre|denrees|alimentaires?|insecurite alimentaire"),
+          ("Agriculture et pêche", r"agricoles?|agriculture|engrais|semences?|arachides?|arachidiere|coton|peche|pecheurs?|pirogues?|campagne agricole|hivernage"), ("Eau et climat", r"inondations?|secheresse|crue|pluies?|penurie d'eau|sen'?eau|canicule"),
+          ("Santé", r"medicaments?|pharmacies?|epidemie|vaccins?"), ("Transport et port", r"port de dakar|port autonome|transporteurs?|camionneurs?|corridor|fret|conteneurs?|douanes?"),
+          ("Prix et budget", r"prix|inflation|vie chere|pouvoir d'achat|fmi|dette|budget|budgetaires?|subventions?|economie|economique"), ("Mines et exportations", r"phosphates?|orpaillage|mines?|miniers?|miniere|extractif|extractive|zircon|exportations?|importations?"),
+          ("Grèves", r"greve|grevistes?|debrayage|preavis")]
+direct = {"lu": 0, "actus": [], "actus_ok": None, "meteo": [], "meteo_ok": None}
+verrou_direct = threading.Lock()
+
+
+def themes(titre):
+    t = "".join(c for c in unicodedata.normalize("NFD", titre.lower().replace("\u2019", "'")) if not unicodedata.combining(c))
+    return [nom for nom, mots in THEMES if re.search(r"(?<![\w-])(?:%s)(?![\w-])" % mots, t)]
+
+
+def lire_flux(octets):
+    """Titre, lien et heure de chaque dépêche. Rien d'autre n'est gardé."""
+    if b"<!DOCTYPE" in octets[:2000] or b"<!ENTITY" in octets:
+        raise ValueError("flux refusé")
+    L = []
+    for i in ET.fromstring(octets).iter("item"):
+        titre, lien = html.unescape((i.findtext("title") or "").strip())[:220], (i.findtext("link") or "").strip()
+        try:
+            quand = email.utils.parsedate_to_datetime(i.findtext("pubDate") or "").astimezone(dt.timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        if titre and re.fullmatch(r"https://(www\.)?aps\.sn/[^\s\"<>]{1,400}", lien) and quand <= dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1):
+            L.append({"titre": titre, "lien": lien, "date": quand.strftime("%Y-%m-%dT%H:%M:%SZ"), "themes": themes(titre)})
+    return L
+
+
+def lire_meteo(octets):
+    R = json.loads(octets)
+    if not isinstance(R, list) or len(R) != len(VILLES):
+        raise ValueError("météo illisible")
+    return [{"ville": v[0], "maintenant": round(float(r["current"]["temperature_2m"])), "max_3_jours": round(max(float(x) for x in r["daily"]["temperature_2m_max"] if x is not None)),
+             "pluie_3_jours": round(sum(float(x) for x in r["daily"]["precipitation_sum"] if x is not None))} for v, r in zip(VILLES, R)]
+
+
+def suivre():
+    """Relit l'actualité et la météo. Une panne laisse la dernière lecture en place, avec son heure."""
+    if not verrou_direct.acquire(blocking=False):
+        return
+    try:
+        p = os.path.join(BASE, "direct.json")
+        if not direct["actus"]:
+            try:
+                direct["actus"] = [{**a, "themes": themes(a["titre"])} for a in json.loads(lire_texte(p, "[]"))]
+            except (ValueError, TypeError, KeyError):
+                pass
+        maintenant = dt.datetime.now(dt.timezone.utc)
+        try:
+            neufs = lire_flux(par_https(FLUX, 3_000_000))
+            limite = (maintenant - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            tous = {a["lien"]: a for a in direct["actus"] + neufs}
+            direct["actus"] = sorted((a for a in tous.values() if a["date"] >= limite), key=lambda a: a["date"], reverse=True)[:400]
+            direct["actus_ok"] = maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")
+            with open(p + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(direct["actus"], f, ensure_ascii=False)
+            os.replace(p + ".tmp", p)
+        except (OSError, ValueError, ET.ParseError):
+            pass
+        try:
+            direct["meteo"] = lire_meteo(par_https(METEO, 1_000_000))
+            direct["meteo_ok"] = maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    finally:
+        direct["lu"] = time.time()
+        verrou_direct.release()
+
+
 def importer(nom, contenu):
     if not verrou.acquire(timeout=1):
         return False, "Une mise à jour est déjà en cours. Réessaie dans un instant."
@@ -235,6 +313,10 @@ class Page(http.server.BaseHTTPRequestHandler):
             dernier_signe = time.time()
             r = reglages()
             return self.repondre({**etat, "canal": r.get("canal", ""), "publie": lire_texte(os.path.join(BASE, "publie.txt")).strip(), "nouvelle": r.get("nouvelle", "") if est_plus_recent(r.get("nouvelle", "")) else ""})
+        if chemin == "/direct":  # lu seulement quand la fenêtre est ouverte
+            if time.time() - direct["lu"] > FRAICHEUR and not os.environ.get("ALERTE_HORS_LIGNE"):
+                threading.Thread(target=suivre, daemon=True).start()
+            return self.repondre({**direct, "lecture": verrou_direct.locked()})
         if chemin == "/donnees":
             D = {}
             for n in JEUX:

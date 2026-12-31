@@ -5,7 +5,7 @@ python publier.py docs URLS.json      écrit page/docs/*.json ; URLS.json : {"al
 La page en ligne lit un fichier par jeu de données. L'archive contient les données et le code : elle permet de
 reprendre le projet sur une machine neuve (python publier.py restaurer ARCHIVE.json DOSSIER).
 """
-import datetime as dt, hashlib, json, os, sys
+import csv, datetime as dt, hashlib, json, os, sys
 import moteur
 
 ICI = moteur.ICI
@@ -22,10 +22,13 @@ TITRES = {
     "baril": ("Prix du baril par jour", "Brent relevé par l'EIA et change de la Réserve fédérale, publiés par DataHub.", "https://github.com/datasets/oil-prices"),
     "energie": ("Scores de l'énergie", "Scores calculés à partir des cours de la Banque mondiale, du rapport 2025 de Senelec et de deux parts importées supposées.", BM),
     "historique": ("Écarts de prix mensuels", "Cours de la Banque mondiale convertis en FCFA, comparés aux 12 mois précédents.", BM),
+    "evolution": ("Pression des prix sur le pays", "Moyenne, sur toutes les filières notées, du rang de l'écart de prix des trois derniers mois. Calcul sur les cours de la Banque mondiale.", BM),
+    "evolution_filieres": ("Pression des prix par filière", "Rang de l'écart de prix, moyenne de trois mois. 100 est le pire écart déjà vu.", BM),
+    "tendances": ("Tendance de chaque filière", "Pression des prix aujourd'hui, il y a trois mois et il y a un an, et score au relevé précédent.", BM),
     "archive": ("Archive du projet", "Code et données du projet, pour le reprendre sur une autre machine.", None),
 }
-RYTHME = {"alertes": "Chaque lundi et le 13 du mois", "baril": "Chaque lundi", "prix_villes": "Le 13 du mois", "historique": "Le 13 du mois"}
-JEUX = ["alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
+RYTHME = {"alertes": "Lundi, jeudi et le 13 du mois", "baril": "Lundi et jeudi", "tendances": "Lundi, jeudi et le 13 du mois", "evolution": "Le 13 du mois", "evolution_filieres": "Le 13 du mois", "prix_villes": "Le 13 du mois", "historique": "Le 13 du mois"}
+JEUX = ["evolution", "evolution_filieres", "tendances", "alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
         "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz"]
 
 
@@ -42,8 +45,18 @@ def empreinte():
     return h.hexdigest()
 
 
+def relever(alertes, jour):
+    """Garde les scores du jour : c'est ce qui permet de montrer ce qui change d'une mise à jour à l'autre."""
+    L = [r for r in moteur.lire("scores.csv") if r["date"] != jour]
+    L += [{"date": jour, "filiere": r["id"], "score": "" if r["score"] is None else r["score"], "niveau": r["niveau"]} for r in alertes]
+    with open(os.path.join(ICI, "donnees", "scores.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, ["date", "filiere", "score", "niveau"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(sorted(L, key=lambda r: r["date"]))
+
+
 def prepare():
-    moteur.main()
+    relever(moteur.main()["alertes"], dt.date.today().isoformat())
     L = []
     for n in fichiers():
         with open(os.path.join(ICI, n), encoding="utf-8", newline="") as f:
@@ -79,7 +92,7 @@ def docs(chemin):
             t, desc, lien = TITRES[n]
             d.update(title=t, description=desc, **({"link": lien} if lien else {}))
         if n in RYTHME:
-            d.update(schedule=RYTHME[n], staleAfterHours=336 if "lundi" in RYTHME[n] else 1488)
+            d.update(schedule=RYTHME[n], staleAfterHours=336 if "undi" in RYTHME[n] else 1488)
         d["source"] = {"kind": "file", "url": u, "name": n + ".json", "format": "json"}
         d["updated"] = {"at": at, "by": "Claude"}
         with open(p, "w", encoding="utf-8") as f:

@@ -1,0 +1,51 @@
+date,filiere,score,niveau
+2026-12-30,electricite,87,Critique
+2026-12-30,butane,84,Alerte
+2026-12-30,carburant,83,Alerte
+2026-12-30,riz,79,Critique
+2026-12-30,or,78,Critique
+2026-12-30,ble,74,Alerte
+2026-12-30,sucre,71,Alerte
+2026-12-30,mais,61,Alerte
+2026-12-30,huile,61,Alerte
+2026-12-30,phosphates,43,Normal
+2026-12-30,fer,40,Normal
+2026-12-30,petrole_brut,40,Normal
+2026-12-30,engrais,35,Normal
+2026-12-30,arachide,26,Normal
+2026-12-30,coton,21,Normal
+2026-12-30,gnl,17,Normal
+2026-12-30,mil,,Non noté
+2026-12-30,oignon,,Non noté
+2026-12-30,pomme_de_terre,,Non noté
+2026-12-30,lait,,Non noté
+2026-12-30,boeuf,,Non noté
+2026-12-30,medicaments,,Non noté
+2026-12-30,ciment,,Non noté
+2026-12-30,peche,,Non noté
+2026-12-30,zircon,,Non noté
+2026-12-31,electricite,87,Critique
+2026-12-31,butane,84,Alerte
+2026-12-31,carburant,83,Alerte
+2026-12-31,riz,79,Critique
+2026-12-31,or,78,Critique
+2026-12-31,ble,74,Alerte
+2026-12-31,sucre,71,Alerte
+2026-12-31,mais,61,Alerte
+2026-12-31,huile,61,Alerte
+2026-12-31,phosphates,43,Normal
+2026-12-31,fer,40,Normal
+2026-12-31,petrole_brut,40,Normal
+2026-12-31,engrais,35,Normal
+2026-12-31,arachide,26,Normal
+2026-12-31,coton,21,Normal
+2026-12-31,gnl,17,Normal
+2026-12-31,mil,,Non noté
+2026-12-31,oignon,,Non noté
+2026-12-31,pomme_de_terre,,Non noté
+2026-12-31,lait,,Non noté
+2026-12-31,boeuf,,Non noté
+2026-12-31,medicaments,,Non noté
+2026-12-31,ciment,,Non noté
+2026-12-31,peche,,Non noté
+2026-12-31,zircon,,Non noté

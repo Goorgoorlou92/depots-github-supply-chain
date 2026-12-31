@@ -24,7 +24,8 @@ Une donnée entre si elle a une source et une date, si elle est plus récente ou
 
 - À l'ouverture puis toutes les heures, il vérifie ce qui est dû : baril et change (toutes les 12 heures), cours de la Banque mondiale (tous les 3 jours), base publiée sur ce dépôt, `base.json` (toutes les 6 heures ; adresse modifiable dans Réglages).
 - Une base publiée est un fichier fait par `python publier.py paquet base.json`. Elle ne contient que des données. Elle est contrôlée sur une copie, et refusée si un contrôle échoue. La base d'avant est gardée dans `donnees_precedentes`.
-- Il n'envoie rien. Il ne répond qu'à cet ordinateur.
+- **En direct** : toutes les 15 minutes quand la fenêtre est ouverte, il lit les titres de l'Agence de presse sénégalaise et la météo de six villes (Open-Meteo, gratuit pour un usage non commercial seulement). Les titres sont triés par mots-clés et ne changent aucun score.
+- Il n'envoie rien de personnel. Il ne répond qu'à cet ordinateur.
 
 Fabriquer le logiciel (Go requis) : `python logiciel/fabriquer.py DOSSIER`, puis `python logiciel/essai_logiciel.py DOSSIER`.
 
@@ -40,6 +41,10 @@ Fabriquer le logiciel (Go requis) : `python logiciel/fabriquer.py DOSSIER`, puis
 4. Score = moitié choc, moitié fragilité. 45 vigilance, 60 alerte, 75 critique. Jamais critique si la confiance est faible.
 
 Ces poids et ces seuils sont mes choix, pas une norme. Ils n'ont pas été ajustés pour embellir le test.
+
+## Évolution
+- **Pression des prix** : la même mesure que le choc du score, mois par mois. La courbe du pays est la moyenne des filières notées. Les stocks et la dépendance n'y sont pas, faute de passé publié.
+- **Relevés** : `publier.py prepare` garde les scores du jour dans `donnees/scores.csv`, pour montrer ce qui change d'une mise à jour à l'autre.
 
 ## Exportations
 Le danger est la baisse du cours : l'alerte s'allume quand l'écart est parmi les 10 % les plus bas. Fragilité = poids dans les exportations (100 dès 25 % du total, seuil choisi par moi) et part du premier client.
