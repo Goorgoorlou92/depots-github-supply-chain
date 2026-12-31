@@ -10,6 +10,7 @@ PROJET = os.path.dirname(APP)
 BASE = os.environ.get("ALERTE_BASE") or os.path.dirname(PROJET)
 DON, SORTIES = os.path.join(PROJET, "donnees"), os.path.join(PROJET, "sorties")
 MAX = 25_000_000
+CANAL = "https://raw.githubusercontent.com/Goorgoorlou92/depots-github-supply-chain/main/alerte-senegal/base.json"
 JETON = secrets.token_urlsafe(24)
 JEUX = ["alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
         "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz"]
@@ -37,6 +38,7 @@ def reglages(**neuf):
         r = json.loads(lire_texte(p, "{}"))
     except ValueError:
         r = {}
+    r.setdefault("canal", CANAL)  # vide si la personne l'a effacée
     if neuf:
         r.update(neuf)
         with open(p + ".tmp", "w", encoding="utf-8") as f:

@@ -44,6 +44,7 @@ dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;bord
 <body>
 <div class="lg-barre"><div class="lg-in">
   <div class="lg-t"><b>Alerte Sénégal</b><span id="lg-etat" role="status">Chargement…</span></div>
+  <a class="lg-b" id="lg-neuf" href="https://github.com/Goorgoorlou92/depots-github-supply-chain/releases/latest" style="text-decoration:none" hidden></a>
   <button class="lg-b lg-p" id="lg-maj" type="button">Mettre à jour</button>
   <button class="lg-b" id="lg-imp" type="button">Importer</button>
   <a class="lg-b" id="lg-note" href="/note" download style="text-decoration:none">Note de la semaine</a>
@@ -71,7 +72,8 @@ dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;bord
     try {
       E = await (await fetch('/etat')).json();
       if (E.calcul !== calcul) { calcul = E.calcul; await charger(); }
-      $('etat').textContent = E.occupe ? 'Mise à jour : ' + E.message.toLowerCase() + '…' : 'Base publiée le ' + jour(E.publie) + (E.nouvelle ? '. La version ' + E.nouvelle + ' du logiciel est sortie.' : '');
+      $('etat').textContent = E.occupe ? 'Mise à jour : ' + E.message.toLowerCase() + '…' : 'Base publiée le ' + jour(E.publie);
+      $('neuf').hidden = !E.nouvelle; $('neuf').textContent = 'Télécharger la version ' + E.nouvelle;
       $('maj').disabled = E.occupe;
       if (attente && !E.occupe) { attente = false; message(E.resultats.map((r) => (r.ok ? '✓ ' : '✕ ') + r.nom + ' : ' + r.texte)); }
     } catch { $('etat').textContent = 'Le logiciel est arrêté. Ferme cette fenêtre et relance-le.'; $('maj').disabled = true; }

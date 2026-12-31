@@ -5,7 +5,13 @@ Outils de gestion des risques d'approvisionnement, appliqués au Sénégal.
 - **[alerte-senegal](alerte-senegal/LISEZMOI.md)** : prototype d'alerte précoce. 25 filières vitales, un score et une fiche par filière, l'énergie en détail, un contrôle de chaque donnée avant son entrée, et un logiciel Windows. Ce n'est pas un système officiel.
 - **supply-chain-lab/installer.py** : installe et configure trois projets open source d'autres auteurs (simulation Monte-Carlo, prédiction des retards, agent IA). Leur code n'est pas copié ici.
 
-## Essayer l'alerte
+## Logiciel Windows
+
+[Télécharger AlerteSenegal.exe](https://github.com/Goorgoorlou92/depots-github-supply-chain/releases/latest) (Windows 10 et 11). Il se met à jour seul à partir de `alerte-senegal/base.json`, publié chaque lundi et le 13 du mois.
+
+Le fichier n'est pas signé : Windows peut afficher un avertissement au premier lancement. Son empreinte SHA-256 est indiquée sur la page de téléchargement.
+
+## Essayer le moteur
 
 Python 3.9 ou plus, rien à installer.
 

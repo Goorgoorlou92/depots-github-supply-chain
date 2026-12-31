@@ -22,7 +22,7 @@ Une donnée entre si elle a une source et une date, si elle est plus récente ou
 ## Logiciel Windows
 `AlerteSenegal.exe` contient Python, le moteur, la page et la base. Il s'installe dans `%LOCALAPPDATA%\AlerteSenegal` au premier lancement, sans droits d'administrateur. Pour le retirer, supprimer ce dossier et le `.exe`.
 
-- À l'ouverture puis toutes les heures, il vérifie ce qui est dû : baril et change (toutes les 12 heures), cours de la Banque mondiale (tous les 3 jours), base publiée si une adresse est réglée (toutes les 6 heures).
+- À l'ouverture puis toutes les heures, il vérifie ce qui est dû : baril et change (toutes les 12 heures), cours de la Banque mondiale (tous les 3 jours), base publiée sur ce dépôt, `base.json` (toutes les 6 heures ; adresse modifiable dans Réglages).
 - Une base publiée est un fichier fait par `python publier.py paquet base.json`. Elle ne contient que des données. Elle est contrôlée sur une copie, et refusée si un contrôle échoue. La base d'avant est gardée dans `donnees_precedentes`.
 - Il n'envoie rien. Il ne répond qu'à cet ordinateur.
 

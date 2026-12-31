@@ -58,6 +58,8 @@ try:
     assert next(r["stock_jours"] for r in appel("donnees")[1]["alertes"] if r["id"] == "riz") == 37.5
     assert "déjà à jour" in envoi(P)["texte"]
     # réglages
+    assert e["canal"].startswith("https://raw.githubusercontent.com/Goorgoorlou92/")
+    assert appel("canal", b"", X_Jeton=J)[1]["ok"] and appel("etat")[1]["canal"] == ""
     assert not appel("canal", b"http://x.sn/a.json", X_Jeton=J)[1]["ok"]
     assert appel("note")[1].startswith("# Note d'alerte")
     # un deuxième lancement ne démarre pas un deuxième logiciel
