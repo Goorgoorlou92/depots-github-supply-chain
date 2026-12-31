@@ -7,9 +7,9 @@ Outils de gestion des risques d'approvisionnement, appliqués au Sénégal.
 
 ## Logiciel Windows
 
-[Télécharger AlerteSenegal.exe](https://github.com/Goorgoorlou92/depots-github-supply-chain/releases/latest) (Windows 10 et 11). Il se met à jour seul à partir de `alerte-senegal/base.json`, publié chaque lundi et le 13 du mois.
+[Télécharger AlerteSenegal.exe](https://github.com/Goorgoorlou92/depots-github-supply-chain/raw/main/telechargement/AlerteSenegal.exe) (Windows 10 et 11). Il se met à jour seul à partir de `alerte-senegal/base.json`, publié chaque lundi et le 13 du mois.
 
-Le fichier n'est pas signé : Windows peut afficher un avertissement au premier lancement. Son empreinte SHA-256 est indiquée sur la page de téléchargement.
+Le fichier n'est pas signé : Windows peut afficher un avertissement au premier lancement. Son empreinte SHA-256 est dans `telechargement/AlerteSenegal.exe.sha256`.
 
 ## Essayer le moteur
 

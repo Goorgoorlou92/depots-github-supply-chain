@@ -10,6 +10,7 @@ __pycache__/
 .venv/
 node_modules/
 *.exe
+!telechargement/AlerteSenegal.exe
 *.zip
 alerte-senegal/sorties/
 alerte-senegal/page/docs/
