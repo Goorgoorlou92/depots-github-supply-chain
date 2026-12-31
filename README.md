@@ -13,7 +13,7 @@ Le fichier n'est pas signé : Windows peut afficher un avertissement au premier 
 
 ## Chiffres clés
 
-[Sénégal : les chiffres clés (PDF, 2 pages)](documents/Senegal_chiffres_cles.pdf), au 31 décembre 2026. Ce document ne se met pas à jour tout seul.
+[Sénégal : les chiffres clés (PDF, 2 pages)](documents/Senegal_chiffres_cles.pdf), refait le 13 de chaque mois avec les dernières données. La date des chiffres est en haut du document.
 
 ## Essayer le moteur
 

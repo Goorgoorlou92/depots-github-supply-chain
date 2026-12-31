@@ -9,7 +9,7 @@ import csv, datetime as dt, hashlib, json, os, sys
 import moteur
 
 ICI = moteur.ICI
-CODE = ["moteur.py", "analyse.py", "collecte.py", "maj.py", "test_moteur.py", "note_hebdo.py", "publier.py"]
+CODE = ["moteur.py", "analyse.py", "collecte.py", "maj.py", "test_moteur.py", "note_hebdo.py", "fiche.py", "publier.py"]
 LOGICIEL = ["logiciel.py", "coquille.html", "main.go", "avertir_windows.go", "go.mod", "fabriquer.py", "essai_logiciel.py", "version.txt"]
 BM = moteur.PINK
 TITRES = {

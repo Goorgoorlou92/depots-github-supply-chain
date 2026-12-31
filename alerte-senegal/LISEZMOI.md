@@ -8,6 +8,7 @@ Python 3.9 ou plus, rien à installer.
     python test_moteur.py    # contrôles
     python moteur.py         # calcule scores et fiches
     python note_hebdo.py     # écrit la note d'une page
+    python fiche.py          # écrit ../documents/Senegal_chiffres_cles.pdf (après publier.py prepare ; Node et Playwright requis)
 
 ## Collecter les grandes bases
     python collecte.py semaine    # port, FMI, USDA, températures
