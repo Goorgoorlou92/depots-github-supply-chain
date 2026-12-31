@@ -14,3 +14,4 @@ date,type,quoi,decision,motif,effet,source,url
 2026-12-30,evenement,Prix planchers annoncés aussi pour la pomme de terre. 250 000 tonnes récoltées en 2026,Accepté,événement nouveau,,APS,https://aps.sn/horticulture-la-production-doignon-atteint-450-000-tonnes-en-2026-ministre
 2026-12-30,evenement,"L'État annonce plus de deux mois de stock, des importateurs parlent d'un seul",Accepté,événement nouveau,,SeneNews,https://senenews.com/actualites/penurie-de-riz-la-grande-annonce-qui-divise-letat-et-les-importateurs_610271.html
 2026-12-30,evenement,Des boulangers demandent la baguette à 210 FCFA au lieu de 150. Le ministre a refusé en novembre,Accepté,événement nouveau,,APS,https://aps.sn/une-association-de-boulangers-demande-que-la-baguette-de-190-g-passe-de-150-a-210-fcfa/
+2026-12-31,cours,"Baril et change, 3 jours jusqu'au 2026-12-29",Accepté,plus récent,aucun score ne change,EIA et Réserve fédérale via DataHub,https://github.com/datasets/oil-prices

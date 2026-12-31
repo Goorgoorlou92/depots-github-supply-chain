@@ -1,5 +1,5 @@
 """python logiciel/essai_logiciel.py DOSSIER : installe le contenu du .exe dans un dossier neuf et essaie le logiciel, sans fenêtre."""
-import json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request, zipfile
+import datetime as dt, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request, zipfile
 
 T = os.path.abspath(sys.argv[1])
 B = os.path.join(T, "essai")
@@ -35,7 +35,7 @@ try:
     envoi = lambda x, ext="json": appel("importer/f." + ext, x if isinstance(x, bytes) else json.dumps(x).encode(), X_Jeton=J)[1]
     fichiers = lambda: {n: open(os.path.join(B, "projet", "donnees", n), encoding="utf-8").read() for n in sorted(os.listdir(os.path.join(B, "projet", "donnees")))}
     avant = fichiers()
-    demain = P["publie"][:17] + "59Z"
+    demain = (dt.datetime.fromisoformat(P["publie"]) + dt.timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     # refus : pas des données, du code, un chemin, le futur, une base cassée
     for mauvais in (b"bonjour", {}, [], {**P, "publie": demain, "fichiers": {"moteur.py": "x"}}, {**P, "publie": demain, "fichiers": {"../x.csv": "x"}}, {**P, "publie": "2099-01-01T00:00:00Z"},
                     {**P, "publie": demain, "fichiers": {**P["fichiers"], "faits.csv": "cle,valeur\n"}}):
