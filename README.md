@@ -11,6 +11,10 @@ Outils de gestion des risques d'approvisionnement, appliqués au Sénégal.
 
 Le fichier n'est pas signé : Windows peut afficher un avertissement au premier lancement. Son empreinte SHA-256 est dans `telechargement/AlerteSenegal.exe.sha256`.
 
+## Chiffres clés
+
+[Sénégal : les chiffres clés (PDF, 2 pages)](documents/Senegal_chiffres_cles.pdf), au 31 décembre 2026. Ce document ne se met pas à jour tout seul.
+
 ## Essayer le moteur
 
 Python 3.9 ou plus, rien à installer.
