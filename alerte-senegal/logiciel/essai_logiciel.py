@@ -28,7 +28,7 @@ try:
     J = re.search(r"'X-Jeton': '([^']+)'", page)[1]
     assert "@@" not in page and 'id="fiche"' in page
     D = appel("donnees")[1]
-    assert len(D) == 23 and len(D["alertes"]) == 25 and appel("etat")[1]["publie"] == P["publie"]
+    assert len(D) == 33 and len(D["alertes"]) == 25 and appel("etat")[1]["publie"] == P["publie"]
     # un site malveillant ne peut ni lire ni commander
     assert appel("donnees", Host="mechant.example")[0] == 403 and appel("maj", b"")[0] == 403 and appel("maj", b"", X_Jeton="faux")[0] == 403
     assert appel("../reglages.json")[0] == 404

@@ -13,7 +13,8 @@ MAX = 25_000_000
 CANAL = "https://raw.githubusercontent.com/Goorgoorlou92/depots-github-supply-chain/main/alerte-senegal/base.json"
 JETON = secrets.token_urlsafe(24)
 JEUX = ["evolution", "evolution_filieres", "tendances", "alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
-        "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz"]
+        "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz",
+        "fournisseurs", "fournisseurs_pays", "fournisseurs_ans", "port_rythme", "port_etat", "transmission", "stocks", "voisins", "bibliotheque", "inventaire"]
 SUIVIS = {"cours_jour.csv", "cours_mondiaux.csv", "change_eur_usd.csv", "journal.csv"}  # le logiciel les prolonge lui-même
 verrou = threading.Lock()
 etat = {"occupe": False, "message": "", "resultats": [], "calcul": 0}

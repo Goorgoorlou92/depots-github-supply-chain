@@ -5,6 +5,7 @@ Lit donnees/, écrit sorties/. Le catalogue des filières est dans donnees/filie
 Pour ajouter des données : maj.py, qui les contrôle avant de les accepter.
 """
 import csv, datetime as dt, json, os
+import analyse
 from bisect import bisect_right
 from statistics import mean
 
@@ -156,7 +157,7 @@ def prochaine(cadence, jour):
     return dt.date(jour.year + jour.month // 12, jour.month % 12 + 1, 13)
 
 
-def tableau(sig, F, jour):
+def tableau(sig, F, jour, douane={}):
     """Une ligne par filière, plus le dossier de chacune : ce que l'on sait, d'où cela vient, ce qui manque."""
     v = lambda k: float(F[k]["valeur"])
     auto, marge = autonomies(F), marges(F)[1][3]["marge_mw"]
@@ -183,6 +184,14 @@ def tableau(sig, F, jour):
         if f["stock_cle"]:
             stock[pid], source_stock[pid] = v(f["stock_cle"]), (f["stock_cle"], "")
         st, conc = stock.get(pid), v(f["conc_cle"]) if f["conc_cle"] else None
+        # la douane sert quand aucune part n'a été publiée ailleurs, ou quand sa mesure est plus récente
+        mesure = douane.get(pid) if pid != "electricite" else None
+        if mesure and mesure["flux"] != ("X" if sens == "export" else "M"):
+            mesure = None
+        if mesure and conc is not None and F[f["conc_cle"]]["date"][:4] >= mesure["annee"]:
+            mesure = None
+        if mesure:
+            conc = mesure["part"]
         dep_cle = f["dep_cle"] or source_dep.get(pid)
         dep = calcul_dep.get(pid, v(f["dep_cle"]) if f["dep_cle"] else None)
         valeurs = f["valeur_cles"].split("+") if f["valeur_cles"] else []
@@ -240,7 +249,8 @@ def tableau(sig, F, jour):
             k, note = source_stock[pid]
             D["stock"] = ("Stock", "%s jours%s" % (fr(st, 0), " (%s)" % note if note else ""), F[k]["date"], F[k]["source"], F[k]["url"], "estimation" if pid in ("butane", "riz") else "publié")
         if conc is not None:
-            D["partenaire"] = ("Premier client" if sens == "export" else "Premier fournisseur", "%s, %s %%" % (f["conc_nom"], fr(conc, 0)), F[f["conc_cle"]]["date"], F[f["conc_cle"]]["source"], F[f["conc_cle"]]["url"], "publié")
+            D["partenaire"] = ("Premier client" if sens == "export" else "Premier fournisseur", "%s, %s %%" % (mesure["pays"], fr(conc, 0)), mesure["annee"], mesure["source"], mesure["url"], "calcul") if mesure else (
+                "Premier client" if sens == "export" else "Premier fournisseur", "%s, %s %%" % (f["conc_nom"], fr(conc, 0)), F[f["conc_cle"]]["date"], F[f["conc_cle"]]["source"], F[f["conc_cle"]]["url"], "publié")
         for c in [c for c in f["commerce_cles"].split("|") if c]:
             R = sorted((r for r in commerce if r["cle"] == c), key=lambda r: r["date"])
             if R:
@@ -263,7 +273,7 @@ def tableau(sig, F, jour):
             "id": pid, "produit": f["nom"], "secteur": f["groupe"], "sens": sens,
             "ecart_prix": d["ecart"] if d else None, "choc": None if choc is None else round(choc),
             "dependance": None if dep is None else round(dep), "dependance_statut": "" if dep is None else "hypothèse" if hyp else "publié",
-            "poids_export": None if poids is None else round(poids, 1), "stock_jours": st, "concentration": conc, "fragilite": round(fragilite),
+            "poids_export": None if poids is None else round(poids, 1), "stock_jours": st, "concentration": None if conc is None else round(conc), "fragilite": round(fragilite),
             "score": None if score is None else round(score), "niveau": niv, "confiance": confiance,
             "elements": sum(e in D for e in attendu), "elements_attendus": len(attendu),
             "cadence": f["cadence"], "donnee": max(dates) if dates else "", "verifie": veille.get(pid, ""), "prochaine": prochaine(f["cadence"], dt.date.fromisoformat(veille[pid]) if pid in veille else jour).isoformat(),
@@ -420,7 +430,7 @@ def main():
     series, fx = series_fcfa()
     sig = {k: signaux(s) for k, s in series.items()}
     jour = dt.date.today()
-    tab, dossier, prix = tableau(sig, F, jour)
+    tab, dossier, prix = tableau(sig, F, jour, analyse.fragilites())
     baril = lire("cours_jour.csv")
     bilan, detail = test_passe(sig["riz_brise_a1_usd_t"])
     brent = {d: usd for d, _, usd in series["brent_usd_baril"]}
@@ -463,6 +473,7 @@ def main():
                "scenarios": [{"mois": i, "serie": n, "jours": j} for n, c in courbes.items() for i, j in enumerate(c)],
                "faits": [r for r in F.values() if r["statut"] == "publié"],
                "hypotheses": [r for r in F.values() if r["statut"] == "hypothèse"]}
+    sorties.update(analyse.main({k: {d: x for d, x, _ in s} for k, s in series.items()}, fx))
     os.makedirs(os.path.join(ICI, "sorties"), exist_ok=True)
     for nom, lignes in sorties.items():
         with open(os.path.join(ICI, "sorties", nom + ".json"), "w", encoding="utf-8") as f:

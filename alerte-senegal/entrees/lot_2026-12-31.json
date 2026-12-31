@@ -1,0 +1,11 @@
+[
+ {
+  "type": "fait",
+  "cle": "huile_dependance",
+  "valeur": 58.8,
+  "unite": "%",
+  "date": "2024",
+  "source": "Huiles végétales : part importée estimée par la FAO (bilans alimentaires)",
+  "url": "https://www.fao.org/faostat/fr/#data/FBS"
+ }
+]

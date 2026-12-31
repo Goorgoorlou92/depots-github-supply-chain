@@ -25,19 +25,19 @@ date,filiere,score,niveau
 2026-12-30,peche,,Non noté
 2026-12-30,zircon,,Non noté
 2026-12-31,electricite,87,Critique
-2026-12-31,butane,84,Alerte
-2026-12-31,carburant,83,Alerte
+2026-12-31,butane,87,Critique
+2026-12-31,carburant,81,Critique
 2026-12-31,riz,79,Critique
 2026-12-31,or,78,Critique
-2026-12-31,ble,74,Alerte
-2026-12-31,sucre,71,Alerte
-2026-12-31,mais,61,Alerte
-2026-12-31,huile,61,Alerte
+2026-12-31,sucre,75,Critique
+2026-12-31,ble,73,Alerte
+2026-12-31,mais,67,Alerte
+2026-12-31,huile,55,Vigilance
+2026-12-31,fer,45,Vigilance
 2026-12-31,phosphates,43,Normal
-2026-12-31,fer,40,Normal
 2026-12-31,petrole_brut,40,Normal
-2026-12-31,engrais,35,Normal
-2026-12-31,arachide,26,Normal
+2026-12-31,arachide,35,Normal
+2026-12-31,engrais,32,Normal
 2026-12-31,coton,21,Normal
 2026-12-31,gnl,17,Normal
 2026-12-31,mil,,Non noté

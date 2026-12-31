@@ -9,7 +9,7 @@ import csv, datetime as dt, hashlib, json, os, sys
 import moteur
 
 ICI = moteur.ICI
-CODE = ["moteur.py", "maj.py", "test_moteur.py", "note_hebdo.py", "publier.py"]
+CODE = ["moteur.py", "analyse.py", "collecte.py", "maj.py", "test_moteur.py", "note_hebdo.py", "publier.py"]
 LOGICIEL = ["logiciel.py", "coquille.html", "main.go", "avertir_windows.go", "go.mod", "fabriquer.py", "essai_logiciel.py", "version.txt"]
 BM = moteur.PINK
 TITRES = {
@@ -25,15 +25,30 @@ TITRES = {
     "evolution": ("Pression des prix sur le pays", "Moyenne, sur toutes les filières notées, du rang de l'écart de prix des trois derniers mois. Calcul sur les cours de la Banque mondiale.", BM),
     "evolution_filieres": ("Pression des prix par filière", "Rang de l'écart de prix, moyenne de trois mois. 100 est le pire écart déjà vu.", BM),
     "tendances": ("Tendance de chaque filière", "Pression des prix aujourd'hui, il y a trois mois et il y a un an, et score au relevé précédent.", BM),
+    "fournisseurs": ("Partenaires par produit", "Douze derniers mois déclarés à la douane sénégalaise, convertis en FCFA. Source : ONU Comtrade.", "https://comtradeplus.un.org/"),
+    "fournisseurs_pays": ("Achats et ventes par pays", "Part, valeur, tonnage et prix payé, par produit et par pays, sur les douze derniers mois déclarés.", "https://comtradeplus.un.org/"),
+    "fournisseurs_ans": ("Premier partenaire par année", "Part du premier partenaire de chaque produit, année par année depuis 2012.", "https://comtradeplus.un.org/"),
+    "port_rythme": ("Entrées au port de Dakar", "Tonnages sur quatre semaines, estimés par le FMI d'après les navires, et niveau normal des cinq années précédentes.", "https://portwatch.imf.org/"),
+    "port_etat": ("État du port de Dakar", "Les quatre dernières semaines comparées à la normale.", "https://portwatch.imf.org/"),
+    "transmission": ("Cours mondiaux et prix au Sénégal", "Avance et force du lien, vérifiées sur une période que le calcul n'a pas vue.", None),
+    "stocks": ("Récoltes, besoins et stocks", "Estimations et prévisions de l'USDA par campagne.", "https://apps.fas.usda.gov/psdonline/"),
+    "voisins": ("Le Sénégal et onze pays d'Afrique", "Perspectives de l'économie mondiale du FMI.", "https://data.imf.org/"),
+    "bibliotheque": ("Bibliothèque de séries", "Toutes les séries longues sur le Sénégal, une ligne par série, avec leur source.", None),
+    "inventaire": ("Grandes bases utilisées", "Organisme, contenu, volume, période et date de lecture.", None),
     "archive": ("Archive du projet", "Code et données du projet, pour le reprendre sur une autre machine.", None),
 }
-RYTHME = {"alertes": "Lundi, jeudi et le 13 du mois", "baril": "Lundi et jeudi", "tendances": "Lundi, jeudi et le 13 du mois", "evolution": "Le 13 du mois", "evolution_filieres": "Le 13 du mois", "prix_villes": "Le 13 du mois", "historique": "Le 13 du mois"}
+RYTHME = {"alertes": "Lundi, jeudi et le 13 du mois", "baril": "Lundi et jeudi", "tendances": "Lundi, jeudi et le 13 du mois", "evolution": "Le 13 du mois", "evolution_filieres": "Le 13 du mois", "prix_villes": "Le 13 du mois", "historique": "Le 13 du mois",
+          "port_rythme": "Lundi et jeudi", "port_etat": "Lundi et jeudi", "bibliotheque": "Lundi, jeudi et le 13 du mois", "inventaire": "Lundi, jeudi et le 13 du mois", "stocks": "Lundi et jeudi",
+          "fournisseurs": "Le 13 du mois", "fournisseurs_pays": "Le 13 du mois", "fournisseurs_ans": "Le 13 du mois", "transmission": "Le 13 du mois", "voisins": "Lundi et jeudi"}
 JEUX = ["evolution", "evolution_filieres", "tendances", "alertes", "dossier", "prix_villes", "evenements", "journal", "etat", "baril", "energie", "historique", "marges", "budget", "secteurs", "declencheurs",
-        "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz"]
+        "scenarios", "scenarios_energie", "effets", "faits", "hypotheses", "mesures", "test_riz",
+        "fournisseurs", "fournisseurs_pays", "fournisseurs_ans", "port_rythme", "port_etat", "transmission", "stocks", "voisins", "bibliotheque", "inventaire"]
 
 
 def fichiers():
     d = sorted(os.listdir(os.path.join(ICI, "donnees")))
+    # les grandes bases sont dans le dépôt public et se relisent avec collecte.py : l'archive reste légère
+    d = [n for n in d if not n.startswith("masse_")]
     return CODE + ["LISEZMOI.md", "page/index.html"] + ["logiciel/" + n for n in LOGICIEL if os.path.exists(os.path.join(ICI, "logiciel", n))] + ["donnees/" + n for n in d]
 
 

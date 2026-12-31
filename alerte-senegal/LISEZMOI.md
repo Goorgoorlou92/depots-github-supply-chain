@@ -1,4 +1,4 @@
-# Alerte précoce Sénégal, version 3
+# Alerte précoce Sénégal, version 4
 
 Prototype : 25 filières vitales, une fiche par filière, l'énergie en détail, des mises à jour chaque semaine ou chaque mois.
 
@@ -8,6 +8,13 @@ Python 3.9 ou plus, rien à installer.
     python test_moteur.py    # contrôles
     python moteur.py         # calcule scores et fiches
     python note_hebdo.py     # écrit la note d'une page
+
+## Collecter les grandes bases
+    python collecte.py semaine    # port, FMI, USDA, températures
+    python collecte.py commerce   # douane (ONU Comtrade), reprend où il s'est arrêté
+    python collecte.py tout       # tout, avec Banque mondiale et FAO
+
+Les séries longues vont dans `donnees/masse_*.csv` (une ligne par valeur) et leur liste dans `masse_series.csv`. Une lecture plus courte, plus ancienne ou avec des doublons est refusée. `analyse.py` en tire les leviers : fournisseurs, port, lien entre cours et prix, stocks, comparaison avec onze pays.
 
 ## Mettre à jour
     python maj.py hebdo                       # baril et change, par jour
@@ -25,6 +32,7 @@ Une donnée entre si elle a une source et une date, si elle est plus récente ou
 - À l'ouverture puis toutes les heures, il vérifie ce qui est dû : baril et change (toutes les 12 heures), cours de la Banque mondiale (tous les 3 jours), base publiée sur ce dépôt, `base.json` (toutes les 6 heures ; adresse modifiable dans Réglages).
 - Une base publiée est un fichier fait par `python publier.py paquet base.json`. Elle ne contient que des données. Elle est contrôlée sur une copie, et refusée si un contrôle échoue. La base d'avant est gardée dans `donnees_precedentes`.
 - **En direct** : toutes les 15 minutes quand la fenêtre est ouverte, il lit les titres de l'Agence de presse sénégalaise et la météo de six villes (Open-Meteo, gratuit pour un usage non commercial seulement). Les titres sont triés par mots-clés et ne changent aucun score.
+- Les grandes bases ne sont pas relues par le logiciel : elles arrivent avec la base publiée.
 - Il n'envoie rien de personnel. Il ne répond qu'à cet ordinateur.
 
 Fabriquer le logiciel (Go requis) : `python logiciel/fabriquer.py DOSSIER`, puis `python logiciel/essai_logiciel.py DOSSIER`.
@@ -37,7 +45,7 @@ Fabriquer le logiciel (Go requis) : `python logiciel/fabriquer.py DOSSIER`, puis
 ## Méthode
 1. Cours mondiaux convertis en FCFA, comparés à la moyenne des 12 mois précédents.
 2. Choc = rang de cet écart parmi tous les écarts passés (moyenne des 3 derniers mois). Alerte au-dessus de 90 %.
-3. Fragilité = moyenne de la dépendance aux importations, du stock et du poids du premier fournisseur. Donnée absente = 50.
+3. Fragilité = moyenne de la dépendance aux importations, du stock et du poids du premier fournisseur. Donnée absente = 50. Depuis la version 1.3 du logiciel, le poids du premier fournisseur vient des déclarations douanières quand aucun chiffre publié plus récent n'existe.
 4. Score = moitié choc, moitié fragilité. 45 vigilance, 60 alerte, 75 critique. Jamais critique si la confiance est faible.
 
 Ces poids et ces seuils sont mes choix, pas une norme. Ils n'ont pas été ajustés pour embellir le test.
@@ -58,7 +66,16 @@ Une filière sans cours mondial, ou dont le cours a plus de quatre mois, n'est p
 - **Blocage pétrolier** : départ au minimum légal de 35 jours, faute de stock publié.
 - **Budget 2027** : pente tirée de 2026, (790,3 - 250) / (baril moyen - 64 $). Ordre de grandeur, à prix et tarifs inchangés.
 
+## Leviers d'analyse
+- **Arrêt d'un fournisseur** : douze derniers mois déclarés, répartis à parts égales entre les mois. Le surcoût est choisi par l'utilisateur.
+- **Port** : tonnages estimés par le FMI, comparés à la médiane des mêmes semaines des cinq années précédentes.
+- **Cours mondial et prix au Sénégal** : variations sur douze mois. L'avance est choisie sur les deux premiers tiers et vérifiée sur le dernier. Sur 1 500 couples de séries au hasard, 4 sont confirmés à tort. Un lien n'est pas une cause.
+- **Stocks** : estimations de l'USDA, pas un relevé.
+
 ## Limites
+- Les déclarations douanières mensuelles manquent de mai 2022 à décembre 2023. Le pays déclaré peut être celui du négociant.
+- La pluie estimée par la NASA a été écartée : elle donnait 1 057 mm à Matam pour juin 2025, ce qui n'est pas possible.
+- Le FMI ne publie pas de prévision pour le Sénégal dans l'édition lue.
 - Le signal énergie n'est pas testé sur une longue période, contrairement au riz.
 - L'État et le syndicat peuvent donner des chiffres différents sur la dette envers Senelec. Celui du syndicat est utilisé.
 - Pas de stock public trouvé pour les carburants, le butane, l'huile et les médicaments.
@@ -67,5 +84,13 @@ Une filière sans cours mondial, ou dont le cours a plus de quatre mois, n'est p
 - Le test ne porte que sur le riz, seul produit avec des prix locaux mensuels longs ; ses prix locaux s'arrêtent en mars 2026.
 - Le système suit des prix et des stocks, jamais des personnes ni des mouvements sociaux.
 
-## Sources
+## Sources et droits des grandes bases
+Chaque base garde les conditions de son éditeur, à respecter pour toute réutilisation :
+- Source : UN Comtrade. Extrait de moins de 100 000 lignes, gratuit et non commercial (https://uncomtrade.org/docs/re-dissemination-of-data).
+- © FMI : perspectives économiques, prix, monnaie, commerce par pays ; PortWatch, avec l'UN Global Platform (https://www.imf.org/en/about/copyright-and-terms). Les totaux sur quatre semaines, les comparaisons et les conversions sont calculés ici.
+- Banque mondiale, indicateurs du développement ; FAO, FAOSTAT ; USDA, PSD ; NASA POWER.
+
+Aucun de ces organismes n'approuve ce projet.
+
+## Autres sources
 Banque mondiale (Pink Sheet) ; PAM via HDX (CC BY-IGO), repris du dépôt kheuch1492/senegal-food-prices ; taux de change : datasets/exchange-rates ; USDA, ANSD, Primature et presse : liens dans `faits.csv` et `mesures.json`.

@@ -74,6 +74,19 @@
 .as-lv[data-n="Monte"]::before{content:"↗";color:var(--color-bad)}
 .as-lv[data-n="Baisse"]::before{content:"↘";color:var(--color-ok)}
 .as-lv[data-n="Stable"]::before{content:"→"}
+.as-champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 20px;margin:16px 0}
+.as-champs label{display:grid;gap:6px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);min-width:0}
+.as-champs select,.as-champs input[type=search]{width:100%;box-sizing:border-box;min-width:0}
+.as-champs input[type=search],.as-btn{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background:var(--color-panel);border:1px solid var(--cds-border);border-radius:6px;padding:6px 12px}
+.as-champs input[type=range]{width:100%;accent-color:var(--color-fg)}
+.as-champs b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.as-btn{cursor:pointer}.as-btn:focus-visible,.as-liste button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.as-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px 24px;margin:8px 0 4px}
+.as-res small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.as-liste{max-height:260px;overflow:auto;border:1px solid var(--color-border-line);border-radius:6px}
+.as-liste button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--color-border-line);padding:8px 12px;cursor:pointer}
+.as-liste button[aria-pressed="true"]{font-weight:var(--cds-font-weight-medium)}.as-liste button[aria-pressed="true"]::before{content:"✓ "}
+.as-liste small{display:block;color:var(--color-fg-muted);font-weight:400}
 .as-ech{display:inline-flex;gap:2px;vertical-align:middle;margin:0 6px}
 .as-ech i{width:18px;height:10px;border-radius:2px;margin:0}
 @media print{.as-tabs,.as-chips{display:none}.as-pane+.as-pane{break-before:page}}
@@ -87,6 +100,8 @@
 <div class="as-tabs" role="tablist" aria-label="Parties de la page">
   <button class="as-tab" type="button" role="tab" data-t="filieres" aria-selected="true">Filières</button>
   <button class="as-tab" type="button" role="tab" data-t="evolution" aria-selected="false">Évolution</button>
+  <button class="as-tab" type="button" role="tab" data-t="leviers" aria-selected="false">Leviers d'analyse</button>
+  <button class="as-tab" type="button" role="tab" data-t="donnees" aria-selected="false">Données</button>
   <button class="as-tab" type="button" role="tab" data-t="energie-detail" aria-selected="false">Énergie en détail</button>
   <button class="as-tab" type="button" role="tab" data-t="crises-tests" aria-selected="false">Crises et tests</button>
   <button class="as-tab" type="button" role="tab" data-t="mises-a-jour" aria-selected="false">Mises à jour et sources</button>
@@ -146,7 +161,75 @@
   <h2 class="as-h2">Ce qui s'est passé</h2>
   <p class="as-p as-m">Décisions et alertes relevées dans la presse, de la plus récente à la plus ancienne.</p>
   <div class="as-scroll"><table class="as-t" data-source="evenements" data-row-key="cle"><thead><tr><th data-field="date">Date</th><th data-field="filiere">Filière</th><th data-field="titre">Événement</th></tr></thead><tbody data-draw="table-fil"></tbody></table></div>
-  <p class="as-p as-m as-src" id="note-direct" style="margin-top:10px">Cette page est mise à jour le lundi, le jeudi et le 13 du mois. L'actualité et la météo en direct sont dans le logiciel Windows.</p>
+  <p class="as-p as-m as-src" id="note-direct" style="margin-top:10px">Cette page est mise à jour le lundi, le jeudi et le 13 du mois. Le logiciel Windows ajoute l'actualité et la météo du jour, à titre de contexte.</p>
+</section>
+</section>
+
+<section class="as-pane" id="leviers" hidden>
+<section class="as-card" id="arret" data-embeddable>
+  <div class="as-row"><h2 class="as-h2">Et si un fournisseur s'arrête ?</h2><span class="as-tag">Simulation</span></div>
+  <p class="as-p as-m">Le calcul part des douze derniers mois déclarés à la douane. Choisis un produit et un pays, puis règle la durée et le surcoût des achats de remplacement.</p>
+  <div class="as-champs">
+    <label>Produit<select class="dash-select" data-draw="a-produit" data-source="fournisseurs"></select></label>
+    <label>Pays qui s'arrête<select class="dash-select" data-draw="a-pays" data-source="fournisseurs_pays"></select></label>
+    <label><span>Durée : <b id="a-duree-t">3 mois</b></span><input type="range" id="a-duree" min="1" max="12" value="3"></label>
+    <label><span>Surcoût du remplacement : <b id="a-cout-t">20 %</b></span><input type="range" id="a-cout" min="0" max="100" step="5" value="20"></label>
+  </div>
+  <div class="as-res" data-draw="a-res" data-source="fournisseurs_pays"></div>
+  <div class="as-scroll"><table class="as-t" data-source="fournisseurs_pays" data-row-key="cle"><thead><tr><th data-field="pays">Fournisseur</th><th class="n" data-field="part">Part des achats</th><th class="n" data-field="milliards">Milliards FCFA</th><th class="n" data-field="kt">Milliers de tonnes</th><th class="n" data-field="fcfa_kg">Prix payé, FCFA/kg</th></tr></thead><tbody data-draw="a-table"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Période : <span data-draw="a-periode" data-source="fournisseurs">—</span>. Source : douane sénégalaise, via l'ONU (Comtrade). Hypothèse : les mois se valent, alors que les récoltes suivent les saisons. Le stock vient de l'USDA et vaut pour la fin de la campagne.</p>
+</section>
+<section class="as-card" id="dependance" data-embeddable>
+  <h2 class="as-h2">Où le pays tient à un seul partenaire</h2>
+  <p class="as-p" data-draw="d-phrase" data-source="fournisseurs">—</p>
+  <div class="as-chips" role="group" aria-label="Sens du commerce"><button class="as-chip" type="button" data-sens="M" aria-pressed="true">Achats</button><button class="as-chip" type="button" data-sens="X" aria-pressed="false">Ventes</button></div>
+  <div class="as-scroll"><table class="as-t" data-source="fournisseurs" data-row-key="code"><thead><tr><th data-field="produit">Produit</th><th class="n" data-field="milliards">Milliards FCFA sur 12 mois</th><th class="n" data-field="variation">Sur un an</th><th data-field="premier">Premier partenaire</th><th class="n" data-field="part_premier">Sa part</th><th class="n" data-field="a_risque">Milliards qui en dépendent</th><th class="n" data-field="part_avant">Part du premier il y a 5 ans</th><th class="n" data-field="nb_pays">Pays à plus de 1 %</th></tr></thead><tbody data-draw="d-table"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Trié par montant dépendant du premier partenaire. Le pays indiqué est celui déclaré à la douane : un négociant peut cacher une origine plus lointaine.</p>
+</section>
+<section class="as-card" id="port" data-embeddable>
+  <div class="as-row"><h2 class="as-h2">Le port de Dakar tourne-t-il normalement ?</h2><select class="dash-select" data-draw="o-choix" data-source="port_etat" aria-label="Type de navire"></select></div>
+  <p class="as-p" data-draw="o-phrase" data-source="port_etat">—</p>
+  <div class="as-leg"><span><i data-c="0"></i>Entrées sur 4 semaines</span><span><i data-c="1"></i>Niveau normal à cette date</span></div>
+  <div class="as-chart dash-skeleton" data-draw="o-graphe" data-source="port_rythme"></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Milliers de tonnes. Normal : médiane des mêmes semaines des cinq années précédentes. Tonnages estimés par le FMI (PortWatch) d'après la position et le tirant d'eau des navires. Ce ne sont pas les chiffres du port, et les derniers jours peuvent être corrigés.</p>
+</section>
+<section class="as-card" id="annonce" data-embeddable>
+  <h2 class="as-h2">Quel cours mondial annonce un prix au Sénégal ?</h2>
+  <p class="as-p as-m">L'avance est trouvée sur les deux premiers tiers de la période, puis vérifiée sur la fin, que le calcul n'avait pas vue. Un lien confirmé peut servir d'alerte. Il ne prouve pas la cause.</p>
+  <div class="as-scroll"><table class="as-t" data-source="transmission" data-row-key="cle"><thead><tr><th data-field="cause">Quand ce cours bouge</th><th data-field="effet">Ce prix suit</th><th class="n" data-field="avance_mois">Avance</th><th class="n" data-field="effet_10">Pour +10 %</th><th class="n" data-field="lien_appris">Lien trouvé</th><th class="n" data-field="lien_verifie">Lien vérifié</th><th data-field="verdict">Verdict</th></tr></thead><tbody data-draw="table-trans"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Lien : corrélation des variations sur douze mois, de 0 (aucun) à 1 (parfait). Confirmé : au moins 0,5 aux deux étapes. Fragile : au moins 0,3. Essai sur 1 500 couples de séries tirées au hasard : 4 confirmés à tort et 71 jugés fragiles.</p>
+</section>
+<section class="as-card" id="reserves" data-embeddable>
+  <h2 class="as-h2">Combien de jours en réserve</h2>
+  <p class="as-p" data-draw="s-phrase" data-source="stocks">—</p>
+  <div class="as-scroll"><table class="as-t" data-source="stocks" data-row-key="cle"><thead><tr><th data-field="produit">Produit</th><th data-field="campagne">Campagne</th><th class="n" data-field="production">Récolte</th><th class="n" data-field="importations">Importations</th><th class="n" data-field="consommation">Consommation</th><th class="n" data-field="stock_fin">Stock de fin</th><th class="n" data-field="jours">Jours de réserve</th><th class="n" data-field="jours_moyen">Moyenne des 5 campagnes d’avant</th><th class="n" data-field="part_locale">Récolte / besoins</th></tr></thead><tbody data-draw="s-table"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Milliers de tonnes. Estimations et prévisions du ministère américain de l'Agriculture (USDA), pas un relevé des magasins. La campagne en cours est une prévision.</p>
+</section>
+<section class="as-card" id="voisins" data-embeddable>
+  <h2 class="as-h2">Le Sénégal face à onze pays d'Afrique</h2>
+  <p class="as-p" data-draw="v-phrase" data-source="voisins">—</p>
+  <div class="as-scroll"><table class="as-t" data-source="voisins" data-row-key="cle"><thead><tr><th data-field="indicateur">Indicateur</th><th data-field="unite">Unité</th><th class="n" data-field="senegal">Sénégal</th><th class="n" data-field="cinq_ans_avant">Cinq ans avant</th><th class="n" data-field="mediane">Milieu des onze autres</th><th class="n" data-field="place">Rang, 1 = le plus fragile</th></tr></thead><tbody data-draw="table-voisins"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Source : FMI, Perspectives de l'économie mondiale, année <span data-draw="v-annee" data-source="voisins">—</span>. Pays comparés : Bénin, Burkina Faso, Cameroun, Côte d'Ivoire, Ghana, Guinée, Mali, Maroc, Niger, Nigéria, Togo. Le FMI ne publie pas de prévision pour le Sénégal dans cette édition.</p>
+</section>
+</section>
+
+<section class="as-pane" id="donnees" hidden>
+<section class="as-card" id="bases" data-embeddable>
+  <h2 class="as-h2">Les grandes bases derrière la page</h2>
+  <p class="as-p"><b data-draw="i-total" data-source="inventaire">—</b> valeurs sur le Sénégal, lues directement dans sept bases internationales.</p>
+  <div class="as-scroll"><table class="as-t" data-source="inventaire" data-row-key="source"><thead><tr><th data-field="source">Organisme</th><th data-field="contenu">Contenu</th><th class="n" data-field="valeurs">Valeurs</th><th data-field="debut">Depuis</th><th data-field="fin">Jusqu’à</th><th data-field="lu">Lu le</th></tr></thead><tbody data-draw="table-inv"></tbody></table></div>
+  <p class="as-p as-m as-src" style="margin-top:10px">Une nouvelle lecture ne remplace l'ancienne que si elle est au moins aussi longue et aussi récente. Les mois de mai 2022 à décembre 2023 manquent dans les déclarations douanières mensuelles de l'ONU ; les totaux annuels, eux, sont complets. Les tableaux complets sont sur <a href="https://github.com/Goorgoorlou92/depots-github-supply-chain/tree/main/alerte-senegal/donnees" target="_blank" rel="noopener">GitHub</a>.</p>
+</section>
+<section class="as-card" id="explorer" data-embeddable>
+  <h2 class="as-h2">Explorer les séries</h2>
+  <p class="as-p as-m">Cherche un mot, puis choisis jusqu'à trois séries. Si leurs unités diffèrent, elles sont ramenées à 100 au départ pour être comparables.</p>
+  <div class="as-champs"><label>Mot cherché<input type="search" id="x-mot" value="riz" placeholder="riz, dette, électricité, Kolda…" autocomplete="off"></label><label>Thème<select class="dash-select" data-draw="x-theme" data-source="bibliotheque"></select></label></div>
+  <p class="as-p as-m" data-draw="x-nombre" data-source="bibliotheque">—</p>
+  <div class="as-liste" data-draw="x-liste" data-source="bibliotheque"></div>
+  <div class="as-leg" style="margin-top:16px" data-draw="x-leg" data-source="bibliotheque"></div>
+  <div class="as-chart dash-skeleton" data-draw="x-graphe" data-source="bibliotheque"></div>
+  <div class="as-row" style="margin-top:12px;justify-content:flex-start"><button class="as-btn" type="button" id="x-copier">Copier pour Excel</button><span class="as-m" id="x-copie" role="status"></span></div>
+  <textarea id="x-texte" aria-label="Données à copier" readonly hidden style="width:100%;height:140px;margin-top:10px;box-sizing:border-box"></textarea>
 </section>
 </section>
 
@@ -478,10 +561,112 @@ table('table-fil', 'evenements', 'cle', (r) => [[jourFr(r.date)], [nomFil(r.fili
 dash.onData(() => dash.draw('table-fil'));
 
 // filtres et onglets
-document.querySelectorAll('.as-chip').forEach((c) => c.addEventListener('click', () => {
-  document.querySelectorAll('.as-chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+document.querySelectorAll('.as-chip[data-g]').forEach((c) => c.addEventListener('click', () => {
+  document.querySelectorAll('.as-chip[data-g]').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
   document.querySelectorAll('.as-groupe').forEach((g) => { g.hidden = c.dataset.g !== 'tout' && g.dataset.g !== c.dataset.g; });
 }));
+// leviers d'analyse
+const pct = (v, d = 0) => v == null ? '—' : num(v, d) + ' %';
+const sim = {code: '1006', pays: null, duree: 3, cout: 20}; let sens = 'M';
+const du = (code) => (rows('fournisseurs_pays') ?? []).filter((r) => r.code === code);
+const SIMUL = ['a-produit', 'a-pays', 'a-res', 'a-table', 'a-periode'];
+const simuler = () => SIMUL.forEach((n) => dash.draw(n));
+const nommes = (L) => L.filter((r) => r.pays !== 'Pays non précisé');
+dash.draw('a-produit', (sel) => {
+  const L = (rows('fournisseurs') ?? []).filter((r) => r.sens === 'M'); if (!L.length) return;
+  if (!L.some((r) => r.code === sim.code)) sim.code = L[0].code;
+  sel.replaceChildren(...[...L].sort((a, b) => a.produit.localeCompare(b.produit, 'fr')).map((r) => new Option(r.produit, r.code))); sel.value = sim.code;
+  sel.onchange = () => { sim.code = sel.value; sim.pays = null; simuler(); };
+});
+dash.draw('a-pays', (sel) => {
+  const L = nommes(du(sim.code)); if (!L.length) return;
+  if (!L.some((r) => r.pays === sim.pays)) sim.pays = L[0].pays;
+  sel.replaceChildren(...L.map((r) => new Option(r.pays + ' (' + pct(r.part) + ')', r.pays))); sel.value = sim.pays;
+  sel.onchange = () => { sim.pays = sel.value; simuler(); };
+});
+val('a-periode', 'fournisseurs', (r) => r.find((x) => x.code === sim.code), (x) => moisFr(x.debut) + ' à ' + moisFr(x.fin));
+const STOCK = {1006: 'Riz', 1001: 'Blé', 1005: 'Maïs', 1511: 'Huile de palme', 1507: 'Huile de soja'};
+dash.draw('a-res', (el) => {
+  const tot = (rows('fournisseurs') ?? []).find((r) => r.code === sim.code), L = du(sim.code), x = L.find((r) => r.pays === sim.pays) ?? nommes(L)[0];
+  if (!tot || !x) { el.replaceChildren(); return; }
+  const part = x.part / 100, manque = x.milliards / 12 * sim.duree, T = [];
+  const tonnes = x.kt / 12 * sim.duree * 1000, pas = tonnes < 1e4 ? 100 : 1000;
+  if (tonnes >= 100) T.push([num(Math.round(tonnes / pas) * pas, 0) + ' t', 'à trouver ailleurs en ' + sim.duree + ' mois']);
+  T.push([num(manque, 1) + ' milliards', 'de FCFA d’achats à remplacer']);
+  T.push(['+' + num(manque * sim.cout / 100, 1) + ' milliards', 'de FCFA de plus à payer']);
+  T.push([part < .995 ? '+' + num(100 * part / (1 - part), 0) + ' %' : 'Aucun autre', part < .995 ? 'de ventes demandées aux autres pays' : 'fournisseur déclaré']);
+  const s = (rows('stocks') ?? []).filter((r) => r.produit === STOCK[sim.code]).at(-1);
+  if (s) T.push([num(s.jours, 0) + ' jours', 'de réserve prévue en fin de campagne ' + s.campagne]);
+  el.replaceChildren(...T.map(([a, b]) => { const d = document.createElement('div'), g = document.createElement('span'), p = document.createElement('small'); g.className = 'as-big'; g.textContent = a; p.textContent = b; d.append(g, p); return d; }));
+});
+table('a-table', 'fournisseurs_pays', 'cle', (r) => [[r.pays], [pct(r.part, 1), 'n'], [num(r.milliards), 'n'], [num(r.kt), 'n'], [num(r.fcfa_kg, 0), 'n']], (r) => r.code === sim.code);
+for (const [id, cle, f] of [['a-duree', 'duree', (v) => v + ' mois'], ['a-cout', 'cout', (v) => v + ' %']]) document.getElementById(id).oninput = (e) => { sim[cle] = +e.target.value; document.getElementById(id + '-t').textContent = f(e.target.value); dash.draw('a-res'); };
+
+dash.draw('d-phrase', (el) => {
+  const L = (rows('fournisseurs') ?? []).filter((r) => r.sens === sens); if (!L.length) { el.textContent = '—'; return; }
+  const f = L.filter((r) => r.part_premier >= 50);
+  el.textContent = `${f.length} produits sur ${L.length} ${sens === 'M' ? 'viennent' : 'partent'} pour moitié ou plus d${sens === 'M' ? '’un seul pays' : 'ans un seul pays'}. Le plus lourd : ${L[0].produit.toLowerCase()}, avec ${num(L[0].a_risque, 0)} milliards de FCFA par an ${sens === 'M' ? 'achetés à' : 'vendus à'} un seul partenaire (${L[0].premier}).`;
+});
+const ilya5 = (r) => { const h = (rows('fournisseurs_ans') ?? []).filter((x) => x.code === r.code), a = h.at(-1), b = a && h.find((x) => +x.annee === +a.annee - 5); return b ? b.premier + ', ' + pct(b.part_premier) : '—'; };
+table('d-table', 'fournisseurs', 'code', (r) => [[r.produit], [num(r.milliards), 'n'], [signe(r.variation), 'n'], [r.premier], [pct(r.part_premier), 'n'], [num(r.a_risque), 'n'], [ilya5(r), 'n'], [num(r.nb_pays, 0), 'n']], (r) => r.sens === sens);
+document.querySelectorAll('[data-sens]').forEach((b) => { b.onclick = () => { sens = b.dataset.sens; document.querySelectorAll('[data-sens]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); dash.draw('d-phrase'); dash.draw('d-table'); }; });
+
+let navire = null;
+dash.draw('o-choix', (sel) => { const L = rows('port_etat') ?? []; if (!L.length) return; navire ??= L[0].serie; sel.replaceChildren(...L.map((r) => new Option(r.serie, r.serie))); sel.value = navire; sel.onchange = () => { navire = sel.value; dash.draw('o-phrase'); dash.draw('o-graphe'); }; });
+dash.draw('o-phrase', (el) => { const L = rows('port_etat') ?? [], r = L.find((x) => x.serie === navire) ?? L[0]; if (!r) { el.textContent = '—'; return; }
+  el.textContent = `${num(r.kt, 0)} 000 tonnes entrées sur les quatre semaines finies le ${jourFr(r.au)}, soit ${signe(r.ecart)} par rapport au niveau normal. ` + (r.etat === 'Dans la fourchette' ? `C’est dans la fourchette des années passées (${num(r.bas, 0)} à ${num(r.haut, 0)}).` : r.etat === 'Très bas' ? 'C’est plus bas que toutes les années de comparaison.' : 'C’est plus haut que toutes les années de comparaison.'); });
+dash.draw('o-graphe', (el) => {
+  const g = dash.data('port_rythme'); if (!etat(el, g)) return;
+  const n = navire ?? g.data[0]?.serie, L = g.data.filter((r) => r.serie === n); if (!L.length) return;
+  const a = L.map((r) => ({x: jourUtc(r.date), y: +r.kt})), b = L.map((r) => ({x: jourUtc(r.date), y: +r.normal})), ex = d3.extent(a, (d) => d.x);
+  lignes(el, {series: [a, b], x: d3.scaleUtc().domain(ex), xTicks: d3.utcMonth.range(d3.utcMonth.ceil(ex[0]), ex[1], el.clientWidth > 620 ? 3 : 6), xFmt: (d) => new Intl.DateTimeFormat('fr-FR', {month: 'short', year: '2-digit', timeZone: 'UTC'}).format(d),
+    y: [0, d3.max([...a, ...b], (d) => d.y)], yFmt: (v) => num(v, 0), label: 'Entrées au port de Dakar sur quatre semaines, comparées au niveau normal : ' + n,
+    tip: (k) => ['Au ' + jourFr(L[k].date), 'Entrées : ' + num(L[k].kt, 0) + ' 000 t', 'Normal : ' + num(L[k].normal, 0) + ' 000 t', 'Années passées : ' + num(L[k].bas, 0) + ' à ' + num(L[k].haut, 0)]});
+});
+table('table-trans', 'transmission', 'cle', (r) => [[r.cause], [r.effet], [r.avance_mois ? r.avance_mois + ' mois' : 'Aucune', 'n'], [r.verdict === 'Non confirmé' ? '—' : signe(r.effet_10), 'n'], [num(r.lien_appris, 2), 'n'], [num(r.lien_verifie, 2), 'n'], [r.verdict]]);
+
+const campagnes = () => { const L = rows('stocks') ?? []; return [...d3.group(L.filter((r) => !['Huile de soja', 'Sorgho', 'Mil'].includes(r.produit)), (r) => r.produit)].map(([, v]) => ({...v.at(-1), jours_moyen: d3.mean(v.slice(-6, -1), (r) => +r.jours)})); };
+dash.draw('s-phrase', (el) => { const L = campagnes(), r = L.find((x) => x.produit === 'Riz'); el.textContent = r ? `Riz : ${num(r.jours, 0)} jours de réserve prévus à la fin de la campagne ${r.campagne}, contre ${num(r.jours_moyen, 0)} en moyenne sur les cinq d’avant.` : '—'; });
+dash.draw('s-table', (tb) => tb.replaceChildren(...campagnes().map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.cle);
+  tr.append(...[[r.produit], [r.campagne], [num(r.production, 0), 1], [num(r.importations, 0), 1], [num(r.consommation, 0), 1], [num(r.stock_fin, 0), 1], [num(r.jours, 0), 1], [num(r.jours_moyen, 0), 1], [pct(r.part_locale), 1]].map(([v, n]) => { const td = document.createElement('td'); td.textContent = v; if (n) td.className = 'n'; return td; })); return tr; })));
+dash.draw('v-phrase', (el) => { const r = rows('voisins') ?? [], f = r.filter((x) => x.place === 1), n = new Set(r.map((x) => x.sur)); el.textContent = r.length ? (f.length ? 'Le plus fragile des ' + [...n][0] + ' pays pour : ' + f.map((x) => x.indicateur.toLowerCase() + ' (' + num(x.senegal) + ' ' + x.unite + ')').join(', ') + '.' : 'Le Sénégal n’est dernier sur aucun indicateur suivi.') : '—'; });
+val('v-annee', 'voisins', (r) => r[0]?.annee, String);
+table('table-voisins', 'voisins', 'cle', (r) => [[r.indicateur], [r.unite], [num(r.senegal), 'n'], [num(r.cinq_ans_avant), 'n'], [num(r.mediane), 'n'], [r.place + ' sur ' + r.sur, 'n']]);
+
+// bibliothèque de séries
+val('i-total', 'inventaire', (r) => d3.sum(r, (x) => +x.valeurs), (v) => num(v, 0));
+const quand = (s) => s ? (s.length === 4 ? s : jourFr(s)) : '—';
+table('table-inv', 'inventaire', 'source', (r) => [[r.source, '', r.url], [r.contenu, 'as-large'], [num(r.valeurs, 0), 'n'], [quand(r.debut)], [quand(r.fin)], [quand(r.lu)]]);
+let choix = ['usda.rice_milled.fin'], theme = ''; const mot = document.getElementById('x-mot');
+const simple = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe');
+const trouvees = () => { const m = simple(mot.value).split(/\s+/).filter(Boolean); return (rows('bibliotheque') ?? []).filter((r) => (!theme || r.theme === theme) && m.every((x) => (r.cherche ??= simple(r.nom + ' ' + r.theme + ' ' + r.source)).includes(x))); };
+const peintes = () => { const B = rows('bibliotheque') ?? []; return choix.map((c) => B.find((r) => r.serie === c)).filter(Boolean); };
+const EXPL = ['x-nombre', 'x-liste', 'x-leg', 'x-graphe'];
+dash.draw('x-theme', (sel) => { const T = [...d3.rollup(rows('bibliotheque') ?? [], (v) => v.length, (r) => r.theme)].sort((a, b) => a[0].localeCompare(b[0], 'fr')); sel.replaceChildren(new Option('Tous les thèmes', ''), ...T.map(([t, n]) => new Option(t + ' (' + n + ')', t))); sel.value = theme; sel.onchange = () => { theme = sel.value; dash.draw('x-nombre'); dash.draw('x-liste'); }; });
+dash.draw('x-nombre', (el) => { const n = trouvees().length; el.textContent = n > 60 ? `${num(n, 0)} séries trouvées, les 60 premières sont affichées. Précise ta recherche.` : `${num(n, 0)} série${n > 1 ? 's' : ''} trouvée${n > 1 ? 's' : ''}.`; });
+dash.draw('x-liste', (el) => { const act = document.activeElement?.dataset?.serie, haut = el.scrollTop; el.replaceChildren(...trouvees().slice(0, 60).map((r) => { const b = document.createElement('button'), s = document.createElement('small'); b.type = 'button'; b.dataset.serie = r.serie; b.setAttribute('aria-pressed', String(choix.includes(r.serie))); s.textContent = [r.source, r.unite === 'voir le nom' ? '' : r.unite, quand(r.debut) + ' à ' + quand(r.fin), r.nature].filter(Boolean).join(' · '); b.append(r.nom, s);
+  b.onclick = () => { choix = choix.includes(r.serie) ? choix.filter((c) => c !== r.serie) : [...choix, r.serie].slice(-3); EXPL.forEach((n) => dash.draw(n)); }; return b; })); el.scrollTop = haut; if (act) el.querySelector(`[data-serie="${CSS.escape(act)}"]`)?.focus({preventScroll: true}); });
+mot.oninput = () => { dash.draw('x-nombre'); dash.draw('x-liste'); };
+const points = (r) => r.valeurs.split(' ').map((p) => { const i = p.lastIndexOf(':'), d = p.slice(0, i); return {d, x: d.length === 4 ? new Date(Date.UTC(+d, 6, 1)) : mois(d), y: +p.slice(i + 1)}; });
+const cadre = () => { const S = peintes(), P = S.map(points); if (S.length < 2) return {S, P, base: false};
+  const memes = new Set(S.map((r) => r.unite)).size === 1 && S[0].unite !== 'voir le nom'; if (memes) return {S, P, base: false};
+  const t0 = d3.max(P, (p) => p[0].x), Q = P.map((p) => { const b = p.find((d) => d.x >= t0 && d.y); return b ? p.filter((d) => d.x >= t0).map((d) => ({...d, v: d.y, y: 100 * d.y / b.y})) : []; }); return {S, P: Q, base: true}; };
+dash.draw('x-leg', (el) => { const {S, base} = cadre(); el.replaceChildren(...S.map((r, i) => { const s = document.createElement('span'), c = document.createElement('i'); c.style.background = dash.colors[i]; s.append(c, r.nom + (base || r.unite === 'voir le nom' ? '' : ' (' + r.unite + ')')); return s; }), ...(base ? [Object.assign(document.createElement('span'), {textContent: 'Départ = 100'})] : [])); });
+dash.draw('x-graphe', (el) => {
+  const g = dash.data('bibliotheque'); if (!etat(el, g)) return;
+  const {S, P} = cadre(), Q = P.filter((p) => p.length > 1); if (!Q.length || Q.length < S.length) { el.textContent = S.length ? 'Ces séries n’ont pas de période commune.' : 'Choisis une série dans la liste.'; return; }
+  const tous = P.flat(), ex = d3.extent(tous, (d) => d.x), X = d3.scaleUtc().domain(ex), plus = P.reduce((a, b) => b.length > a.length ? b : a), bis = d3.bisector((d) => d.x).center, y = d3.extent(tous, (d) => d.y);
+  lignes(el, {H: 320, series: P, x: X, xTicks: X.ticks(el.clientWidth > 620 ? 8 : 4), xFmt: d3.utcFormat('%Y'), y: [Math.min(0, y[0]), Math.max(0, y[1])], zero: true, yFmt: (v) => new Intl.NumberFormat('fr-FR', {notation: 'compact', maximumFractionDigits: 2}).format(v),
+    label: 'Séries choisies : ' + S.map((r) => r.nom).join(', '), tip: (k) => { const t = P[0][k].x; return [quand(P[0][k].d), ...S.map((r, i) => { const d = P[i][bis(P[i], t)]; return r.nom.slice(0, 60) + ' : ' + new Intl.NumberFormat('fr-FR', {maximumSignificantDigits: 5}).format(d.v ?? d.y) + (d.d !== P[0][k].d ? ' (' + quand(d.d) + ')' : ''); })]; }});
+});
+document.getElementById('x-copier').onclick = async () => {
+  const S = peintes(), M = S.map((r) => new Map(points(r).map((p) => [p.d, p.y]))), D = [...new Set(M.flatMap((m) => [...m.keys()]))].sort(), dit = document.getElementById('x-copie'), zone = document.getElementById('x-texte');
+  if (!S.length) { dit.textContent = 'Choisis d’abord une série.'; return; }
+  const T = [['Période', ...S.map((r) => r.nom + (r.unite === 'voir le nom' ? '' : ' (' + r.unite + ')') + ', ' + r.source)], ...D.map((d) => [d, ...M.map((m) => m.has(d) ? String(m.get(d)).replace('.', ',') : '')])].map((l) => l.join('\t')).join('\n');
+  try { await navigator.clipboard.writeText(T); zone.hidden = true; dit.textContent = `${num(D.length, 0)} lignes copiées. Colle-les dans Excel.`; }
+  catch { zone.hidden = false; zone.value = T; zone.select(); dit.textContent = 'Copie bloquée ici : le texte est sélectionné, fais Ctrl+C.'; }
+};
+
 const onglets = [...document.querySelectorAll('.as-tab')];
 const ouvrir = (id) => { onglets.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.t === id))); document.querySelectorAll('.as-pane').forEach((p) => { p.hidden = p.id !== id; }); };
 onglets.forEach((t) => t.addEventListener('click', () => { ouvrir(t.dataset.t); dash.setLink(t.dataset.t); }));

@@ -24,7 +24,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog h2{font-size:17px;margin:0 0 8px}dialog p{margin:0 0 14px;color:var(--color-fg-muted)}
 dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--cds-border);border-radius:6px;background:var(--fond);color:inherit;margin:4px 0 12px}
 .lg-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.lg-dir{max-width:1120px;margin:0 auto 24px;box-sizing:border-box;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:16px 18px}
+.lg-dir{max-width:1120px;margin:32px auto 0;box-sizing:border-box;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:16px 18px}
 .lg-dir h2{font-size:17px;font-weight:600;margin:0}.lg-dir h3{font-size:14px;font-weight:600;margin:0 0 8px}
 .lg-dt{display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}
 .lg-m{color:var(--color-fg-muted);font-size:12px}
@@ -63,8 +63,9 @@ dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;bord
 </div></div>
 <div class="lg-corps">
 <div class="lg-msg" id="lg-msg" hidden><ul></ul><button class="lg-b" type="button" id="lg-ok">Fermer</button></div>
-<section class="lg-dir" aria-label="En direct du Sénégal">
-  <div class="lg-dt"><h2>En direct du Sénégal</h2><span class="lg-m" id="lg-dh" role="status">Lecture…</span></div>
+@@PAGE@@
+<section class="lg-dir" aria-label="Actualité et météo du jour">
+  <div class="lg-dt"><h2>Pour le contexte : actualité et météo du jour</h2><span class="lg-m" id="lg-dh" role="status">Lecture…</span></div>
   <div class="lg-2">
     <div><div class="lg-dt" style="margin-bottom:8px"><h3 style="margin:0">Actualité</h3><label><input type="checkbox" id="lg-tout"> Toute l'actualité, pas seulement les filières</label></div>
       <p class="lg-m" id="lg-th" style="margin:0 0 10px"></p><ul class="lg-ac" id="lg-ac"></ul></div>
@@ -72,7 +73,6 @@ dialog input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;bord
   </div>
   <p class="lg-m" style="margin:14px 0 0">Relu toutes les 15 minutes. Titres triés par mots-clés, sans effet sur les scores. Sources : <a href="https://aps.sn/">Agence de presse sénégalaise</a> et <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</p>
 </section>
-@@PAGE@@
 </div>
 <dialog id="lg-dlg"><h2>Réglages</h2>
   <p>Les cours mondiaux arrivent directement de la Banque mondiale et du marché. Les prix par ville, le commerce et les événements viennent d'une base publiée en ligne.</p>

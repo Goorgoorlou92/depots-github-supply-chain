@@ -60,4 +60,37 @@ import moteur
 coupe = {k: v[:-6] for k, v in {k: m.signaux(x) for k, x in m.series_fcfa()[0].items()}.items()}
 vieux = moteur.evolution(coupe, s["alertes"])[0]
 assert vieux and vieux == s["evolution"][:len(vieux)]
-print("14 contrôles réussis")
+# 15. lien entre deux prix : une avance de 4 mois est retrouvée, un hasard n'est jamais confirmé
+import math, random, analyse, collecte
+g = random.Random(7)
+D = [analyse.decale("2026-12", k) for k in range(239, -1, -1)]
+def marche(n):
+    x, L = 0, []
+    for _ in range(n):
+        x += g.gauss(0, .04); L.append(100 * math.exp(x))
+    return L
+c = marche(244)
+r = analyse.lien(dict(zip(D, c[4:])), dict(zip(D, [v * (1 + g.gauss(0, .01)) for v in c[:240]])))
+assert r["avance_mois"] == 4 and r["verdict"] == "Confirmé" and 9 < r["effet_10"] < 11
+hasard = [analyse.lien(dict(zip(D, marche(240))), dict(zip(D, marche(240))))["verdict"] for _ in range(60)]
+assert hasard.count("Confirmé") <= 6, hasard.count("Confirmé")
+# 16. grandes bases : parts cohérentes, port comparé au passé seulement, une lecture plus pauvre est refusée
+if s["fournisseurs"]:
+    assert all(0 < r["part_premier"] <= 100.5 and r["a_risque"] <= r["milliards"] * 1.005 for r in s["fournisseurs"])
+    for c in {r["code"] for r in s["fournisseurs_pays"]}:
+        assert sum(r["part"] for r in s["fournisseurs_pays"] if r["code"] == c) <= 100.6, c
+    assert all(r["bas"] <= r["normal"] <= r["haut"] for r in s["port_rythme"]) and all(r["points"] >= 3 for r in s["bibliotheque"])
+    assert len({r["serie"] for r in s["bibliotheque"]}) == len(s["bibliotheque"]) and all(1 <= r["place"] <= r["sur"] for r in s["voisins"])
+import tempfile
+garde = collecte.DON
+with tempfile.TemporaryDirectory() as collecte.DON:
+    L = [{"date": "2026-%02d" % m, "v": m} for m in range(1, 11)]
+    assert collecte.ranger("x.csv", ["date", "v"], L, "date", ["date"]) == 10
+    for mauvais in (L[:5], L[:9] + [{"date": "2026-09", "v": 1}], []):
+        try:
+            collecte.ranger("x.csv", ["date", "v"], mauvais, "date", ["date"]); assert False, "lecture pauvre acceptée"
+        except ValueError:
+            pass
+    assert len(collecte.lire("x.csv")) == 10
+collecte.DON = garde
+print("16 contrôles réussis")
